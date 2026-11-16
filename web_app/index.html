@@ -26,7 +26,7 @@
     // Auto-purge stale PWA Service Worker caches so v14.0 Italian Atelier UI renders immediately
     (function() {
       try {
-        var vKey = "PG_ATELIER_UI_V14_0";
+        var vKey = "PG_ATELIER_UI_V43_0";
         if (localStorage.getItem(vKey) !== "1") {
           localStorage.setItem(vKey, "1");
           if ("serviceWorker" in navigator) {
@@ -633,7 +633,7 @@
               <i class="fa-solid fa-calendar text-gold"></i> Kỳ Chấm Công:
             </label>
             <select id="timesheetMonthSelect" class="form-control" style="width: auto; padding: 6px 12px; font-weight: 700; color: var(--text-gold); background: #0E1628; border-color: var(--border-card);">
-              <option value="11" selected>Tháng 11/2026 (⚡ Kỳ Sống - Cập nhật 10/11)</option>
+              <option value="11" selected>Tháng 11/2026 (⚡ Kỳ Sống - Cập nhật 16/11)</option>
               <option value="10">Tháng 10/2026 (🔒 Đã Đối Soát Chuẩn Zalo)</option>
               <option value="9">Tháng 9/2026 (🔒 Đã Khóa Sổ)</option>
               <option value="8">Tháng 8/2026 (🔒 Đã Khóa Sổ)</option>
@@ -678,7 +678,7 @@
                 Rà ngầm 3 nhóm Zalo: <strong style="color:#FBBF24;">Xưởng SX</strong> • <strong style="color:#38BDF8;">Điều Hành</strong> • <strong style="color:#34D399;">Chấm Công VP</strong>
               </span>
               <span id="zaloAttLastSyncLabel" style="font-size:0.72rem; color:#94A3B8; font-family:monospace;">
-                (10/11/2026 — Stealth 100% Passive)
+                (16/11/2026 — Stealth 100% Passive)
               </span>
             </div>
             <div style="display:flex; gap:6px; align-items:center;">
@@ -686,7 +686,7 @@
                 <i class="fa-solid fa-rotate"></i> Quét Zalo Ngay
               </button>
               <button type="button" class="btn btn-sm btn-outline" onclick="const el=document.getElementById('zaloAttendanceLiveFeedStrip'); if(el) el.style.display=(el.style.display==='none'?'grid':'none');" style="font-size:0.72rem; padding:3px 8px;">
-                <i class="fa-solid fa-list-check"></i> Chi tiết Check-in (9/9)
+                <i class="fa-solid fa-list-check"></i> Chi tiết Check-in (8/8)
               </button>
             </div>
           </div>
@@ -4680,7 +4680,7 @@
 
           <div class="form-group" style="margin-top: 10px;">
             <label>Ghi chú / Yêu cầu kỹ thuật &amp; giao hàng của Vũ gửi Giám Đốc &amp; NCC:</label>
-            <textarea id="inpPoNote" class="form-control" rows="2" placeholder="Ví dụ: Giao hàng tại Tổ hợp VP & Nhà máy Sản xuất Nội thất Phú Gia (Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh). Kiểm tra đúng mã màu ván & tem chính hãng..."></textarea>
+            <textarea id="inpPoNote" class="form-control" rows="2" placeholder="Ví dụ: Giao hàng tại Xưởng sản xuất Nội thất Phú Gia (Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh). Kiểm tra đúng mã màu ván & tem chính hãng..."></textarea>
           </div>
 
           <div class="modal-footer">
@@ -4717,7 +4717,7 @@
                 <h2 style="margin: 0; color: #1E293B; font-size: 1.2rem; font-weight: 800; text-transform: uppercase;">CÔNG TY CỔ PHẦN PHÚ GIA VIỆT NAM</h2>
                 <div style="font-size: 0.85rem; font-weight: 700; color: #D4AF37; letter-spacing: 1px;">PG HOME LUXURY - NỘI THẤT CAO CẤP</div>
                 <div style="font-size: 0.75rem; color: #64748B; margin-top: 2px; line-height: 1.4;">
-                  Tổ hợp VP & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh<br>
+                  Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • VP: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh<br>
                   Mã số HKD: 042203002931 | Hotline: 0986.722.324
                 </div>
               </div>
@@ -4751,7 +4751,7 @@
             <div class="po-info-col">
               <div class="info-row"><strong>Đơn vị cung cấp:</strong> <span id="viewPoSupplier">Công ty Cổ phần Gỗ An Cường</span></div>
               <div class="info-row"><strong>Công trình / KH:</strong> <span id="viewPoProject">Chị Hiển (Thạch Linh, TP. Hà Tĩnh)</span></div>
-              <div class="info-row"><strong>Địa điểm giao hàng:</strong> <span>Tổ hợp VP &amp; Nhà máy Sản xuất Nội thất Phú Gia (Ngõ 49 Trương Quốc Dụng)</span></div>
+              <div class="info-row"><strong>Địa điểm giao hàng:</strong> <span>Xưởng sản xuất Nội thất Phú Gia (Ngõ 49 Trương Quốc Dụng)</span></div>
             </div>
             <div class="po-info-col">
               <div class="info-row"><strong>Người lập đề xuất:</strong> <span id="viewPoRequester">Hoàng Công Vũ (0911.006.880 - Kỹ thuật xưởng)</span></div>
@@ -4787,7 +4787,7 @@
 
           <!-- NOTE BOX -->
           <div class="po-note-box">
-            <strong>Ghi chú / Yêu cầu giao nhận:</strong> <span id="viewPoNote">Giao tại Tổ hợp Văn phòng &amp; Nhà máy Sản xuất Nội thất Phú Gia (Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh). Kiểm tra tem mác chính hãng trước khi nhận hàng.</span>
+            <strong>Ghi chú / Yêu cầu giao nhận:</strong> <span id="viewPoNote">Giao tại Xưởng sản xuất Nội thất Phú Gia (Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh). Kiểm tra tem mác chính hãng trước khi nhận hàng.</span>
           </div>
 
           <!-- SIGNATURES & OFFICIAL STAMP SECTION -->
@@ -5093,7 +5093,7 @@
   </div>
 
   <!-- Application Logic -->
-  <script src="app.js?v=40.0_DEPLOY_2PARTS_VP_XUONG"></script>
+  <script src="app.js?v=43.0_DEPLOY_2PARTS_VP_XUONG"></script>
   <script>
     window.toggleAtelierShowroomMode = function() {
       document.body.classList.toggle('light-theme');
@@ -5199,7 +5199,7 @@
           <div style="border-bottom: 2px solid #1E293B; padding-bottom: 1rem; margin-bottom: 1.5rem; display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
               <div style="font-size: 1.25rem; font-weight: 800; color: #1E293B; text-transform: uppercase;">CÔNG TY CP PHÚ GIA VIỆT NAM (PG HOME LUXURY)</div>
-              <div style="font-size: 0.9rem; margin-top: 3px;">Tổ hợp Văn phòng &amp; Nhà máy Sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh</div>
+              <div style="font-size: 0.9rem; margin-top: 3px;">Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • Văn phòng: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh</div>
               <div style="font-size: 0.9rem;">ĐKKD/HKD: 042203002931 | Đại diện: Nguyễn Trọng Nghĩa</div>
               <div style="font-size: 0.9rem;">Hotline: <strong>0986.722.324</strong> | Website: pghome.vn</div>
             </div>

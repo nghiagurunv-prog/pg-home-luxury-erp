@@ -60,7 +60,9 @@
     LEGAL_REPRESENTATIVE: "Nguyễn Trọng Nghĩa",
     REGISTERED_ADDRESS: "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
     TRADE_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-    FACTORY_FACILITY_TITLE: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    WORKSHOP_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
+    OFFICE_ADDRESS: "35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh",
+    FACTORY_FACILITY_TITLE: "Xưởng sản xuất Nội thất Phú Gia",
     HOTLINE: "0986.722.324",
     HOTLINE_NUMERIC: "0986722324",
     EMAIL: "noithatphugiahatinh@gmail.com"
@@ -68,6 +70,13 @@
 
   // Bộ quy tắc phát hiện vi phạm pháp lý & thương hiệu
   const LEGAL_VIOLATION_RULES = Object.freeze([
+    {
+      id: 'ERR_PROHIBITED_TO_HOP',
+      severity: 'WARNING',
+      title: 'Danh xưng cấm: "Tổ hợp" (Bố chốt 13/11/2026)',
+      pattern: /Tổ\s*hợp\s*(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất)?/i,
+      message: 'CẢNH BÁO DANH XƯNG (Bố chốt 13/11/2026): CẤM dùng danh xưng "Tổ hợp". Bắt buộc dùng đúng danh xưng: "Xưởng sản xuất Nội thất Phú Gia" (Ngõ 49 Trương Quốc Dụng) và "Văn phòng" (35 Đồng Quế).'
+    },
     {
       id: 'ERR_OLD_ADDRESS_NGO_DUC_KE',
       severity: 'CRITICAL',
@@ -94,7 +103,7 @@
       severity: 'WARNING',
       title: 'Danh xưng hạ cấp: "xưởng mộc"',
       pattern: /(?:xưởng\s*mộc\s*Phú\s*Gia|xưởng\s*mộc)/i,
-      message: 'CẢNH BÁO DANH XƯNG: Cấm gọi hạ cấp là "xưởng mộc". Bắt buộc dùng đúng danh xưng: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia".'
+      message: 'CẢNH BÁO DANH XƯNG: Cấm gọi hạ cấp là "xưởng mộc". Bắt buộc dùng đúng danh xưng: "Xưởng sản xuất Nội thất Phú Gia".'
     },
     {
       id: 'ERR_FAKE_TAX_CODE_VINH_PHUC',
@@ -126,7 +135,7 @@
   const DEFAULT_3WAY_MATCH_DATA = {
     meta: {
       report_title: "Báo Cáo Đối Soát Kế Toán 3 Chiều (PO <-> Hóa Đơn e-Invoice <-> UNC Ngân Hàng)",
-      unit_name: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+      unit_name: "Xưởng sản xuất Nội thất Phú Gia",
       entity_legal: LEGAL_STANDARD.ENTITY_NAME,
       brand_trade: LEGAL_STANDARD.OFFICIAL_TRADE_NAME,
       tax_code: LEGAL_STANDARD.TAX_CODE,
@@ -1013,7 +1022,7 @@
       if (containsTruongQuocDung && (containsNgo49 || containsNgo53)) {
         checks.push({
           id: 'CHECK_BUYER_ADDR',
-          name: 'Địa chỉ Bên Mua (Tổ hợp VP & Nhà máy)',
+          name: 'Địa chỉ Bên Mua (Xưởng sản xuất)',
           status: 'PASS',
           actual: buyerAddr,
           expected: LEGAL_STANDARD.TRADE_ADDRESS,
@@ -2435,7 +2444,8 @@
               <li><strong>Mã Số Thuế / HKD:</strong> <span style="font-family: monospace; color: #059669; font-weight: 700;">${LEGAL_STANDARD.TAX_CODE}</span></li>
               <li><strong>Đại diện pháp luật:</strong> ${LEGAL_STANDARD.LEGAL_REPRESENTATIVE}</li>
               <li><strong>Địa chỉ ĐKKD:</strong> ${LEGAL_STANDARD.REGISTERED_ADDRESS}</li>
-              <li><strong>Tổ hợp VP &amp; Nhà máy:</strong> ${LEGAL_STANDARD.TRADE_ADDRESS}</li>
+              <li><strong>Xưởng sản xuất:</strong> ${LEGAL_STANDARD.TRADE_ADDRESS}</li>
+              <li><strong>Văn phòng:</strong> ${LEGAL_STANDARD.OFFICE_ADDRESS}</li>
               <li><strong>Hotline:</strong> <strong>${LEGAL_STANDARD.HOTLINE}</strong></li>
             </ul>
           </div>
@@ -2446,7 +2456,7 @@
               <li><strong>CẤM 35 Ngô Đức Kế:</strong> Đây là địa chỉ cũ! Phú Gia không ở Ngô Đức Kế (chỉ có NCC Phụ Kiện Quốc Tâm ở 56 Ngô Đức Kế).</li>
               <li><strong>CẤM đường Hàm Nghi:</strong> Không có bất kỳ cơ sở nào ở Hàm Nghi.</li>
               <li><strong>CẤM Trương Quốc Dung:</strong> Sai chính tả thiếu dấu Ứ (bắt buộc Trương Quốc Dụng).</li>
-              <li><strong>CẤM "xưởng mộc":</strong> Phải dùng "Tổ hợp Văn phòng &amp; Nhà máy Sản xuất Nội thất Phú Gia".</li>
+              <li><strong>CẤM "xưởng mộc" &amp; CẤM "Tổ hợp":</strong> Phải dùng "Xưởng sản xuất Nội thất Phú Gia".</li>
               <li><strong>CẤM MST giả:</strong> Tuyệt đối cấm MST Vĩnh Phúc 2500732386 hoặc 3002228888.</li>
               <li><strong>CẤM Hotline sai:</strong> 0973.562.789, 0912.345.678, 0988.888.999...</li>
             </ul>

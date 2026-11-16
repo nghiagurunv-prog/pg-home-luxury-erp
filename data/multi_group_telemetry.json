@@ -370,5 +370,53 @@
     "group": "Hệ Thống Zalo v6.0",
     "event": "Quét tức thì 14 nhóm (452.4 ms) - 2540 media khớp SHA-256",
     "severity": "INFO"
+  },
+  {
+    "timestamp": "2026-11-16 08:24:08",
+    "group": "Phụ Kiện Quốc Tâm",
+    "event": "[Delta v6.0] Bắt tức thì 19 tệp mới từ Tâm Quốc (INVOICE_OR_DELIVERY_NOTE)",
+    "severity": "ALERT"
+  },
+  {
+    "timestamp": "2026-11-16 08:24:08",
+    "group": "Đặt hàng Phú Gia - NT (Gỗ NT Cầu Vượt)",
+    "event": "[Delta v6.0] Bắt tức thì 16 tệp mới từ Gỗ NT cầu vượt (WORKSHOP_PHOTO_OR_LANDSCAPE)",
+    "severity": "INFO"
+  },
+  {
+    "timestamp": "2026-11-16 08:24:08",
+    "group": "Thiết kế nhà Bác Phát Đường 26/03",
+    "event": "[Delta v6.0] Bắt tức thì 2 tệp mới từ Phú Gia Hiệp G (BANK_TRANSFER_VOUCHER)",
+    "severity": "ALERT"
+  },
+  {
+    "timestamp": "2026-11-16 08:24:08",
+    "group": "Điều Hành Xưởng & Công Trình Trọng Điểm PG Home",
+    "event": "[Delta v6.0] Bắt tức thì 61 tệp mới từ Phú Gia Hiệp G (INVOICE_OR_DELIVERY_NOTE)",
+    "severity": "ALERT"
+  },
+  {
+    "timestamp": "2026-11-16 08:24:08",
+    "group": "Nhóm Đặt Hàng Vật Tư & UNC (Vũ - Chị Hương)",
+    "event": "[Delta v6.0] Bắt tức thì 9 tệp mới từ Duong Tam (BANK_TRANSFER_VOUCHER)",
+    "severity": "ALERT"
+  },
+  {
+    "timestamp": "2026-11-16 08:47:56",
+    "group": "Hệ Thống Zalo v6.0",
+    "event": "Quét tức thì 14 nhóm (333.7 ms) - 2702 media khớp SHA-256",
+    "severity": "INFO"
+  },
+  {
+    "timestamp": "2026-11-16 08:48:15",
+    "group": "Hệ Thống Zalo v6.0",
+    "event": "Quét tức thì 14 nhóm (335.1 ms) - 2702 media khớp SHA-256",
+    "severity": "INFO"
+  },
+  {
+    "timestamp": "2026-11-16 08:48:35",
+    "group": "Hệ Thống Zalo v6.0",
+    "event": "Quét tức thì 14 nhóm (371.4 ms) - 2702 media khớp SHA-256",
+    "severity": "INFO"
   }
 ]

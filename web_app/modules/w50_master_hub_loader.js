@@ -89,7 +89,7 @@
         'W52': { name: 'CAD/DXF/Bazis BOM Instant Quote', group: 'R&D_PHASE2', desc: 'Bóc tách bản vẽ DXF/XML tự động & Báo giá 3 cấp < 15 giây' },
         'W53': { name: 'Zalo Hybrid RAG AI Copilot', group: 'R&D_PHASE2', desc: 'Trợ lý AI tra cứu ngữ nghĩa Hybrid RRF (BM25 + Vector 384d)' },
         'W54': { name: 'e-Invoice XML & 3-Way Match Audit', group: 'R&D_PHASE2', desc: 'Bóc tách Hóa đơn điện tử XML Tổng Cục Thuế & Đối soát 3 chiều' },
-        'W55': { name: 'Workshop AI OEE & Face Attendance', group: 'R&D_PHASE2', desc: 'Chấm công AI Face 512d & Đo hiệu suất OEE 5 máy Tổ hợp Nhà máy' },
+        'W55': { name: 'Workshop AI OEE & Face Attendance', group: 'R&D_PHASE2', desc: 'Chấm công AI Face 512d & Đo hiệu suất OEE 5 máy Xưởng sản xuất' },
         'W56': { name: 'Real-Time CRDT & HLC Sync Engine', group: 'R&D_PHASE2', desc: 'Đồng bộ đa thiết bị tức thời LWW-Element-Set CRDT + SSE' },
         'W57': { name: '2D CNC Guillotine Nesting & QR Offcut', group: 'R&D_PHASE2', desc: 'Tối ưu cắt ván 2D MaxRects-BSSF & Định danh QR phôi ván dư' }
     };

@@ -39,7 +39,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Đã cọc 40% (1.110.720 đ) / Tổng đơn 2.776.800 đ",
         "debt_amount": "Đã cọc 40% (1.110.720 đ) / Tổng đơn 2.776.800 đ",
         "order_codes": ["DH_KINH_VIET_NHAT_VSG_30_10"],
@@ -66,7 +66,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Đơn giá 1.700.000 đ/m2 cửa gỗ, cọc theo chuyến xe",
         "debt_amount": "Đơn giá 1.700.000 đ/m2 cửa gỗ, cọc theo chuyến xe",
         "order_codes": ["DH_GO_THIT_CUONG_HN_2026"],
@@ -93,7 +93,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ: 147.492.250 đ (Đã trừ 16.838M Dung CK 02/11 & Đơn 496k Vũ CK dứt điểm 04/11)",
         "debt_amount": "DƯ NỢ: 147.492.250 đ (Đã trừ 16.838M Dung CK 02/11 & Đơn 496k Vũ CK dứt điểm 04/11)",
         "order_codes": ["UNC_VIETINBANK_16.838M", "DH29930"],
@@ -120,7 +120,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ: 26.170.000 đ (Sổ nợ trang 296: Đã trả 15M ngày 02/11 + HĐ Led 170k ngày 04/11 + HĐ Sập/Ray 80k ngày 05/11)",
         "debt_amount": "DƯ NỢ: 26.170.000 đ (Sổ nợ trang 296: Đã trả 15M ngày 02/11 + HĐ Led 170k ngày 04/11 + HĐ Sập/Ray 80k ngày 05/11)",
         "order_codes": ["HD_RAY_SAP_05_11", "SO_NO_T296", "HD_LED_04_11"],
@@ -147,7 +147,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Cọc 30-50% đơn hàng đá, thanh toán dứt điểm khi giao tấm",
         "debt_amount": "Cọc 30-50% đơn hàng đá, thanh toán dứt điểm khi giao tấm",
         "order_codes": ["DH_CERAMIC_HOANGHA_CALACATTA"],
@@ -174,7 +174,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ HIỆN TẠI: 82.065.300 đ (Đã trừ 1 tấm trả 750.000 đ)",
         "debt_amount": "DƯ NỢ HIỆN TẠI: 82.065.300 đ (Đã trừ 1 tấm trả 750.000 đ)",
         "order_codes": ["DON00216", "DON_TRA_HANG_23_10", "DON00274"],
@@ -201,7 +201,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Thanh toán theo từng lô ván xuất xưởng",
         "debt_amount": "Thanh toán theo từng lô ván xuất xưởng",
         "order_codes": ["DH_MELAMINE_CUONG_THINH"],
@@ -228,7 +228,7 @@
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ: 0 đ (Đã tất toán dứt điểm 13.200.000 đ: 15/02 trả 10M + 14/05 trả 3.2M)",
         "debt_amount": "0 đ (Đã tất toán đủ 13.200.000 đ ngày 14/05/2026)",
         "order_codes": ["DH_GO_THIT_DUCANH"],

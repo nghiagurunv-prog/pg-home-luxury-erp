@@ -9,7 +9,7 @@
  * - Thương hiệu thương mại: PG HOME LUXURY
  * - Mã số ĐKKD/MST: 042203002931 (Đăng ký lần đầu: 13/01/2025 - Đại diện: Nguyễn Trọng Nghĩa)
  * - Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * - Tổ hợp Văn phòng & Nhà máy Sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ * - Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Hotline chuẩn: 0986.722.324
  * - Giám đốc Điều hành: Nguyễn Viết Nghĩa
  * =================================================================================================
@@ -56,7 +56,7 @@
     DIRECTOR: 'Nguyễn Viết Nghĩa',
     REGISTERED_ADDRESS: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
     TRADE_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
-    FACTORY_TITLE: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    FACTORY_TITLE: 'Xưởng sản xuất Nội thất Phú Gia',
     HOTLINE: '0986.722.324',
     HOTLINE_NUMERIC: '0986722324',
     EMAIL: 'noithatphugiahatinh@gmail.com',

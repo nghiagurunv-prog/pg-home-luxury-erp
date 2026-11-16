@@ -8,7 +8,7 @@
  * Mã số HKD / MST: 042203002931 | Đại diện: Nguyễn Trọng Nghĩa
  * Hotline duy nhất: 0986.722.324
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
- * Cơ sở sản xuất: Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia
+ * Cơ sở sản xuất: Xưởng sản xuất Nội thất Phú Gia
  * =========================================================================================
  * 
  * MODULE W56: WEB ERP REAL-TIME SSE & FIELD-LEVEL LWW-ELEMENT-SET CRDT CLIENT
@@ -54,7 +54,7 @@
         REGISTRATION_DATE: "13/01/2025",
         REPRESENTATIVE: "Nguyễn Trọng Nghĩa",
         TRADE_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-        FACILITY: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+        FACILITY: "Xưởng sản xuất Nội thất Phú Gia",
         HOTLINE: "0986.722.324",
         VERSION: "2.8.0-R08",
         CRDT_BUS_NAME: "pg_erp_crdt_bus",

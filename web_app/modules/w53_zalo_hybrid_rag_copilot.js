@@ -255,7 +255,7 @@
         vat_lieu: 'Thùng tủ WPB chống nước Picomat / Melamine Vanachai Thái Lan / Plywood A1',
         canh_tu: 'Gỗ Óc Chó tự nhiên Bắc Mỹ / Acrylic bóng gương không line Livas',
         phu_kien: 'Ray trượt giảm chấn, bản lề inox 304 NCC Quốc Tâm / Hafele',
-        thuong_hieu: 'PG Home Luxury - Tổ hợp VP & Nhà máy Ngõ 49 Trương Quốc Dụng'
+        thuong_hieu: 'PG Home Luxury - Xưởng sản xuất Ngõ 49 Trương Quốc Dụng'
       },
       content: 'Biểu mẫu dự toán tủ bếp và nội thất gỗ Óc Chó chuẩn Phú Gia: Thùng tủ dưới dùng WPB chống thấm tuyệt đối (1.45 tấm/md), thùng trên dùng MDF chống ẩm (1.04 tấm/md). Cánh tủ gỗ Óc Chó tự nhiên hoàn thiện sơn PU Inchem Đức Lĩnh hoặc cánh Acrylic Livas.',
       keywords: 'bao gia tu bep go oc cho go thit wpb vanachai thai lan picomat livas quoc tam mau du toan noi that phu gia'
@@ -296,7 +296,7 @@
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/HOP_DONG_LAO_DONG_XUONG_DONG_BHXH_TOI_THIEU.docx',
       entities: {
         don_vi: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
-        dia_chi_lam_viec: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng',
+        dia_chi_lam_viec: 'Xưởng sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng',
         quy_dinh: 'Bảo vệ quyền lợi BHXH tối thiểu cho anh em thợ và nhân viên văn phòng'
       },
       content: 'Mẫu hợp đồng lao động chuẩn đóng BHXH tối thiểu theo quy định nhà nước. Áp dụng cho thợ xưởng sản xuất và nhân sự điều hành văn phòng Phú Gia. Cam kết minh bạch, giữ vững quỹ nòng cốt thợ xưởng.',
@@ -321,7 +321,7 @@
         dia_chi_dkkd: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
         to_hop_nha_may: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh'
       },
-      content: 'Hồ sơ pháp lý chuẩn duy nhất: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng. Mã số thuế / ĐKKD: 042203002931. Đại diện: Nguyễn Trọng Nghĩa. Văn phòng & Tổ hợp Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.',
+      content: 'Hồ sơ pháp lý chuẩn duy nhất: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng. Mã số thuế / ĐKKD: 042203002931. Đại diện: Nguyễn Trọng Nghĩa. Văn phòng & Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.',
       keywords: 'giay phep dang ky kinh doanh dkkd mst 042203002931 nguyen trong nghia ngo 49 truong quoc dung thanh sen ha tinh 0986722324'
     },
     {
@@ -380,7 +380,7 @@
       entities: {
         group_id: 'g7081961912632715916',
         thanh_vien_chinh: 'Hào (Thợ nòng cốt), Hòa (Thợ nòng cốt), Thoan (Thợ phụ)',
-        dia_diem: 'Tổ hợp Nhà máy Sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng'
+        dia_diem: 'Xưởng sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng'
       },
       content: 'Nhóm làm việc hàng ngày của tổ thợ xưởng sản xuất: Báo cáo chấm công điểm danh, nhận bản vẽ gia công cắt dán nẹp, thông báo xuất kho vật tư và quỹ thợ nòng cốt 20k/công tích lũy đến tất niên.',
       keywords: 'nhom zalo to tho xuong san xuat hao hoa thoan quy tho nong cot 20k cham cong diem danh'
@@ -718,7 +718,7 @@
     } else if (qLower.includes('tu bep') || qLower.includes('oc cho') || qLower.includes('bao gia')) {
       executiveNarrative = `Báo cáo Giám Đốc: Đã tra cứu dữ liệu định mức và báo giá tủ bếp - nội thất gỗ Óc Chó chuẩn Phú Gia. Đơn giá tủ bếp chuẩn thùng WPB chống nước Picomat / MDF Vanachai Thái Lan dao động từ 5.500.000 đ - 9.800.000 đ/md. Đơn hàng tiêu biểu: Dự toán nhà anh Nam đạt 314.797.000 đ (chuẩn hóa tỷ lệ cost vật tư + thợ <= 54%). Toàn bộ hồ sơ bóc tách khớp 100% với file Excel gốc.`;
     } else if (qLower.includes('hop dong') || qLower.includes('thi cong') || qLower.includes('bac phat')) {
-      executiveNarrative = `Báo cáo Giám Đốc: Hợp đồng trọng điểm nhà Bác Phát (Đường 26/03, TP Hà Tĩnh) tổng giá trị 220.000.000 đ đã thu tạm ứng 50% (110.000.000 đ), chuẩn bị thu 50% còn lại (110.000.000 đ) khi hoàn thành lắp đặt và ký biên bản bàn giao. Mọi hợp đồng pháp lý của Phú Gia đều mang mã số thuế HKD 042203002931, địa chỉ Tổ hợp VP & Nhà máy tại Ngõ 49 Trương Quốc Dụng.`;
+      executiveNarrative = `Báo cáo Giám Đốc: Hợp đồng trọng điểm nhà Bác Phát (Đường 26/03, TP Hà Tĩnh) tổng giá trị 220.000.000 đ đã thu tạm ứng 50% (110.000.000 đ), chuẩn bị thu 50% còn lại (110.000.000 đ) khi hoàn thành lắp đặt và ký biên bản bàn giao. Mọi hợp đồng pháp lý của Phú Gia đều mang mã số thuế HKD 042203002931, địa chỉ Xưởng sản xuất tại Ngõ 49 Trương Quốc Dụng.`;
     } else if (qLower.includes('danh ba') || qLower.includes('zalo') || qLower.includes('nhom')) {
       executiveNarrative = `Báo cáo Giám Đốc: Hệ thống giám sát ngầm ghi nhận 175 nhóm Zalo công việc và 157 cuộc trò chuyện. Nhóm cốt lõi "Điều Hành Xưởng & Công Trình Trọng Điểm" (1.477 tệp media) và nhóm "Tổ Thợ Xưởng (Hào, Hòa, Thoan)" hoạt động liên tục. Hotline liên hệ chuẩn duy nhất: 0986.722.324.`;
     } else {

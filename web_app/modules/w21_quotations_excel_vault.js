@@ -1036,7 +1036,7 @@
                 📊 KHO DỰ TOÁN & BÁO GIÁ EXCEL ZALO (MODULE W21)
               </h2>
               <div class="w21-subtitle">
-                Đơn vị: ${this.metadata.legal_name} • MST: ${this.metadata.legal_mst} • Tổ hợp: ${this.metadata.office_address}
+                Đơn vị: ${this.metadata.legal_name} • MST: ${this.metadata.legal_mst} • Xưởng: ${this.metadata.office_address}
               </div>
             </div>
             <div>

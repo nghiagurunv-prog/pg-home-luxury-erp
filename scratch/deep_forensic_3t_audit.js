@@ -405,8 +405,8 @@ if (!apiCode.includes("PROTO_KEYS") || !apiCode.includes("preservedExec") || !ap
   console.error("❌ API SECURITY INVARIANT FAILED: Missing PROTO_KEYS / preservedExec / 31-day attendance sync in api/index.js!");
   err3++;
 }
-if (!swCode.includes("pg-home-erp-v2026.11.14-v40") || !swCode.includes("pathname.startsWith('/api/')")) {
-  console.error("❌ SERVICE WORKER INVARIANT FAILED: Missing v40 cache name or /api/ Network-First rule in web_app/sw.js!");
+if (!/pg-home-erp-v2026\.11\.\d+-v(?:4\d|[5-9]\d)/.test(swCode) || !swCode.includes("pathname.startsWith('/api/')")) {
+  console.error("❌ SERVICE WORKER INVARIANT FAILED: Missing >=v40 cache name or /api/ Network-First rule in web_app/sw.js!");
   err3++;
 }
 

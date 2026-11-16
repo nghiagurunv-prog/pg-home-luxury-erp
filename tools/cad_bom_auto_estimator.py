@@ -7,7 +7,7 @@ Quy chuẩn pháp lý & Thương hiệu:
 - Đơn vị: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng
   (Thương hiệu: CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY)
 - Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
-- Tổ hợp Văn phòng & Nhà máy Sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+- Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
 - Mã số thuế / MST: 042203002931 | Hotline: 0986.722.324
 ===================================================================================
 Chức năng kỹ thuật:
@@ -76,7 +76,7 @@ LEGAL_BRAND_INFO = {
     "dai_dien_phap_luat": "Nguyễn Trọng Nghĩa",
     "dia_chi_dkkd": "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
     "to_hop_van_phong_nha_may": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-    "danh_xung_san_xuat": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    "danh_xung_san_xuat": "Xưởng sản xuất Nội thất Phú Gia",
     "hotline": "0986.722.324"
 }
 

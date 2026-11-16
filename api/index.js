@@ -25,11 +25,25 @@ const BLOCKED_CLOUD_DATA_FILES = new Set([
   'audit_log.json'
 ]);
 
+const SENSITIVE_DIRECTOR_KEYS = [
+  'ccscMonths',
+  'contracts',
+  'users',
+  'salaryT8',
+  'salaryT9',
+  'ccscT8T9',
+  'directorVault',
+  'ccsc_director_vault',
+  'director_ccsc_vault',
+  'bankAccounts',
+  'directorPin'
+];
+
 const ROLE_FORBIDDEN_WRITE_KEYS = {
-  XUONG_VATTU: new Set(['ccscMonths', 'contracts', 'users', 'salaryT8', 'salaryT9', 'ccscT8T9']),
-  VANPHONG_SALE: new Set(['ccscMonths', 'users', 'salaryT8', 'salaryT9', 'ccscT8T9']),
-  DU_TOAN_SALE: new Set(['ccscMonths', 'users', 'salaryT8', 'salaryT9', 'ccscT8T9']),
-  STAFF_SYNC: new Set(['ccscMonths', 'users', 'salaryT8', 'salaryT9', 'ccscT8T9'])
+  XUONG_VATTU: new Set(SENSITIVE_DIRECTOR_KEYS),
+  VANPHONG_SALE: new Set(['ccscMonths', 'users', 'salaryT8', 'salaryT9', 'ccscT8T9', 'directorVault', 'ccsc_director_vault', 'director_ccsc_vault', 'bankAccounts', 'directorPin']),
+  DU_TOAN_SALE: new Set(['ccscMonths', 'users', 'salaryT8', 'salaryT9', 'ccscT8T9', 'directorVault', 'ccsc_director_vault', 'director_ccsc_vault', 'bankAccounts', 'directorPin']),
+  STAFF_SYNC: new Set(SENSITIVE_DIRECTOR_KEYS)
 };
 
 // In-memory Edge TTL Cache 5s chống bão đọc Cloud KV/Supabase (I30)
@@ -66,6 +80,13 @@ function verifySessionToken(tokenHeader) {
     }
   }
   if (!obj || !obj.username || !obj.role || !obj.issued_at || !obj._sig) return null;
+
+  // Giới hạn thời hạn hiệu lực session token (30 ngày), chống replay attack
+  const issuedMs = Date.parse(obj.issued_at);
+  if (isNaN(issuedMs) || (Date.now() - issuedMs > 30 * 24 * 3600 * 1000) || (issuedMs > Date.now() + 300000)) {
+    return null;
+  }
+
   const expected = signSessionToken(String(obj.username), String(obj.role), String(obj.issued_at))._sig;
   try {
     const a = Buffer.from(String(obj._sig), 'utf8');
@@ -79,9 +100,11 @@ function verifySessionToken(tokenHeader) {
 
 function isAllowedOrigin(origin) {
   if (!origin) return true;
-  const o = String(origin).toLowerCase();
+  const o = String(origin).toLowerCase().trim();
   return (
+    o === 'http://localhost' ||
     o.startsWith('http://localhost:') ||
+    o === 'http://127.0.0.1' ||
     o.startsWith('http://127.0.0.1:') ||
     o === 'https://nghiagurunv-prog.github.io' ||
     o.endsWith('.vercel.app')
@@ -254,7 +277,12 @@ async function cloudLoadState() {
       if (res.ok) {
         const json = await res.json();
         if (json && json.result) {
-          return typeof json.result === 'string' ? JSON.parse(json.result) : json.result;
+          try {
+            const parsed = typeof json.result === 'string' ? JSON.parse(json.result) : json.result;
+            return sanitizeProto(parsed);
+          } catch (e) {
+            return null;
+          }
         }
       }
     }
@@ -272,7 +300,7 @@ async function cloudLoadState() {
         if (tableRes.ok) {
           const rows = await tableRes.json();
           if (Array.isArray(rows) && rows.length > 0 && rows[0].value) {
-            return rows[0].value;
+            return sanitizeProto(rows[0].value);
           }
         }
       } catch (e) {
@@ -288,7 +316,8 @@ async function cloudLoadState() {
         signal: createTimeoutSignal(4000)
       });
       if (storageRes.ok) {
-        return await storageRes.json();
+        const loadedJson = await storageRes.json();
+        return sanitizeProto(loadedJson);
       }
     }
   } catch (err) {
@@ -398,9 +427,63 @@ function getStateUpdatedAt(state) {
   return null;
 }
 
+// --- BẢO MẬT HTTP SECURITY HEADERS & INTERCEPTOR (X-Content-Type-Options & Cache-Control) ---
+function applySecurityHeaders(res) {
+  if (res && res.setHeader) {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  }
+}
+
+let _originalHandlerExport = undefined;
+Object.defineProperty(module, 'exports', {
+  get() { return _originalHandlerExport; },
+  set(fn) {
+    if (typeof fn === 'function') {
+      _originalHandlerExport = async function(req, res) {
+        applySecurityHeaders(res);
+        return fn(req, res);
+      };
+      Object.assign(_originalHandlerExport, fn);
+    } else {
+      _originalHandlerExport = fn;
+    }
+  },
+  configurable: true,
+  enumerable: true
+});
+
+// --- PHÒNG VỆ CHỐNG PROTOTYPE POLLUTION ĐA TẦNG ---
+function sanitizeProto(obj, depth = 0) {
+  if (!obj || typeof obj !== 'object' || depth > 10) return obj;
+  if (Array.isArray(obj)) {
+    for (let i = 0; i < obj.length; i++) {
+      obj[i] = sanitizeProto(obj[i], depth + 1);
+    }
+    return obj;
+  }
+  const PROTO_KEYS = ['__proto__', 'constructor', 'prototype'];
+  for (const pk of PROTO_KEYS) {
+    if (Object.prototype.hasOwnProperty.call(obj, pk)) {
+      delete obj[pk];
+    }
+  }
+  for (const key of Object.keys(obj)) {
+    if (PROTO_KEYS.includes(key)) {
+      delete obj[key];
+      continue;
+    }
+    if (obj[key] && typeof obj[key] === 'object') {
+      obj[key] = sanitizeProto(obj[key], depth + 1);
+    }
+  }
+  return obj;
+}
+
 // --- CÔ LẬP DỮ LIỆU TRÊN BẢN DEPLOY (CHỈ GIỮ VĂN PHÒNG & XƯỞNG, CẮT BỎ CCSC & GIÁM ĐỐC) ---
-function sanitizeStateForDeploy(rawState) {
+function sanitizeStateForDeploy(rawState, depth = 0) {
   if (!rawState || typeof rawState !== 'object') return {};
+  if (depth > 12) return {};
   const clean = { ...rawState };
   // Tuyệt đối không trả dữ liệu CCSC 12 tháng, lợi nhuận bỏ túi BGĐ hoặc lương BLĐ lên Cloud Deploy
   clean.ccscMonths = [];
@@ -409,6 +492,9 @@ function sanitizeStateForDeploy(rawState) {
   delete clean.salaryT9;
   delete clean.directorVault;
   delete clean.ccsc_director_vault;
+  delete clean.director_ccsc_vault;
+  delete clean.bankAccounts;
+  delete clean.directorPin;
   if (Array.isArray(clean.expenses)) {
     clean.expenses = clean.expenses.filter(item => item && item.id !== 'CP-03' && !String(item.name || '').includes('Ban Lãnh Đạo'));
   }
@@ -430,14 +516,23 @@ const MAX_CLOUD_BODY_BYTES = 10 * 1024 * 1024;
 
 async function parseRequestBody(req) {
   if (req.body !== undefined && req.body !== null) {
-    if (typeof req.body === 'object') return req.body;
-    if (typeof req.body === 'string' && req.body.trim()) {
+    if (Buffer.isBuffer(req.body)) {
       try {
-        return JSON.parse(req.body);
+        const str = req.body.toString('utf8').trim();
+        return str ? sanitizeProto(JSON.parse(str)) : {};
       } catch (e) {
         return {};
       }
     }
+    if (typeof req.body === 'object') return sanitizeProto(req.body);
+    if (typeof req.body === 'string' && req.body.trim()) {
+      try {
+        return sanitizeProto(JSON.parse(req.body));
+      } catch (e) {
+        return {};
+      }
+    }
+    return {};
   }
   if (!req || typeof req.on !== 'function') {
     return {};
@@ -459,7 +554,7 @@ async function parseRequestBody(req) {
     req.on('end', () => {
       if (aborted) return;
       try {
-        resolve(body ? JSON.parse(body) : {});
+        resolve(body.trim() ? sanitizeProto(JSON.parse(body)) : {});
       } catch (e) {
         resolve({});
       }
@@ -469,21 +564,28 @@ async function parseRequestBody(req) {
 }
 
 module.exports = async (req, res) => {
-  const reqOrigin = (req.headers['origin'] || '').toString().trim();
-  const corsOrigin = isAllowedOrigin(reqOrigin) && reqOrigin ? reqOrigin : 'https://nghiagurunv-prog.github.io';
-  res.setHeader('Access-Control-Allow-Origin', corsOrigin);
-  res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Actor, X-Role, X-PG-Role, X-PG-Actor, X-PG-Token, X-Director-PIN');
-  res.setHeader('Cache-Control', 'no-store, must-revalidate');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
+  try {
+    const reqOrigin = (req.headers && (req.headers['origin'] || req.headers['referer']) || '').toString().trim();
+    const corsOrigin = isAllowedOrigin(reqOrigin) && reqOrigin ? reqOrigin : 'https://nghiagurunv-prog.github.io';
+    res.setHeader('Access-Control-Allow-Origin', corsOrigin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Actor, X-Role, X-PG-Role, X-PG-Actor, X-PG-Token, X-Director-PIN, X-Requested-With, Cache-Control, Pragma');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    res.setHeader('Cache-Control', 'no-store, must-revalidate');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(204).end();
-  }
+    if (req.method === 'OPTIONS') {
+      return res.status(204).end();
+    }
 
-  const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  const pathname = urlObj.pathname;
+    let pathname = '';
+    try {
+      const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+      pathname = urlObj.pathname;
+    } catch (e) {
+      pathname = String(req.url || '/').split('?')[0];
+    }
 
   if (req.method === 'GET') {
     if (pathname === '/api/local-ccsc-vault' || pathname.startsWith('/local-admin-assets')) {
@@ -563,13 +665,20 @@ module.exports = async (req, res) => {
     }
 
     if (pathname === '/api/zalo-live-attendance') {
+      if (res && res.setHeader) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      }
       const diskAtt = readJson('zalo_live_attendance.json', {});
       const state = await loadCurrentState();
       const cloudOverrides = (state && state.zaloAttendanceOverrides && typeof state.zaloAttendanceOverrides === 'object')
         ? state.zaloAttendanceOverrides
         : {};
+      const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
+      const realDayT11 = (vnNow.getUTCFullYear() === 2026 && (vnNow.getUTCMonth() + 1) === 11) ? vnNow.getUTCDate() : 30;
+      const computedDay = Math.min(30, Math.max(Number(diskAtt.current_day) || 0, realDayT11));
       const merged = {
         ...diskAtt,
+        current_day: computedDay,
         custom_overrides: {
           ...((diskAtt && diskAtt.custom_overrides) || {}),
           ...cloudOverrides
@@ -652,12 +761,7 @@ module.exports = async (req, res) => {
         return res.status(400).json({ status: 'error', message: 'Payload không hợp lệ.' });
       }
 
-      const PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-      for (const pk of PROTO_KEYS) {
-        if (Object.prototype.hasOwnProperty.call(incoming, pk)) {
-          delete incoming[pk];
-        }
-      }
+      sanitizeProto(incoming);
 
       // Field-Level ACL & Sanitized-Payload Guard: Bảo toàn CCSC / CP-03 / ADMIN / Accessories.profit
       const existingState = await loadCurrentState();
@@ -669,6 +773,15 @@ module.exports = async (req, res) => {
             stateToSave[fKey] = existingState[fKey];
           } else {
             delete stateToSave[fKey];
+          }
+        }
+      }
+      if (roleCheck.role !== 'ADMIN' && existingState && typeof existingState === 'object') {
+        for (const sKey of SENSITIVE_DIRECTOR_KEYS) {
+          if (existingState[sKey] !== undefined) {
+            stateToSave[sKey] = existingState[sKey];
+          } else {
+            delete stateToSave[sKey];
           }
         }
       }
@@ -778,11 +891,16 @@ module.exports = async (req, res) => {
       const nowIso = new Date().toISOString();
       const patchedKeys = [];
       const forbiddenSet = ROLE_FORBIDDEN_WRITE_KEYS[roleCheck.role];
-      const PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+      sanitizeProto(patches);
+      if (roleCheck.role !== 'ADMIN') {
+        for (const sKey of SENSITIVE_DIRECTOR_KEYS) {
+          delete patches[sKey];
+        }
+      }
 
       // Merge nguyên tử từng key tuân thủ Field-Level ACL & Prototype Guard
       for (const key of Object.keys(patches)) {
-        if (PROTO_KEYS.has(key)) continue;
         if (forbiddenSet && forbiddenSet.has(key)) continue;
         if (patches[key] !== undefined) {
           baseState[key] = patches[key];
@@ -866,6 +984,9 @@ module.exports = async (req, res) => {
     }
 
     if (pathname === '/api/zalo-sync-attendance') {
+      if (res && res.setHeader) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      }
       const roleCheck = validateRole(req, { mandatory: true });
       if (!roleCheck.allowed) {
         return res.status(roleCheck.status).json({
@@ -903,7 +1024,10 @@ module.exports = async (req, res) => {
         await cloudSaveState(baseState);
       }
 
-      const outAtt = { ...diskAtt, custom_overrides: overrides, synced_at: new Date().toISOString() };
+      const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
+      const realDayT11 = (vnNow.getUTCFullYear() === 2026 && (vnNow.getUTCMonth() + 1) === 11) ? vnNow.getUTCDate() : 30;
+      const computedDay = Math.min(30, Math.max(Number(diskAtt.current_day) || 0, realDayT11));
+      const outAtt = { ...diskAtt, current_day: computedDay, custom_overrides: overrides, synced_at: new Date().toISOString() };
       writeJson('zalo_live_attendance.json', outAtt);
       return res.status(200).json(outAtt);
     }
@@ -954,5 +1078,22 @@ module.exports = async (req, res) => {
     return res.status(200).json({ status: 'ok' });
   }
 
-  return res.status(405).json({ status: 'error', message: 'Method not allowed' });
+    return res.status(405).json({ status: 'error', message: 'Method not allowed' });
+  } catch (err) {
+    console.error('[CloudAPI] Unhandled Error:', err);
+    try {
+      applySecurityHeaders(res);
+      const reqOrigin = (req.headers && (req.headers['origin'] || req.headers['referer']) || '').toString().trim();
+      const corsOrigin = isAllowedOrigin(reqOrigin) && reqOrigin ? reqOrigin : 'https://nghiagurunv-prog.github.io';
+      res.setHeader('Access-Control-Allow-Origin', corsOrigin);
+      res.setHeader('Vary', 'Origin');
+    } catch (e) {}
+    if (!res.headersSent) {
+      return res.status(500).json({
+        status: 'error',
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Lỗi xử lý nội bộ Cloud API.'
+      });
+    }
+  }
 };

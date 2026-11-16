@@ -1,183 +1,4 @@
 {
-  "ccscMonths": [
-    {
-      "m": 1,
-      "name": "Tháng 1",
-      "sales": 250000000,
-      "debt": 25000000,
-      "cash": 225000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 3000000,
-      "bpkd": 15000000,
-      "qlx": 21000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 2,
-      "name": "Tháng 2",
-      "sales": 80000000,
-      "debt": 8000000,
-      "cash": 72000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 1000000,
-      "bpkd": 7500000,
-      "qlx": 21000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 3,
-      "name": "Tháng 3",
-      "sales": 220000000,
-      "debt": 22000000,
-      "cash": 198000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 3000000,
-      "bpkd": 14500000,
-      "qlx": 21000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 4,
-      "name": "Tháng 4",
-      "sales": 300000000,
-      "debt": 30000000,
-      "cash": 270000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 4000000,
-      "bpkd": 18000000,
-      "qlx": 21000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 5,
-      "name": "Tháng 5",
-      "sales": 350000000,
-      "debt": 35000000,
-      "cash": 315000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 4500000,
-      "bpkd": 19000000,
-      "qlx": 21000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 6,
-      "name": "Tháng 6",
-      "sales": 289578000,
-      "debt": 240000000,
-      "cash": 49578000,
-      "bld": 12000000,
-      "hiep_cb": 3500000,
-      "hiep_sale": 1978900,
-      "bpkd": 16923076,
-      "qlx": 11961539,
-      "thue": 13000000,
-      "isActual": true
-    },
-    {
-      "m": 7,
-      "name": "Tháng 7",
-      "sales": 450000000,
-      "debt": 67500000,
-      "cash": 382500000,
-      "bld": 19970529,
-      "hiep_cb": 6500000,
-      "hiep_sale": 5000000,
-      "bpkd": 11691538,
-      "qlx": 22500000,
-      "thue": 13000000,
-      "isActual": true
-    },
-    {
-      "m": 8,
-      "name": "Tháng 8",
-      "sales": 242051705,
-      "debt": 69803651,
-      "cash": 172248054,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 3000000,
-      "bpkd": 10500000,
-      "qlx": 19615385,
-      "mkt": 12000000,
-      "bhxh": 6600000,
-      "thue": 13000000,
-      "pk_profit": 2652000,
-      "isActual": true
-    },
-    {
-      "m": 9,
-      "name": "Tháng 9",
-      "sales": 287782767,
-      "debt": 138066647,
-      "cash": 149716120,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 7000000,
-      "bpkd": 9865385,
-      "qlx": 20250000,
-      "mkt": 12000000,
-      "bhxh": 6600000,
-      "thue": 13000000,
-      "pk_profit": 9000000,
-      "isActual": true
-    },
-    {
-      "m": 10,
-      "name": "Tháng 10",
-      "sales": 480000000,
-      "debt": 48000000,
-      "cash": 432000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 6000000,
-      "bpkd": 18000000,
-      "qlx": 21000000,
-      "mkt": 20000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 11,
-      "name": "Tháng 11",
-      "sales": 580000000,
-      "debt": 58000000,
-      "cash": 522000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 8000000,
-      "bpkd": 22000000,
-      "qlx": 21000000,
-      "mkt": 20000000,
-      "thue": 13000000,
-      "isActual": false
-    },
-    {
-      "m": 12,
-      "name": "Tháng 12",
-      "sales": 520000000,
-      "debt": 52000000,
-      "cash": 468000000,
-      "bld": 12000000,
-      "hiep_cb": 6500000,
-      "hiep_sale": 7000000,
-      "bpkd": 20000000,
-      "qlx": 21000000,
-      "mkt": 20000000,
-      "thue": 13000000,
-      "isActual": false
-    }
-  ],
   "materials": [
     {
       "code": "VT-01",
@@ -528,7 +349,8 @@
       "comm": 0,
       "date": "10/08/2026",
       "month": 8,
-      "status": "Đã bàn giao 100%"
+      "status": "Đã bàn giao 100%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-0802",
@@ -541,7 +363,8 @@
       "comm": 0,
       "date": "15/08/2026",
       "month": 8,
-      "status": "Đã bàn giao 100%"
+      "status": "Đã bàn giao 100%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-0901",
@@ -554,7 +377,8 @@
       "comm": 0,
       "date": "28/08/2026",
       "month": 9,
-      "status": "Đang thi công 80%"
+      "status": "Đang thi công 80%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-0902",
@@ -567,7 +391,8 @@
       "comm": 2123150,
       "date": "05/09/2026",
       "month": 9,
-      "status": "Gần hoàn thành 95%"
+      "status": "Gần hoàn thành 95%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-0903",
@@ -580,7 +405,8 @@
       "comm": 3500000,
       "date": "12/09/2026",
       "month": 9,
-      "status": "Đang thi công 60%"
+      "status": "Đang thi công 60%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-0904",
@@ -593,7 +419,8 @@
       "comm": 4500000,
       "date": "01/09/2026",
       "month": 9,
-      "status": "Đã bàn giao 100%"
+      "status": "Đã bàn giao 100%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-1001",
@@ -606,7 +433,8 @@
       "comm": 0,
       "date": "05/10/2026",
       "month": 10,
-      "status": "Đang sản xuất & đặt cánh ALD"
+      "status": "Đang sản xuất & đặt cánh ALD",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-1002",
@@ -619,7 +447,8 @@
       "comm": 0,
       "date": "17/10/2026",
       "month": 10,
-      "status": "Đang thi công 65%"
+      "status": "Đang thi công 65%",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-1003",
@@ -633,7 +462,8 @@
       "date": "16/10/2026",
       "month": 10,
       "status": "Đã thi công 95% (Mới thu 50%)",
-      "sourcePdf": "Bac_Phat_kich_thuoc_chot_final.pdf"
+      "sourcePdf": "Bac_Phat_kich_thuoc_chot_final.pdf",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-1005",
@@ -646,7 +476,8 @@
       "comm": 3250000,
       "date": "28/10/2026",
       "month": 10,
-      "status": "Vừa ra ván Lam Giang (ĐH29767)"
+      "status": "Vừa ra ván Lam Giang (ĐH29767)",
+      "paid": 0
     },
     {
       "code": "HĐ-2026-1101",
@@ -659,119 +490,8 @@
       "comm": 0,
       "date": "06/11/2026",
       "month": 11,
-      "status": "Đang sản xuất & lắp đặt 55%"
-    }
-  ],
-  "users": [
-    {
-      "id": 1,
-      "username": "giamdoc",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Nguyễn Viết Nghĩa",
-      "phone": "0986.722.324",
-      "role": "ADMIN",
-      "dept": "Ban Giám Đốc",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 2,
-      "username": "thaixuong",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Nguyễn Văn Thái",
-      "phone": "0915.223.456",
-      "role": "XUONG_VATTU",
-      "dept": "Quản lý xưởng sản xuất",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 3,
-      "username": "vuvattu",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Hoàng Công Vũ",
-      "phone": "0911.006.880",
-      "role": "XUONG_VATTU",
-      "dept": "Kỹ thuật bóc tách vật tư / CNC",
-      "createdAt": "2026-08-15",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 4,
-      "username": "hoatho",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Hà Viết Hòa",
-      "phone": "0972.334.556",
-      "role": "THO_XUONG",
-      "dept": "Thợ Cả / Kết cấu",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 5,
-      "username": "haotho",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Lương Thể Hào",
-      "phone": "0983.445.667",
-      "role": "THO_XUONG",
-      "dept": "Thợ chính lắp ráp",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 6,
-      "username": "thoantho",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Lê Văn Thoan",
-      "phone": "0976.556.778",
-      "role": "THO_XUONG",
-      "dept": "Thợ máy dán cạnh tự động & CNC",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 7,
-      "username": "anhtho",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Trần Văn Anh",
-      "phone": "0968.667.889",
-      "role": "THO_XUONG",
-      "dept": "Thợ lắp đặt & hoàn thiện công trình",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 8,
-      "username": "tuananh",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Tuấn Anh",
-      "phone": "0971.778.990",
-      "role": "THO_XUONG",
-      "dept": "Thợ phụ lắp ráp & đóng gói xưởng",
-      "createdAt": "2026-09-01",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 9,
-      "username": "hiepsale",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Tống Trần Hiệp",
-      "phone": "0977.112.233",
-      "role": "VANPHONG_SALE",
-      "dept": "Văn phòng & Sale Admin & 3D",
-      "createdAt": "2026-08-20",
-      "status": "ACTIVE"
-    },
-    {
-      "id": 10,
-      "username": "dungsale",
-      "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
-      "fullName": "Đường Việt Dũng",
-      "phone": "0982.889.901",
-      "role": "VANPHONG_SALE",
-      "dept": "Phòng Kinh Doanh & Sale dự án",
-      "createdAt": "2026-08-01",
-      "status": "ACTIVE"
+      "status": "Đang sản xuất & lắp đặt 55%",
+      "paid": 0
     }
   ],
   "debts": [
@@ -787,7 +507,8 @@
       "risk": "Thấp",
       "month": 9,
       "_isOverdue": true,
-      "_daysOver": 15
+      "_daysOver": 17,
+      "debt": 0
     },
     {
       "client": "Chị Phượng (Nghi Xuân)",
@@ -801,7 +522,8 @@
       "risk": "Thấp",
       "month": 9,
       "_isOverdue": true,
-      "_daysOver": 50
+      "_daysOver": 52,
+      "debt": 0
     },
     {
       "client": "Anh Tuấn (TP. Hà Tĩnh)",
@@ -815,7 +537,8 @@
       "risk": "Quá hạn",
       "month": 9,
       "_isOverdue": true,
-      "_daysOver": 30
+      "_daysOver": 32,
+      "debt": 0
     },
     {
       "client": "Anh Hào (Kỳ Anh)",
@@ -828,7 +551,8 @@
       "deadline": "Đã thu đủ",
       "risk": "An toàn",
       "month": 9,
-      "_isOverdue": false
+      "_isOverdue": false,
+      "debt": 0
     },
     {
       "client": "Chị Hoa (Biệt Thự Thạch Bàn)",
@@ -841,7 +565,9 @@
       "deadline": "15/11/2026",
       "risk": "Thấp",
       "month": 10,
-      "_isOverdue": false
+      "_isOverdue": true,
+      "debt": 0,
+      "_daysOver": 1
     },
     {
       "client": "Bác Phát (Đường 26/03 - TP. Hà Tĩnh)",
@@ -855,7 +581,8 @@
       "risk": "Cần thu ngay",
       "month": 10,
       "_isOverdue": true,
-      "_daysOver": 6
+      "_daysOver": 8,
+      "debt": 0
     },
     {
       "client": "Bác Sĩ Duẫn (TP. Hà Tĩnh)",
@@ -868,7 +595,8 @@
       "deadline": "20/11/2026",
       "risk": "Thấp",
       "month": 10,
-      "_isOverdue": false
+      "_isOverdue": false,
+      "debt": 0
     },
     {
       "client": "Nhà Anh Nam (TP. Hà Tĩnh)",
@@ -881,7 +609,8 @@
       "deadline": "25/11/2026",
       "risk": "Thấp",
       "month": 11,
-      "_isOverdue": false
+      "_isOverdue": false,
+      "debt": 0
     },
     {
       "client": "Nhà Anh Công (Hà Tĩnh)",
@@ -894,7 +623,8 @@
       "deadline": "18/11/2026",
       "risk": "Thấp",
       "month": 10,
-      "_isOverdue": false
+      "_isOverdue": false,
+      "debt": 0
     }
   ],
   "supplierDebts": [
@@ -906,7 +636,8 @@
       "note": "Đơn trả SON00337 trừ 750k | Đối soát DON00216-274",
       "deadline": "31/10/2026",
       "status": "Cần đối soát",
-      "group": "Đặt hàng Phú Gia - NT"
+      "group": "Đặt hàng Phú Gia - NT",
+      "paid": 0
     },
     {
       "ncc": "Kính Việt Nhật - VSG",
@@ -916,7 +647,8 @@
       "note": "Đơn kính Chị Hoa & vách tắm kính",
       "deadline": "05/11/2026",
       "status": "Chờ giao hàng",
-      "group": "KÍNH VIỆT NHẬT - PHÚ GIA LUXURY"
+      "group": "KÍNH VIỆT NHẬT - PHÚ GIA LUXURY",
+      "paid": 0
     },
     {
       "ncc": "Gỗ Melamine Cường Thịnh",
@@ -926,7 +658,8 @@
       "note": "Gối đầu theo từng lô ván xuất xưởng",
       "deadline": "10/11/2026",
       "status": "Đúng hạn",
-      "group": "Chốt màu, đặt hàng Cường Thịnh"
+      "group": "Chốt màu, đặt hàng Cường Thịnh",
+      "paid": 0
     },
     {
       "ncc": "Tổng Kho Lam Giang",
@@ -936,7 +669,8 @@
       "note": "Sổ nợ 31/10: 164.33M - Dung CK 16.838M (02/11 VietinBank). Đơn DH29930 (496k) Vũ đã CK Techcombank dứt điểm lúc 14:33 ngày 04/11",
       "deadline": "10/11/2026",
       "status": "Đối soát thường kỳ",
-      "group": "LamGiang - NT Phú Gia (TP HT)"
+      "group": "LamGiang - NT Phú Gia (TP HT)",
+      "paid": 0
     },
     {
       "ncc": "Phụ Kiện Quốc Tâm",
@@ -946,7 +680,8 @@
       "note": "Sổ nợ T296: Nợ 40.92M - Dung CK 15M (02/11 VietinBank) = 25.92M + HĐ Led 04/11 (170k) + HĐ Sập/Ray 05/11 (80k) = 26.17M (Dưới hạn mức 30M an toàn)",
       "deadline": "15/11/2026",
       "status": "Đúng hạn",
-      "group": "QUỐC TÂM Phú Gia"
+      "group": "QUỐC TÂM Phú Gia",
+      "paid": 0
     },
     {
       "ncc": "Hoàng Hà Ceramic PVC",
@@ -956,7 +691,8 @@
       "note": "Cọc 50%, thanh toán dứt điểm khi giao hàng",
       "deadline": "03/11/2026",
       "status": "Chờ nghiệm thu",
-      "group": "Đặt hàng Ceramic Hoàng Hà HY"
+      "group": "Đặt hàng Ceramic Hoàng Hà HY",
+      "paid": 0
     },
     {
       "ncc": "Gỗ Đức Anh (Gỗ sồi thịt)",
@@ -966,7 +702,8 @@
       "note": "Đơn 13.2M đã tất toán 100% (15/02 trả 10M + 14/05 trả 3.2M) theo Zalo Batch 4",
       "deadline": "Đã tất toán",
       "status": "Đã tất toán 0đ",
-      "group": "Đặt hàng gỗ thịt nhà Đức Anh - Thu Hương Hà Tĩnh"
+      "group": "Đặt hàng gỗ thịt nhà Đức Anh - Thu Hương Hà Tĩnh",
+      "paid": 0
     },
     {
       "ncc": "Đặt Cánh Acrylic NTD / ALD",
@@ -976,7 +713,8 @@
       "note": "PO-1002 (11.1 md = 12.21M) + PO-1015 (18.2 m2 = 22.75M) = 34.96M",
       "deadline": "15/11/2026",
       "status": "Đúng hạn",
-      "group": "Đặt hàng Acrylic ALD"
+      "group": "Đặt hàng Acrylic ALD",
+      "paid": 0
     },
     {
       "ncc": "Gương Bỉ Hà Tĩnh",
@@ -986,7 +724,8 @@
       "note": "Theo PO-2026-1009 phòng tắm Master",
       "deadline": "06/11/2026",
       "status": "Gia công",
-      "group": "Đặt hàng Kính, Gương Phú Gia"
+      "group": "Đặt hàng Kính, Gương Phú Gia",
+      "paid": 0
     }
   ],
   "accessories": [
@@ -997,8 +736,7 @@
       "brand": "Hafele",
       "month": 8,
       "price": 8840000,
-      "cost": 6188000,
-      "profit": 2652000
+      "cost": 6188000
     },
     {
       "id": "PK-02",
@@ -1007,8 +745,7 @@
       "brand": "Blum & Eurogold",
       "month": 9,
       "price": 14800000,
-      "cost": 10360000,
-      "profit": 4440000
+      "cost": 10360000
     },
     {
       "id": "PK-03",
@@ -1017,8 +754,7 @@
       "brand": "Eurogold",
       "month": 9,
       "price": 15200000,
-      "cost": 10640000,
-      "profit": 4560000
+      "cost": 10640000
     },
     {
       "id": "PK-04",
@@ -1027,8 +763,7 @@
       "brand": "Hafele",
       "month": 10,
       "price": 30000000,
-      "cost": 21000000,
-      "profit": 9000000
+      "cost": 21000000
     },
     {
       "id": "PK-05",
@@ -1037,8 +772,7 @@
       "brand": "Kadinax & Blum",
       "month": 10,
       "price": 14290000,
-      "cost": 10003000,
-      "profit": 4287000
+      "cost": 10003000
     },
     {
       "id": "PK-06",
@@ -1047,8 +781,7 @@
       "brand": "Hafele & Eurogold",
       "month": 10,
       "price": 56000000,
-      "cost": 39200000,
-      "profit": 16800000
+      "cost": 39200000
     },
     {
       "id": "PK-07",
@@ -1057,8 +790,7 @@
       "brand": "Blum & Hafele",
       "month": 11,
       "price": 125000000,
-      "cost": 87500000,
-      "profit": 37500000
+      "cost": 87500000
     }
   ],
   "expenses": [
@@ -1082,17 +814,6 @@
       "diff": "0 đ (Chuẩn)",
       "note": "Hợp đồng thuê xưởng 2026",
       "approver": "Ban Giám Đốc",
-      "month": 9
-    },
-    {
-      "id": "CP-03",
-      "name": "Lương Ban Lãnh Đạo (Giám Đốc Nghĩa)",
-      "recipient": "Nguyễn Viết Nghĩa",
-      "budget": "12,000,000 đ/tháng",
-      "actual": 12000000,
-      "diff": "0 đ (Chuẩn)",
-      "note": "Cố định chuẩn CCSC Col G",
-      "approver": "HĐQT / Ban GĐ",
       "month": 9
     },
     {
@@ -1491,7 +1212,7 @@
       "category": "Kính cường lực 8-10mm, Kính màu ốp bếp, Phụ kiện nhôm kính",
       "supplier": "Kính Việt Nhật VSG (Thoan VSG)",
       "members": 6,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đang sản xuất",
       "debt": "Đã cọc 40% (1,110,720 đ) / Tổng đơn 2,776,800 đ",
       "doc": "/chung_tu/07_DON_DAT_KINH_VIET_NHAT_2776K_30_10_2026.jpg",
@@ -1504,7 +1225,7 @@
       "category": "Gỗ thịt tự nhiên (Gõ đỏ Pachy, Óc chó Bắc Mỹ, Sồi Nga)",
       "supplier": "Xưởng Cường Gỗ Thịt (Hà Nội)",
       "members": 4,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Gia công & Ghép mộng",
       "debt": "Đơn giá 1.700.000 đ/m2 cửa gỗ, cọc theo chuyến xe",
       "doc": "Hồ sơ bóc tách gỗ thịt (995 tệp Zalo)",
@@ -1517,7 +1238,7 @@
       "category": "Ván phủ Melamine, Phụ kiện ray âm bản lề DTC, Chỉ nẹp dán cạnh",
       "supplier": "Tổng Kho Lam Giang (TP Hà Tĩnh - Ms Hoa)",
       "members": 11,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Cung ứng thường xuyên",
       "debt": "DƯ NỢ: 0 đ (Tổng 0 đ • Đã trả 0 đ)",
       "doc": "/chung_tu/04_DON_DAT_HANG_LAM_GIANG_DH29930_496K_04_11_2026.jpg",
@@ -1530,7 +1251,7 @@
       "category": "Bản lề giảm chấn, Ray bi 3 tầng, Pitton Blumk, Đèn led cảm ứng",
       "supplier": "Phụ Kiện Quốc Tâm (56 Ngô Đức Kế, TP Hà Tĩnh - Trần Quang Tú / Phan Thị Lan)",
       "members": 8,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "An toàn trong hạn mức",
       "debt": "DƯ NỢ: 0 đ (Tổng 0 đ • Đã trả 0 đ)",
       "doc": "/chung_tu/06_HOA_DON_QUOC_TAM_2_CUON_LED_170K_04_11_2026.jpg",
@@ -1543,7 +1264,7 @@
       "category": "Đá nung kết Ceramic Calacatta, Tấm ốp PVC than tre giả đá",
       "supplier": "Hoàng Hà Ceramic PVC (Hưng Yên / Hà Tĩnh)",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Gia công cắt CNC",
       "debt": "Cọc 30-50% đơn hàng đá, thanh toán dứt điểm khi giao tấm",
       "doc": "Bản vẽ bóc tách mặt đá bàn bếp & bàn đảo",
@@ -1556,7 +1277,7 @@
       "category": "Ván Plywood E0, MDF chống ẩm cốt xanh, Ván nhựa Picomat",
       "supplier": "Gỗ NT Cầu Vượt (Hà Tĩnh - 0979137123)",
       "members": 7,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đối soát công nợ",
       "debt": "DƯ NỢ HIỆN TẠI: 0 đ (Đã trừ 1 tấm trả 750.000 đ)",
       "doc": "/chung_tu/01_BANG_DOI_SOAT_CONG_NO_NT_CAU_VUOT_82M_23_10_2026.jpg",
@@ -1569,7 +1290,7 @@
       "category": "Ván Melamine Cường Thịnh cốt MDF/HMR chống ẩm",
       "supplier": "Cường Thịnh (Nga Melamine Cường Thịnh)",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đã chốt bảng màu",
       "debt": "Thanh toán theo từng lô ván xuất xưởng",
       "doc": "Bảng mã màu thực tế Melamine Cường Thịnh",
@@ -1582,7 +1303,7 @@
       "category": "Gỗ sồi Mỹ (Oak) xẻ sấy chuẩn FAS loại 1, Nan gỗ & Tay vịn",
       "supplier": "Sồi Đức Anh - Thu Hương (Hà Tĩnh)",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đã nghiệm thu gạch sổ",
       "debt": "Đã tất toán theo khối lượng nghiệm thu",
       "doc": "Sổ gạch đối soát khối lượng m3 gỗ sồi",
@@ -1595,7 +1316,7 @@
       "category": "Kính tôi cường lực, Gương soi nghệ thuật mài vát cạnh",
       "supplier": "Kính Gương Phú Mỹ (TP Vinh - Nguyễn Thị Thúy)",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Dự phòng khu vực Bắc",
       "debt": "Không có dư nợ quá hạn",
       "doc": "Bảng giá gia công kính TP Vinh",
@@ -1608,7 +1329,7 @@
       "category": "Cánh tủ Acrylic bóng gương No-Line công nghệ Đức",
       "supplier": "Acrylic ALD Hà Nội",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Sẵn sàng nhận bóc tách",
       "debt": "Theo PO-2026-1002 (12,210,000 đ - Đã xuất xưởng)",
       "doc": "PO-2026-1002",
@@ -1621,7 +1342,7 @@
       "category": "Tấm nano than tre, Tấm PVC vân đá cẩm thạch Hoàng Gia",
       "supplier": "Vật Liệu Hoàng Gia",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Sẵn sàng cung ứng",
       "debt": "Thanh toán theo khối lượng giao hàng",
       "doc": "Catalog tấm PVC vân đá 2026",
@@ -1634,7 +1355,7 @@
       "category": "Gương phôi Bỉ AGC tráng bạc 8 lớp, Đèn led cảm ứng viền",
       "supplier": "Xưởng Gương Kính Nghệ Thuật",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đang đặt hàng",
       "debt": "6,800,000 đ (Gia công kính gương)",
       "doc": "Bản vẽ gương bàn phấn & phòng tắm",
@@ -1647,7 +1368,7 @@
       "category": "Sofa bọc nỉ da góc L, Bàn ăn thông minh mặt đá 6-8 ghế Monet",
       "supplier": "Xưởng Đồ Rời Khánh (Hà Nội)",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đã bàn giao",
       "debt": "Theo hợp đồng đồ rời (28,000,000 đ)",
       "doc": "Hình ảnh nghiệm thu sofa & bàn ăn",
@@ -1660,7 +1381,7 @@
       "category": "Vách ốp da nẹp PVD mút D40, Đệm đầu giường bọc da microfiber",
       "supplier": "Cơ sở Bọc Đệm Da Nỉ Hà Tĩnh",
       "members": 5,
-      "lastActivity": "14/11/2026 20:49 (Vừa đồng bộ)",
+      "lastActivity": "16/11/2026 08:48 (Vừa đồng bộ)",
       "status": "Đã nghiệm thu",
       "debt": "0 đ (Đã thanh toán)",
       "doc": "Phiếu xuất kho xưởng bọc đệm",
@@ -1668,7 +1389,7 @@
       "note": "Đệm tựa êm ái tăng độ sang trọng cho phòng ngủ Master biệt thự."
     }
   ],
-  "appVersion": "2026.11.14_v39_ZERO_TDZ_FULL_AUDIT",
+  "appVersion": "2026.11.16_v40_ZERO_TDZ_FULL_REALTIME",
   "timesheets": {
     "8": {
       "month": 8,
@@ -3900,7 +3621,6 @@
           "dept": "Văn phòng",
           "role": "Sale Admin & Thiết kế 3D",
           "days": [
-            "",
             1,
             1,
             1,
@@ -3910,12 +3630,13 @@
             "",
             1,
             1,
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
             "",
             "",
             "",
@@ -3931,7 +3652,7 @@
             "",
             ""
           ],
-          "totalHC": 8
+          "totalHC": 15
         },
         {
           "id": "vp_14_11",
@@ -3939,22 +3660,22 @@
           "dept": "Văn phòng",
           "role": "Phòng Kinh Doanh",
           "days": [
-            "",
             1,
             1,
             1,
             1,
             1,
             1,
-            "",
+            0.5,
             1,
             1,
+            0.5,
+            1,
+            "",
+            1,
             "",
             "",
-            "",
-            "",
-            "",
-            "",
+            1,
             "",
             "",
             "",
@@ -3970,7 +3691,7 @@
             "",
             ""
           ],
-          "totalHC": 8
+          "totalHC": 12
         }
       ],
       "xuong": [
@@ -3990,10 +3711,10 @@
             "",
             1,
             1,
-            "",
-            "",
-            "",
-            "",
+            1,
+            1,
+            1,
+            1,
             "",
             "",
             "",
@@ -4011,7 +3732,7 @@
             "",
             ""
           ],
-          "hc_tot": 9,
+          "hc_tot": 13,
           "ot": [
             2.5,
             2,
@@ -4023,10 +3744,10 @@
             "",
             2,
             2.5,
-            "",
-            "",
-            "",
-            "",
+            2,
+            2,
+            2.5,
+            3.5,
             "",
             "",
             "",
@@ -4044,7 +3765,7 @@
             "",
             ""
           ],
-          "ot_tot": 22
+          "ot_tot": 32
         },
         {
           "id": "x_3_11",
@@ -4052,7 +3773,7 @@
           "dept": "Xưởng",
           "role": "Quản lý xưởng sản xuất",
           "hc": [
-            "",
+            0.5,
             1,
             1,
             1,
@@ -4062,12 +3783,12 @@
             "",
             1,
             1,
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
             "",
             "",
             "",
@@ -4083,7 +3804,7 @@
             "",
             ""
           ],
-          "hc_tot": 8,
+          "hc_tot": 14.5,
           "ot": [
             "",
             "",
@@ -4122,18 +3843,18 @@
           "id": "x_4_11",
           "name": "Lê Văn Thoan",
           "dept": "Xưởng",
-          "role": "Thợ chính / Dán cạnh máy",
+          "role": "Thợ dán cạnh (Đã nghỉ 16/10)",
           "hc": [
             "",
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
             "",
-            1,
-            1,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
             "",
             "",
             "",
@@ -4155,18 +3876,18 @@
             "",
             ""
           ],
-          "hc_tot": 8,
+          "hc_tot": 0,
           "ot": [
             "",
-            1.5,
-            2,
             "",
-            2,
-            1.5,
-            2,
             "",
-            1.5,
-            1.5,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
             "",
             "",
             "",
@@ -4188,7 +3909,7 @@
             "",
             ""
           ],
-          "ot_tot": 12
+          "ot_tot": 0
         },
         {
           "id": "x_5_11",
@@ -4196,6 +3917,13 @@
           "dept": "Xưởng",
           "role": "Kỹ thuật CNC / Bóc tách vật tư",
           "hc": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
             "",
             1,
             1,
@@ -4203,15 +3931,8 @@
             1,
             1,
             1,
-            "",
+            0.5,
             1,
-            1,
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "",
             "",
             "",
@@ -4227,7 +3948,7 @@
             "",
             ""
           ],
-          "hc_tot": 8,
+          "hc_tot": 14.5,
           "ot": [
             "",
             "",
@@ -4278,11 +3999,11 @@
             1,
             1,
             1,
-            "",
-            "",
-            "",
-            "",
-            "",
+            1,
+            1,
+            1,
+            1,
+            1,
             "",
             "",
             "",
@@ -4299,7 +4020,7 @@
             "",
             ""
           ],
-          "hc_tot": 10,
+          "hc_tot": 15,
           "ot": [
             2.5,
             2,
@@ -4311,11 +4032,11 @@
             2,
             2.5,
             2.5,
-            "",
-            "",
-            "",
-            "",
-            "",
+            2,
+            3,
+            2,
+            2,
+            3,
             "",
             "",
             "",
@@ -4332,7 +4053,7 @@
             "",
             ""
           ],
-          "ot_tot": 24
+          "ot_tot": 36
         },
         {
           "id": "x_7_11",
@@ -4350,11 +4071,11 @@
             "",
             1,
             1,
-            "",
-            "",
-            "",
-            "",
-            "",
+            1,
+            1,
+            1,
+            1,
+            1,
             "",
             "",
             "",
@@ -4371,7 +4092,7 @@
             "",
             ""
           ],
-          "hc_tot": 9,
+          "hc_tot": 14,
           "ot": [
             2,
             1.5,
@@ -4383,11 +4104,11 @@
             "",
             2,
             2.5,
-            "",
-            "",
-            "",
-            "",
-            "",
+            2,
+            2,
+            2.5,
+            2,
+            3,
             "",
             "",
             "",
@@ -4404,7 +4125,7 @@
             "",
             ""
           ],
-          "ot_tot": 19
+          "ot_tot": 30.5
         },
         {
           "id": "x_8_11",
@@ -4422,10 +4143,10 @@
             "",
             1,
             1,
-            "",
-            "",
-            "",
-            "",
+            1,
+            1,
+            1,
+            1,
             "",
             "",
             "",
@@ -4443,7 +4164,7 @@
             "",
             ""
           ],
-          "hc_tot": 7.5,
+          "hc_tot": 11.5,
           "ot": [
             "",
             1.5,
@@ -4455,10 +4176,10 @@
             "",
             1.5,
             "",
+            1.5,
             "",
-            "",
-            "",
-            "",
+            1.5,
+            1.5,
             "",
             "",
             "",
@@ -4476,7 +4197,7 @@
             "",
             ""
           ],
-          "ot_tot": 8
+          "ot_tot": 12.5
         }
       ]
     }
@@ -5088,5 +4809,7 @@
       ],
       "createdAt": "26/03/2026"
     }
-  ]
+  ],
+  "attSchemaVersion": "attSchemaV3_20261116",
+  "ccscMonths": []
 }

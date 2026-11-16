@@ -8,11 +8,11 @@
  * Mã số ĐKKD/HKD & MST: 042203002931
  * Đại diện pháp luật: Nguyễn Trọng Nghĩa
  * Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ * Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * Hotline chuẩn duy nhất: 0986.722.324
  *
  * TUÂN THỦ HIẾN PHÁP KỶ LUẬT THÉP:
- * 1. Kỷ luật Thương hiệu & Pháp lý: Chuẩn chỉ 100% địa chỉ, MST, Hotline, đúng danh xưng Tổ hợp Văn phòng & Nhà máy Sản xuất.
+ * 1. Kỷ luật Thương hiệu & Pháp lý: Chuẩn chỉ 100% địa chỉ, MST, Hotline, đúng danh xưng Xưởng sản xuất Nội thất Phú Gia.
  * 2. Kỷ luật Tàng hình (Stealth Protocol): Không pop up, không cướp focus, hoạt động an toàn nền tảng web.
  * 3. Kỷ luật Chống báo cáo láo (Zero-Trust Audit): Tính toán OEE thực tế = A × P × Q từ tham số đo kiểm.
  * 4. Kỷ luật Bảo vệ Hạ tầng: Tối ưu hiệu năng, không rò rỉ bộ nhớ, giao diện Pure SVG/JS không phụ thuộc thư viện ngoài.
@@ -46,7 +46,7 @@
     taxId: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
     registeredOffice: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
-    factoryComplex: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    factoryComplex: 'Xưởng sản xuất Nội thất Phú Gia',
     tradingAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324'
   };
@@ -109,7 +109,7 @@
       code: 'CAM-DRILL-03',
       name: 'Máy Khoan Cam CNC 6 Mặt',
       type: 'Khoan định vị liên kết chốt cam tự động',
-      operator: 'Lê Văn Thoan',
+      operator: 'Hoàng Công Vũ',
       status: 'STANDBY',
       plannedMins: 480,
       operatingMins: 395,
@@ -192,15 +192,15 @@
     },
     {
       id: 'NV04',
-      name: 'Lê Văn Thoan',
-      role: 'Thợ Vận Hành Khoan Cam CNC',
+      name: 'Hoàng Công Vũ',
+      role: 'Kỹ Thuật Khoan Cam CNC & Bóc Tách',
       group: 'Tổ Gia Công Cơ Giới',
       station: 'Máy Khoan Cam CNC 6 Mặt',
       checkInTime: '07:29:12',
       status: 'PRESENT',
       confidence: 98.7,
       standardHours: 8.0,
-      otHours: 0.5,
+      otHours: 0.0,
       terminal: 'Cổng Chính - Ngõ 49 Trương Quốc Dụng',
       avatar: '👷'
     },
@@ -220,8 +220,8 @@
     },
     {
       id: 'NV06',
-      name: 'Tuấn Anh',
-      role: 'Kỹ Thuật Lắp Ráp & KCS',
+      name: 'Lê Tuấn Anh',
+      role: 'Kỹ Thuật Đóng Gói & Lắp Ráp KCS',
       group: 'Tổ KCS & Đóng Gói',
       station: 'Trạm 6: Lắp Ráp & Nghiệm Thu KCS',
       checkInTime: '07:33:02',

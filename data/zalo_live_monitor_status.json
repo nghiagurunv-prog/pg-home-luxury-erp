@@ -2,7 +2,7 @@
   "groups": {
     "g6116598459303638566": {
       "file_count": 259,
-      "indexed_count": 276,
+      "indexed_count": 279,
       "name": "Tổng Kho Ván Lam Giang",
       "category": "SUPPLIER_BOARD",
       "debt_actual": 147492250,
@@ -56,18 +56,19 @@
     },
     "g495486322416346660": {
       "file_count": 64,
-      "indexed_count": 78,
+      "indexed_count": 104,
       "name": "Phụ Kiện Quốc Tâm",
       "category": "SUPPLIER_FITTING",
       "debt_actual": 26170000,
       "short_name": "Quốc Tâm",
-      "cached_files": 48,
+      "cached_files": 67,
       "latest_attachment": {
-        "filename": "1794042402302_3689145980600156662_g4...",
+        "filename": "1794629877402_3689145980600156662_g4...",
         "kind": "INVOICE_OR_DELIVERY_NOTE",
-        "resolution": "212x301",
-        "sha256": "18a5596babc5",
-        "mtime": "2026-11-08 09:35:35",
+        "resolution": "599x850",
+        "size_kb": 89.8,
+        "sha256": "97dcbc9dffc3",
+        "mtime": "2026-11-14 11:46:34",
         "description": "Hóa đơn / Phiếu bán lẻ / Phiếu xuất kho",
         "sender_name": "Tâm Quốc",
         "sender_uid": "3689145980600156662"
@@ -83,14 +84,14 @@
         {
           "uid": "3689145980600156662",
           "name": "Tâm Quốc",
-          "last_active": "2026-11-07 16:06:42",
-          "latest_file": "1794042402302_3689145980600156662_g495486322416346660_t"
+          "last_active": "2026-11-14 11:17:57",
+          "latest_file": "1794629877402_3689145980600156662_g495486322416346660_n"
         },
         {
           "uid": "1193413708528852811",
           "name": "Hương",
-          "last_active": "2026-11-02 16:38:38",
-          "latest_file": "1793612318003_1193413708528852811_g495486322416346660_t"
+          "last_active": "2026-11-13 09:28:04",
+          "latest_file": "1794536884004_1193413708528852811_g495486322416346660_t"
         },
         {
           "uid": "2845688247116683961",
@@ -166,18 +167,18 @@
       "name": "Đặt hàng Phú Gia - NT (Gỗ NT Cầu Vượt)",
       "short_name": "Gỗ NT Cầu Vượt",
       "category": "SUPPLIER_BOARD",
-      "indexed_count": 95,
-      "cached_files": 58,
+      "indexed_count": 120,
+      "cached_files": 74,
       "latest_attachment": {
-        "filename": "1794018529646_2845688247116683961_g8...",
-        "kind": "WORKSHOP_PHOTO_OR_LANDSCAPE",
-        "resolution": "1000x161",
-        "size_kb": 37.6,
-        "sha256": "14ae77dc5bb1",
-        "mtime": "2026-11-08 09:40:12",
-        "description": "Ảnh hiện trường xưởng / Lắp đặt công trình",
-        "sender_name": "Vũ",
-        "sender_uid": "2845688247116683961"
+        "filename": "1794214584516_9151780304348905157_g8...",
+        "kind": "INVOICE_OR_DELIVERY_NOTE",
+        "resolution": "588x780",
+        "size_kb": 122.7,
+        "sha256": "22d9d36d540a",
+        "mtime": "2026-11-14 08:57:12",
+        "description": "Hóa đơn / Phiếu bán lẻ / Phiếu xuất kho",
+        "sender_name": "Gỗ NT cầu vượt",
+        "sender_uid": "9151780304348905157"
       },
       "status": "ACTIVE_DELTA_V6",
       "debt_actual": 82065300,
@@ -191,20 +192,20 @@
         {
           "uid": "9151780304348905157",
           "name": "Gỗ NT cầu vượt",
-          "last_active": "2026-11-07 09:11:00",
-          "latest_file": "1794017460773_9151780304348905157_g8911374775675572335_t"
+          "last_active": "2026-11-09 15:56:24",
+          "latest_file": "1794214584516_9151780304348905157_g8911374775675572335_n"
         },
         {
           "uid": "2845688247116683961",
           "name": "Vũ",
-          "last_active": "2026-11-07 09:28:49",
-          "latest_file": "1794018529646_2845688247116683961_g8911374775675572335_t"
+          "last_active": "2026-11-09 14:54:56",
+          "latest_file": "1794210896602_2845688247116683961_g8911374775675572335_n"
         },
         {
           "uid": "1193413708528852811",
           "name": "Hương",
-          "last_active": "2026-10-02 13:46:51",
-          "latest_file": "1790923611775_1193413708528852811_g8911374775675572335_t"
+          "last_active": "2026-11-12 08:21:08",
+          "latest_file": "1794446468519_1193413708528852811_g8911374775675572335_t"
         },
         {
           "uid": "1266851172782015824",
@@ -408,28 +409,34 @@
       "name": "Thiết kế nhà Bác Phát Đường 26/03",
       "short_name": "Công Trình Bác Phát 26/03",
       "category": "PROJECT_DESIGN",
-      "indexed_count": 259,
-      "cached_files": 158,
+      "indexed_count": 263,
+      "cached_files": 160,
       "latest_attachment": {
-        "filename": "1789716508107_4548339759561286106_g8...",
-        "kind": "WORKSHOP_PHOTO_OR_LANDSCAPE",
-        "resolution": "1024x768",
-        "size_kb": 216.4,
-        "sha256": "6847914decf6",
-        "mtime": "2026-11-06 16:02:58",
-        "description": "Ảnh hiện trường xưởng / Lắp đặt công trình",
-        "sender_name": "Nguyễn Đăng Phát",
-        "sender_uid": "4548339759561286106"
+        "filename": "1794536690844_7617747951538527859_g8...",
+        "kind": "BANK_TRANSFER_VOUCHER",
+        "resolution": "139x300",
+        "size_kb": 8.5,
+        "sha256": "ed5002e15076",
+        "mtime": "2026-11-13 11:03:15",
+        "description": "Ủy nhiệm chi / Chuyển khoản ngân hàng",
+        "sender_name": "Phú Gia Hiệp G",
+        "sender_uid": "7617747951538527859"
       },
       "status": "ACTIVE_DELTA_V6",
       "latest_senders_named": [
+        "Phú Gia Hiệp G",
         "Nguyễn Đăng Phát",
         "Thái Pg Home 2026",
         "Hà My",
-        "Hương",
-        "Phú Gia Hiệp G"
+        "Hương"
       ],
       "latest_senders_detail": [
+        {
+          "uid": "7617747951538527859",
+          "name": "Phú Gia Hiệp G",
+          "last_active": "2026-11-13 09:24:50",
+          "latest_file": "1794536690844_7617747951538527859_g8149011240458184403_t"
+        },
         {
           "uid": "4548339759561286106",
           "name": "Nguyễn Đăng Phát",
@@ -453,64 +460,58 @@
           "name": "Hương",
           "last_active": "2026-10-21 11:16:57",
           "latest_file": "1792556217297_1193413708528852811_g8149011240458184403_t"
-        },
-        {
-          "uid": "7617747951538527859",
-          "name": "Phú Gia Hiệp G",
-          "last_active": "2026-10-15 09:46:19",
-          "latest_file": "1792032379962_7617747951538527859_g8149011240458184403_t"
         }
       ],
-      "latest_sender": "Nguyễn Đăng Phát"
+      "latest_sender": "Phú Gia Hiệp G"
     },
     "g3755853110317591515": {
       "name": "Điều Hành Xưởng & Công Trình Trọng Điểm PG Home",
       "short_name": "Xưởng & CT Trọng Điểm",
       "category": "WORKSHOP_AND_SITE",
-      "indexed_count": 1515,
-      "cached_files": 904,
+      "indexed_count": 1606,
+      "cached_files": 965,
       "latest_attachment": {
-        "filename": "1794307978813_1266851172782015824_g3...",
+        "filename": "1794726054783_7617747951538527859_g3...",
         "kind": "INVOICE_OR_DELIVERY_NOTE",
-        "resolution": "768x1025",
-        "size_kb": 286.6,
-        "sha256": "3d83b533f8cf",
-        "mtime": "2026-11-10 18:29:53",
+        "resolution": "960x1280",
+        "size_kb": 442.2,
+        "sha256": "f77b1f918348",
+        "mtime": "2026-11-16 07:49:02",
         "description": "Hóa đơn / Phiếu bán lẻ / Phiếu xuất kho",
-        "sender_name": "Thái Pg Home 2026",
-        "sender_uid": "1266851172782015824"
+        "sender_name": "Phú Gia Hiệp G",
+        "sender_uid": "7617747951538527859"
       },
       "latest_senders_named": [
         "Phú Gia Hiệp G",
         "Thái Pg Home 2026",
-        "Vũ",
         "Dũng PG Home",
+        "Vũ",
         "Nghĩa Guru"
       ],
       "latest_senders_detail": [
         {
           "uid": "7617747951538527859",
           "name": "Phú Gia Hiệp G",
-          "last_active": "2026-11-10 14:11:32",
-          "latest_file": "1794294692543_7617747951538527859_g3755853110317591515_t"
+          "last_active": "2026-11-15 14:00:54",
+          "latest_file": "1794726054783_7617747951538527859_g3755853110317591515_n"
         },
         {
           "uid": "1266851172782015824",
           "name": "Thái Pg Home 2026",
-          "last_active": "2026-11-10 17:52:58",
-          "latest_file": "1794307978813_1266851172782015824_g3755853110317591515_t"
-        },
-        {
-          "uid": "2845688247116683961",
-          "name": "Vũ",
-          "last_active": "2026-11-09 19:51:53",
-          "latest_file": "1794228713380_2845688247116683961_g3755853110317591515_n"
+          "last_active": "2026-11-15 08:00:21",
+          "latest_file": "1794704421206_1266851172782015824_g3755853110317591515_n"
         },
         {
           "uid": "2589261669335747882",
           "name": "Dũng PG Home",
-          "last_active": "2026-11-09 14:20:22",
-          "latest_file": "1794208822570_2589261669335747882_g3755853110317591515_n"
+          "last_active": "2026-11-16 07:19:51",
+          "latest_file": "1794788391302_2589261669335747882_g3755853110317591515_n"
+        },
+        {
+          "uid": "2845688247116683961",
+          "name": "Vũ",
+          "last_active": "2026-11-14 07:42:20",
+          "latest_file": "1794616940986_2845688247116683961_g3755853110317591515_n"
         },
         {
           "uid": "2304805760907141944",
@@ -526,26 +527,39 @@
       "name": "Nhóm Đặt Hàng Vật Tư & UNC (Vũ - Chị Hương)",
       "short_name": "Đặt Hàng & UNC Hương",
       "category": "SUPPLIER_ORDER_UNC",
-      "indexed_count": 130,
-      "cached_files": 50,
+      "indexed_count": 143,
+      "cached_files": 59,
       "latest_attachment": {
-        "filename": "1793864320430_2845688247116683961_g2...",
+        "filename": "1794217987187_5055011331062292963_g2...",
         "kind": "INVOICE_OR_DELIVERY_NOTE",
-        "resolution": "476x683",
-        "size_kb": 43.4,
-        "sha256": "d359b9702212",
-        "mtime": "2026-11-06 12:15:04",
+        "resolution": "963x1280",
+        "size_kb": 270.2,
+        "sha256": "1fe4d012e0c1",
+        "mtime": "2026-11-10 19:52:25",
         "description": "Hóa đơn / Phiếu bán lẻ / Phiếu xuất kho",
-        "sender_name": "Vũ",
-        "sender_uid": "2845688247116683961"
+        "sender_name": "Duong Tam",
+        "sender_uid": "5055011331062292963"
       },
       "latest_senders_named": [
+        "Duong Tam",
+        "Giang Còi",
         "Vũ",
         "Tô Thị Ngũ",
-        "Duong Tam",
         "Hương"
       ],
       "latest_senders_detail": [
+        {
+          "uid": "5055011331062292963",
+          "name": "Duong Tam",
+          "last_active": "2026-11-09 16:53:07",
+          "latest_file": "1794217987187_5055011331062292963_g2539027971900219384_n"
+        },
+        {
+          "uid": "337278748333353578",
+          "name": "Giang Còi",
+          "last_active": "2026-11-07 14:02:02",
+          "latest_file": "1794034922021_337278748333353578_g2539027971900219384_t"
+        },
         {
           "uid": "2845688247116683961",
           "name": "Vũ",
@@ -559,29 +573,23 @@
           "latest_file": "1793608840968_7455619656818200755_g2539027971900219384_n"
         },
         {
-          "uid": "5055011331062292963",
-          "name": "Duong Tam",
-          "last_active": "2026-11-04 16:00:02",
-          "latest_file": "1793782802856_5055011331062292963_g2539027971900219384_t"
-        },
-        {
           "uid": "1193413708528852811",
           "name": "Hương",
           "last_active": "2026-11-04 09:24:38",
           "latest_file": "1793759078847_1193413708528852811_g2539027971900219384_t"
         }
       ],
-      "latest_sender": "Vũ",
+      "latest_sender": "Duong Tam",
       "status": "ACTIVE_DELTA_V6"
     }
   },
-  "last_scan": "2026-11-10 19:16:22",
+  "last_scan": "2026-11-16 08:48:35",
   "engine": "Stealth_v6.0_Delta_Ultra",
-  "scan_latency_ms": 452.4,
+  "scan_latency_ms": 371.4,
   "zalo_foreground_passive_read": false,
   "total_groups_monitored": 14,
-  "total_media_indexed": 2540,
-  "trigger_source": "CLI_ONCE",
+  "total_media_indexed": 2702,
+  "trigger_source": "MANUAL_INSTANT_SCAN",
   "latest_senders_named": {
     "g6116598459303638566": [
       "Vũ",
@@ -625,23 +633,24 @@
     "g1224067034537716792": [],
     "g8487057108956790028": [],
     "g8149011240458184403": [
+      "Phú Gia Hiệp G",
       "Nguyễn Đăng Phát",
       "Thái Pg Home 2026",
       "Hà My",
-      "Hương",
-      "Phú Gia Hiệp G"
+      "Hương"
     ],
     "g3755853110317591515": [
       "Phú Gia Hiệp G",
       "Thái Pg Home 2026",
-      "Vũ",
       "Dũng PG Home",
+      "Vũ",
       "Nghĩa Guru"
     ],
     "g2539027971900219384": [
+      "Duong Tam",
+      "Giang Còi",
       "Vũ",
       "Tô Thị Ngũ",
-      "Duong Tam",
       "Hương"
     ],
     "VAN_PHONG": [
@@ -652,6 +661,46 @@
   "filenoise_dir": "C:\\Users\\Admin\\AppData\\Roaming\\ZaloData\\media\\2304805760907141944\\ZaloDownloads\\fileNoise",
   "filenoise_recent_stream": [
     {
+      "filename": "6d18fcbc412c290e538a47de8ff09954",
+      "size_kb": 53.6,
+      "mtime": "2026-11-16 06:03:30"
+    },
+    {
+      "filename": "88debcbe2b49d64da0e3a460c4773a49",
+      "size_kb": 47.0,
+      "mtime": "2026-11-16 06:03:23"
+    },
+    {
+      "filename": "ea2e5966f2cafccada8e1565e1fa0051",
+      "size_kb": 125.2,
+      "mtime": "2026-11-15 06:42:29"
+    },
+    {
+      "filename": "bb23d751439aad77a2adad19be4cd3ca",
+      "size_kb": 15.3,
+      "mtime": "2026-11-14 16:14:06"
+    },
+    {
+      "filename": "704682ec68ed96cd056d1401c90769fb",
+      "size_kb": 15.3,
+      "mtime": "2026-11-14 16:13:49"
+    },
+    {
+      "filename": "d866250e4244b0398176601a7f68304c",
+      "size_kb": 88.6,
+      "mtime": "2026-11-14 08:56:19"
+    },
+    {
+      "filename": "7652de6e49293f9fce324e35f874d259",
+      "size_kb": 112.2,
+      "mtime": "2026-11-13 17:04:22"
+    },
+    {
+      "filename": "bc308479fe8c114dd2ccc960cbd47efd",
+      "size_kb": 16.3,
+      "mtime": "2026-11-13 15:27:52"
+    },
+    {
       "filename": "308c4eed3a551c49c6cd2e5012f3cf75",
       "size_kb": 12.7,
       "mtime": "2026-11-10 19:04:24"
@@ -660,46 +709,6 @@
       "filename": "db87f8d2a11dfb425d56e366be6bad00",
       "size_kb": 23.0,
       "mtime": "2026-11-10 18:30:30"
-    },
-    {
-      "filename": "8dab9e8cbad268a013253fe199b89ccb",
-      "size_kb": 57.5,
-      "mtime": "2026-11-09 17:37:10"
-    },
-    {
-      "filename": "0b6f9fd42f3a7c3bce8991850df1690f",
-      "size_kb": 182.6,
-      "mtime": "2026-11-09 11:00:51"
-    },
-    {
-      "filename": "fa552d1e7b482a374cab2d4d5e450f81",
-      "size_kb": 16.4,
-      "mtime": "2026-11-06 09:43:23"
-    },
-    {
-      "filename": "026d0a589e9bfac37b433f6d7e6a8005",
-      "size_kb": 280.7,
-      "mtime": "2026-11-06 09:33:41"
-    },
-    {
-      "filename": "b413af82f2c61e9c583bf058b87102d1",
-      "size_kb": 800.7,
-      "mtime": "2026-11-06 09:33:29"
-    },
-    {
-      "filename": "ce6e3a2559027eac39cbe10a08f6cc5c",
-      "size_kb": 705.3,
-      "mtime": "2026-11-06 09:32:21"
-    },
-    {
-      "filename": "4de4b56a5d28798b24f27e910e90dd73",
-      "size_kb": 22.2,
-      "mtime": "2026-11-05 16:18:40"
-    },
-    {
-      "filename": "cd3acd36fb7ce8224c725e92cbfee391",
-      "size_kb": 61524.1,
-      "mtime": "2026-11-05 11:58:00"
     }
   ],
   "storage_performance_v6": {

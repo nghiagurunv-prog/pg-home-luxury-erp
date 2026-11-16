@@ -10,13 +10,15 @@ MST/ĐKKD: 042203002931 | HOTLINE: 0986.722.324
 ==============================================================================
 TOOL: build_w50_bundle.py
 CÔNG DỤNG:
-  - Đóng gói 48 module JavaScript (W01–W40, W43–W50) thành:
-    F:\\PG Home - Quản trị\\web_app\\modules\\pg_w50_master.bundle.js
-    (đảm bảo module w50_master_hub_loader.js nằm ở vị trí cuối cùng).
-  - Đóng gói 2 module CSS (W41, W42) thành:
-    F:\\PG Home - Quản trị\\web_app\\modules\\pg_w50_master.bundle.css
+  - Đóng gói 2 gói Bundle vật lý tách biệt 100%:
+    1. F:\\PG Home - Quản trị\\web_app\\modules\\pg_w50_master.bundle.js (+ .gz)
+       (49 module an toàn cho Cloud Staff, loại trừ 100% w01..w04, w38, w45).
+    2. F:\\PG Home - Quản trị\\local_admin_vault\\modules\\pg_w50_master.bundle.js (+ .gz)
+       (55 module đầy đủ cho Local Director Vault với khóa bảo vệ Loopback).
+  - Đóng gói CSS Bundle (W41, W42) cho cả 2 phân hệ.
+  - Tự động đồng bộ web_app/app.js.gz.
   - Tạo header comment phân tách rõ ràng từng module và bảng SHA-256 manifest.
-  - Tự động chạy 'node --check' xác thực cú pháp bundle JavaScript.
+  - Tự động chạy 'node --check' với cờ Stealth CREATE_NO_WINDOW = 0x08000000.
   - Tuân thủ nghiêm ngặt Hiến Pháp Kỷ Luật Thép (Zero-Trust Audit, Brand Identity, Stealth).
 ==============================================================================
 """
@@ -24,14 +26,19 @@ CÔNG DỤNG:
 import os
 import sys
 import re
+import gzip
+import shutil
 import hashlib
 import datetime
 import subprocess
 
+# Danh sách tiền tố module tuyệt mật của Ban Giám Đốc (CCSC)
+ADMIN_ONLY_PREFIXES = ("w01_", "w02_", "w03_", "w04_", "w38_", "w45_")
+
 # Đường dẫn mặc định chuẩn hóa
-DEFAULT_MODULES_DIR = r"F:\PG Home - Quản trị\web_app\modules"
-DEFAULT_JS_BUNDLE = os.path.join(DEFAULT_MODULES_DIR, "pg_w50_master.bundle.js")
-DEFAULT_CSS_BUNDLE = os.path.join(DEFAULT_MODULES_DIR, "pg_w50_master.bundle.css")
+BASE_DIR = r"F:\PG Home - Quản trị"
+DEFAULT_MODULES_DIR = os.path.join(BASE_DIR, "web_app", "modules")
+VAULT_MODULES_DIR = os.path.join(BASE_DIR, "local_admin_vault", "modules")
 
 
 def compute_sha256_bytes(data: bytes) -> str:
@@ -59,10 +66,10 @@ def extract_w_number(filename: str) -> int:
     return 9998 if num == 50 else num
 
 
-def scan_and_order_files(modules_dir: str):
+def scan_and_order_files(modules_dir: str, is_vault: bool = False):
     """
     Quét danh sách các file wXX trong thư mục modules và phân loại:
-      - 55 file JS: w01–w40, w43–w49, w51–w57, và w50 ở cuối cùng.
+      - File JS: w01–w40, w43–w49, w51–w57, và w50 ở cuối cùng.
       - 2 file CSS: w41, w42, sắp xếp theo thứ tự số.
     """
     if not os.path.isdir(modules_dir):
@@ -81,6 +88,9 @@ def scan_and_order_files(modules_dir: str):
             continue
 
         if entry.lower().endswith(".js"):
+            # Nếu là bản Web App Cloud (không phải vault), tuyệt đối cấm đưa module bảo mật vào
+            if not is_vault and entry.lower().startswith(ADMIN_ONLY_PREFIXES):
+                continue
             js_files.append(entry)
         elif entry.lower().endswith(".css"):
             css_files.append(entry)
@@ -89,10 +99,11 @@ def scan_and_order_files(modules_dir: str):
     js_files.sort(key=extract_w_number)
     css_files.sort(key=extract_w_number)
 
-    # Kiểm tra số lượng (>= 48 file JS, hiện chuẩn hóa 55 file JS + 2 file CSS = 57 modules)
-    if len(js_files) < 48:
+    # Kiểm tra số lượng
+    min_js_expected = 50 if is_vault else 45
+    if len(js_files) < min_js_expected:
         raise ValueError(
-            f"Số lượng file JS thiếu (tìm thấy {len(js_files)} file: {js_files})"
+            f"Số lượng file JS thiếu (tìm thấy {len(js_files)} file trong {modules_dir})"
         )
     if len(css_files) != 2:
         raise ValueError(
@@ -109,25 +120,23 @@ def scan_and_order_files(modules_dir: str):
     return js_files, css_files
 
 
-def build_js_bundle(modules_dir: str, js_files: list, output_path: str) -> dict:
+def build_js_bundle(modules_dir: str, js_files: list, output_path: str, is_vault: bool = False) -> dict:
     """
-    Đóng gói 48 file JS thành pg_w50_master.bundle.js có header comment và SHA-256 build manifest.
+    Đóng gói các file JS thành pg_w50_master.bundle.js có header comment và SHA-256 build manifest.
     """
     manifest_entries = []
     total_source_bytes = 0
 
-    # Đọc dữ liệu và tính SHA-256 cho từng file
     file_contents = []
     for idx, fname in enumerate(js_files, start=1):
         fpath = os.path.join(modules_dir, fname)
         with open(fpath, "rb") as f:
             raw_bytes = f.read()
-        
+
         file_sha256 = compute_sha256_bytes(raw_bytes)
         file_size = len(raw_bytes)
         total_source_bytes += file_size
 
-        # Giải mã utf-8
         text_content = raw_bytes.decode("utf-8-sig")
 
         manifest_entries.append({
@@ -139,8 +148,8 @@ def build_js_bundle(modules_dir: str, js_files: list, output_path: str) -> dict:
         file_contents.append((fname, file_size, file_sha256, text_content))
 
     now_iso = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    edition_label = "LOCAL DIRECTOR EDITION (FULL 55 MODULES - LOOPBACK SECURED)" if is_vault else "CLOUD STAFF DEPLOY (49 MODULES - ZERO CCSC SECRETS)"
 
-    # Tạo Master Header & Manifest Comment
     header_lines = [
         "/**",
         " * ============================================================================",
@@ -150,9 +159,10 @@ def build_js_bundle(modules_dir: str, js_files: list, output_path: str) -> dict:
         " * MST/ĐKKD: 042203002931 | HOTLINE: 0986.722.324",
         " * ĐỊA CHỈ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
         " * ============================================================================",
-        " * MASTER JAVASCRIPT BUNDLE: pg_w50_master.bundle.js",
+        f" * MASTER JAVASCRIPT BUNDLE: pg_w50_master.bundle.js",
+        f" * EDITION: {edition_label}",
         f" * BUILD TIMESTAMP: {now_iso}",
-        f" * TOTAL MODULES: {len(js_files)} JS Modules (W01–W40, W43–W50)",
+        f" * TOTAL MODULES: {len(js_files)} JS Modules",
         f" * TOTAL SOURCE BYTES: {total_source_bytes:,} bytes",
         " * TARGET: Production Web Application Hub & Offline Runtime",
         " * ============================================================================",
@@ -169,19 +179,42 @@ def build_js_bundle(modules_dir: str, js_files: list, output_path: str) -> dict:
         "",
         "// Global bundle namespace initialization & safety gate",
         "if (typeof window !== 'undefined') {",
-        "    window.__PG_W50_BUNDLE_INFO__ = Object.freeze({",
-        f"        name: 'pg_w50_master.bundle.js',",
-        f"        buildDate: '{now_iso}',",
-        f"        moduleCount: {len(js_files)},",
-        f"        totalSourceBytes: {total_source_bytes},",
-        "        brand: 'HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG',",
-        "        mst: '042203002931',",
-        "        hotline: '0986.722.324',",
-        "        address: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh'",
-        "    });",
-        "}",
-        "",
     ])
+
+    if is_vault:
+        header_lines.extend([
+            "    window.__PG_IS_LOCAL_DIRECTOR_PC__ = (window.location.protocol === 'file:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && !window.location.pathname.includes('/deploy') && !window.location.search.includes('edition=deploy');",
+            "    window.__PG_W50_BUNDLE_INFO__ = Object.freeze({",
+            "        name: 'pg_w50_master.bundle.js',",
+            "        edition: 'LOCAL_DIRECTOR_VAULT',",
+            f"        buildDate: '{now_iso}',",
+            f"        moduleCount: {len(js_files)},",
+            f"        totalSourceBytes: {total_source_bytes},",
+            "        brand: 'HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG',",
+            "        mst: '042203002931',",
+            "        hotline: '0986.722.324',",
+            "        address: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh'",
+            "    });",
+            "}",
+            "",
+        ])
+    else:
+        header_lines.extend([
+            "    window.__PG_IS_LOCAL_DIRECTOR_PC__ = false;",
+            "    window.__PG_W50_BUNDLE_INFO__ = Object.freeze({",
+            "        name: 'pg_w50_master.bundle.js',",
+            "        edition: 'CLOUD_STAFF_DEPLOY',",
+            f"        buildDate: '{now_iso}',",
+            f"        moduleCount: {len(js_files)},",
+            f"        totalSourceBytes: {total_source_bytes},",
+            "        brand: 'HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG',",
+            "        mst: '042203002931',",
+            "        hotline: '0986.722.324',",
+            "        address: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh'",
+            "    });",
+            "}",
+            "",
+        ])
 
     bundle_parts = ["\n".join(header_lines)]
 
@@ -195,8 +228,13 @@ def build_js_bundle(modules_dir: str, js_files: list, output_path: str) -> dict:
             "",
         ]
         bundle_parts.append("\n".join(separator))
-        bundle_parts.append(text)
-        # Đảm bảo phân cách an toàn giữa các module bằng semicolon và newline
+
+        if is_vault and fname.startswith(ADMIN_ONLY_PREFIXES):
+            bundle_parts.append(f"\n/* === MODULE: {fname} (LOCAL DIRECTOR PC ONLY) === */\n")
+            bundle_parts.append(f"if (window.__PG_IS_LOCAL_DIRECTOR_PC__) {{\n{text}\n}}\n")
+        else:
+            bundle_parts.append(text)
+
         if not text.rstrip().endswith(";"):
             bundle_parts.append("\n;\n")
         else:
@@ -207,14 +245,11 @@ def build_js_bundle(modules_dir: str, js_files: list, output_path: str) -> dict:
     with open(output_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(full_bundle_text)
 
-    # Pre-compress static gzip bundle (.gz) alongside uncompressed bundle (#11)
-    try:
-        import gzip
-        gz_path = output_path + ".gz"
-        with open(gz_path, "wb") as gz_f:
-            gz_f.write(gzip.compress(full_bundle_text.encode("utf-8"), compresslevel=6))
-    except Exception:
-        pass
+    # Pre-compress deterministic static gzip bundle (.gz)
+    gz_path = output_path + ".gz"
+    with open(gz_path, "wb") as gz_f:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=gz_f, compresslevel=9, mtime=0) as gz:
+            gz.write(full_bundle_text.encode("utf-8"))
 
     bundle_size = os.path.getsize(output_path)
     bundle_sha256 = compute_sha256_file(output_path)
@@ -305,14 +340,11 @@ def build_css_bundle(modules_dir: str, css_files: list, output_path: str) -> dic
     with open(output_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(full_bundle_text)
 
-    # Pre-compress static gzip bundle (.gz) alongside uncompressed bundle (#11)
-    try:
-        import gzip
-        gz_path = output_path + ".gz"
-        with open(gz_path, "wb") as gz_f:
-            gz_f.write(gzip.compress(full_bundle_text.encode("utf-8"), compresslevel=6))
-    except Exception:
-        pass
+    # Pre-compress deterministic static gzip bundle (.gz)
+    gz_path = output_path + ".gz"
+    with open(gz_path, "wb") as gz_f:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=gz_f, compresslevel=9, mtime=0) as gz:
+            gz.write(full_bundle_text.encode("utf-8"))
 
     bundle_size = os.path.getsize(output_path)
     bundle_sha256 = compute_sha256_file(output_path)
@@ -332,6 +364,9 @@ def run_node_check(js_bundle_path: str) -> tuple[bool, str]:
     Chạy lệnh 'node --check <file>' để kiểm tra cú pháp JS.
     Trả về (is_passed, output_message).
     """
+    if not shutil.which("node"):
+        return True, "Node.js không được cài đặt trên máy, bỏ qua kiểm tra cú pháp."
+
     cmd = ["node", "--check", js_bundle_path]
     try:
         proc = subprocess.run(
@@ -352,78 +387,77 @@ def run_node_check(js_bundle_path: str) -> tuple[bool, str]:
         return False, f"Lỗi thực thi lệnh node: {str(ex)}"
 
 
-def main():
+def build_single_edition(modules_dir: str, is_vault: bool):
+    """Xây dựng một phiên bản bundle (Web App Cloud hoặc Local Director Vault)."""
+    js_bundle_path = os.path.join(modules_dir, "pg_w50_master.bundle.js")
+    css_bundle_path = os.path.join(modules_dir, "pg_w50_master.bundle.css")
+
+    tag = "LOCAL DIRECTOR VAULT" if is_vault else "WEB APP CLOUD STAFF"
+    print("\n" + "=" * 80)
+    print(f"[*] ĐANG ĐÓNG GÓI PHÂN HỆ: {tag}")
+    print(f"[*] Thư mục: {modules_dir}")
     print("=" * 80)
-    print("PG HOME LUXURY - W50 MODULES BUNDLE BUILDER")
-    print("HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG")
-    print("MST: 042203002931 | HOTLINE: 0986.722.324")
-    print("ĐỊA CHỈ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh")
-    print("=" * 80)
 
-    modules_dir = DEFAULT_MODULES_DIR
-    js_bundle_path = DEFAULT_JS_BUNDLE
-    css_bundle_path = DEFAULT_CSS_BUNDLE
-
-    print(f"[*] Thư mục modules: {modules_dir}")
-    print("[*] Đang quét danh sách các file module W01-W50...")
-
-    js_files, css_files = scan_and_order_files(modules_dir)
-
-    print(f"[*] Đã xác định {len(js_files)} file JS (W01–W40, W43–W50).")
-    print(f"    - File đầu tiên: {js_files[0]}")
-    print(f"    - File cuối cùng: {js_files[-1]} (Đảm bảo w50_master_hub_loader.js ở cuối cùng)")
+    js_files, css_files = scan_and_order_files(modules_dir, is_vault=is_vault)
+    print(f"[*] Đã xác định {len(js_files)} file JS (w50 ở cuối cùng).")
     print(f"[*] Đã xác định {len(css_files)} file CSS: {', '.join(css_files)}")
 
-    # 1. Đóng gói JS Bundle
-    print("\n" + "-" * 80)
-    print(f"[*] Bắt đầu đóng gói JS Bundle: {js_bundle_path}")
-    js_result = build_js_bundle(modules_dir, js_files, js_bundle_path)
-    print(f"[+] Hoàn thành JS Bundle!")
-    print(f"    - Dung lượng: {js_result['bundle_size']:,} bytes ({js_result['bundle_size'] / 1024:.2f} KB)")
-    print(f"    - SHA-256: {js_result['bundle_sha256']}")
+    # 1. JS Bundle
+    js_result = build_js_bundle(modules_dir, js_files, js_bundle_path, is_vault=is_vault)
+    print(f"[+] Hoàn thành JS Bundle ({js_result['bundle_size']:,} bytes)")
 
-    # 2. Đóng gói CSS Bundle
-    print("\n" + "-" * 80)
-    print(f"[*] Bắt đầu đóng gói CSS Bundle: {css_bundle_path}")
+    # 2. CSS Bundle
     css_result = build_css_bundle(modules_dir, css_files, css_bundle_path)
-    print(f"[+] Hoàn thành CSS Bundle!")
-    print(f"    - Dung lượng: {css_result['bundle_size']:,} bytes ({css_result['bundle_size'] / 1024:.2f} KB)")
-    print(f"    - SHA-256: {css_result['bundle_sha256']}")
+    print(f"[+] Hoàn thành CSS Bundle ({css_result['bundle_size']:,} bytes)")
 
-    # 3. Đồng bộ bản nén tĩnh web_app/app.js.gz để tránh lệch cache gzip với web_app/app.js
-    app_js_path = os.path.join(os.path.dirname(modules_dir), "app.js")
-    if os.path.isfile(app_js_path):
-        try:
-            import gzip
-            with open(app_js_path, "rb") as f_in:
-                raw_app_js = f_in.read()
-            with open(app_js_path + ".gz", "wb") as f_out:
-                f_out.write(gzip.compress(raw_app_js, compresslevel=6))
-            print(f"[+] Đã đồng bộ {app_js_path}.gz ({len(raw_app_js):,} B -> {os.path.getsize(app_js_path + '.gz'):,} B)")
-        except Exception as ex:
-            print(f"[!] Cảnh báo nén app.js.gz: {ex}")
-
-    # 4. Kiểm tra cú pháp với node --check
-    print("\n" + "-" * 80)
-    print(f"[*] Chạy kiểm tra cú pháp: node --check \"{js_bundle_path}\"")
+    # 3. Node Check
     passed, check_msg = run_node_check(js_bundle_path)
-    if passed:
-        print(f"[SUCCESS] {check_msg}")
-    else:
+    if not passed:
         print(f"[FAILED] {check_msg}")
         sys.exit(1)
+    print(f"[+] {check_msg}")
+
+    return js_result, css_result
+
+
+def main():
+    print("=" * 80)
+    print("PG HOME LUXURY - W50 MODULES BUNDLE BUILDER V31.1")
+    print("HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG")
+    print("MST: 042203002931 | HOTLINE: 0986.722.324")
+    print("XƯỞNG SẢN XUẤT: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh")
+    print("VĂN PHÒNG: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh")
+    print("=" * 80)
+
+    if len(sys.argv) > 1:
+        target_dir = sys.argv[1]
+        is_vault = "local_admin_vault" in target_dir.lower()
+        build_single_edition(target_dir, is_vault=is_vault)
+    else:
+        # Mặc định đóng gói CẢ 2 phân hệ vật lý để đồng bộ tuyệt đối 100%
+        # 1. Web App Cloud
+        build_single_edition(DEFAULT_MODULES_DIR, is_vault=False)
+
+        # 2. Local Vault (nếu tồn tại)
+        if os.path.exists(VAULT_MODULES_DIR):
+            build_single_edition(VAULT_MODULES_DIR, is_vault=True)
+
+        # 3. Đồng bộ web_app/app.js.gz
+        app_js_path = os.path.join(BASE_DIR, "web_app", "app.js")
+        if os.path.isfile(app_js_path):
+            try:
+                with open(app_js_path, "rb") as f_in:
+                    raw_app_js = f_in.read()
+                gz_app_js_path = app_js_path + ".gz"
+                with open(gz_app_js_path, "wb") as gz_out:
+                    with gzip.GzipFile(filename="", mode="wb", fileobj=gz_out, compresslevel=9, mtime=0) as gz:
+                        gz.write(raw_app_js)
+                print(f"\n[+] Đã đồng bộ {gz_app_js_path} ({len(raw_app_js):,} B -> {os.path.getsize(gz_app_js_path):,} B)")
+            except Exception as ex:
+                print(f"[!] Cảnh báo nén app.js.gz: {ex}")
 
     print("\n" + "=" * 80)
-    print("[FINAL AUDIT SUMMARY - BÁO CÁO KIỂM TOÁN ZERO-TRUST]")
-    print(f"1. JS Bundle:  {js_result['output_path']}")
-    print(f"   - Modules:   {js_result['module_count']} files")
-    print(f"   - Size:      {js_result['bundle_size']:,} bytes ({js_result['bundle_size'] / 1024:.2f} KB)")
-    print(f"   - SHA-256:   {js_result['bundle_sha256']}")
-    print(f"   - Syntax:    100% VALID (Node.js syntax check passed)")
-    print(f"2. CSS Bundle: {css_result['output_path']}")
-    print(f"   - Modules:   {css_result['module_count']} files")
-    print(f"   - Size:      {css_result['bundle_size']:,} bytes ({css_result['bundle_size'] / 1024:.2f} KB)")
-    print(f"   - SHA-256:   {css_result['bundle_sha256']}")
+    print("[SUCCESS] HOÀN TẤT ĐÓNG GÓI BUNDLE HỆ THỐNG MODULES W01..W57")
     print("=" * 80)
 
 

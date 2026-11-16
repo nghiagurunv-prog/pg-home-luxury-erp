@@ -1,6 +1,6 @@
 """
 ====================================================================================================
-TỔ HỢP VĂN PHÒNG & NHÀ MÁY SẢN XUẤT NỘI THẤT PHÚ GIA
+Xưởng sản xuất Nội thất Phú Gia
 Đơn vị pháp lý: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng
 Thương hiệu: CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY
 Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
@@ -32,7 +32,7 @@ from datetime import datetime
 BRAND_METADATA = {
     "legal_entity": "Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng",
     "commercial_brand": "CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY",
-    "facility_name": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    "facility_name": "Xưởng sản xuất Nội thất Phú Gia",
     "address": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
     "hotline": "0986.722.324",
     "tax_id": "042203002931",

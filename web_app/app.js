@@ -12,9 +12,26 @@ var DEFAULT_DATA, DEFAULT_WORKERS_BY_MONTH, DEFAULT_TIMESHEETS, RETIRED_STAFF, C
  */
 
 // Pre-hoisted Global State Variables (Zero-TDZ Guarantee during top-level loadState execution)
+function getRealMaxDayT11() {
+  var now = new Date();
+  if (now.getFullYear() === 2026 && (now.getMonth() + 1) === 11) {
+    return Math.min(30, Math.max(1, now.getDate()));
+  }
+  if (now.getFullYear() > 2026 || (now.getFullYear() === 2026 && (now.getMonth() + 1) > 11)) {
+    return 30;
+  }
+  return 16;
+}
+if (typeof window !== "undefined") {
+  window.getRealMaxDayT11 = getRealMaxDayT11;
+}
+var ATT_SCHEMA_VERSION = "attSchemaV3_20261116";
+if (typeof window !== "undefined") {
+  window.ATT_SCHEMA_VERSION = ATT_SCHEMA_VERSION;
+}
 var currentTimesheetMonth = 11;
 var currentTimesheetDeptFilter = "all";
-var activeQuickAttDay = 10;
+var activeQuickAttDay = getRealMaxDayT11();
 var activeQuickAttDept = "xuong";
 var quickAttDraft = {};
 var currentGlobalMonth = 10;
@@ -35,6 +52,7 @@ var isPrivacyShieldActive = false;
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   };
+  window.escapeHtml = window.pgEscapeHtml;
 
   // Pure-JS FIPS 180-4 SHA-256 (synchronous, works on both http:// and file://)
   const K256 = [
@@ -122,6 +140,36 @@ var isPrivacyShieldActive = false;
 var DEFAULT_DATA = {
   // 12 Months CCSC System Data (2026)
   ccscMonths: [], // [ISOLATED TO LOCAL PC VAULT - ZERO CCSC DATA ON DEPLOY]
+
+  // Khối lượng sản xuất xưởng thực tế (T8 & T9 thực tế - Chuẩn hóa Bỏ Gỗ Thịt & Bỏ Phụ Kiện)
+  xuongRecords: [
+    // Tháng 8 (Chuẩn 242,051,705 đ - Khóa sổ 100%)
+    { id: 1, month: 8, client: "Cậu Chiến", address: "Hương Khê", saleRep: "Lưu Thị Thu Hương", contractVal: 154000000, solidVal: 16500000, woodVal: 137500000, pkVal: 0, pct: 1.0, actualXuong: 137500000, debt: 0, note: "Đã hoàn thành 100% (Bỏ gỗ thịt 16.5M cửa & bàn ghế tự nhiên)" },
+    { id: 2, month: 8, client: "Thắm Minh", address: "Thạch Hưng", saleRep: "Lưu Thị Thu Hương", contractVal: 87430975, solidVal: 0, woodVal: 78590975, pkVal: 8840000, pct: 1.0, actualXuong: 78590975, debt: 0, note: "Đã hoàn thành 100% (Bỏ PK bán kèm 8.84M lãi gộp 30%)" },
+    { id: 3, month: 8, client: "Chị Hiển", address: "Thạch Linh", saleRep: "Lưu Thị Thu Hương", contractVal: 129803651, solidVal: 0, woodVal: 129803651, pkVal: 0, pct: 0.20, actualXuong: 25960730.2, debt: 69803651, note: "Đợt 1 T8 (20%) ván HMR Thái Lan cốt xanh 388 Lam Giang" },
+    
+    // Tháng 9 (Chuẩn 287,782,767 đ - Khóa sổ 100%)
+    { id: 4, month: 9, client: "Chị Hiển", address: "Thạch Linh", saleRep: "Lưu Thị Thu Hương", contractVal: 129803651, solidVal: 0, woodVal: 129803651, pkVal: 0, pct: 0.80, actualXuong: 103842920.8, debt: 69803651, note: "Lắp ráp hoàn thiện nốt 80% (Tổng VT 2 đợt 51.92M = đúng 40.0%)" },
+    { id: 5, month: 9, client: "Chị Phượng", address: "Nghi Xuân", saleRep: "Tống Trần Hiệp", contractVal: 42462996, solidVal: 0, woodVal: 42462996, pkVal: 0, pct: 0.95, actualXuong: 40339846.2, debt: 6462996, note: "Hoàn thiện 95% (Sofa nỉ & bàn ăn 30M tính mảng đồ rời riêng)" },
+    { id: 6, month: 9, client: "Anh Tuấn", address: "TP. Hà Tĩnh", saleRep: "Đường Việt Dũng", contractVal: 111800000, solidVal: 0, woodVal: 97000000, pkVal: 14800000, pct: 0.60, actualXuong: 58200000, debt: 61800000, note: "Tiến độ T9 60% (Bỏ PK Hafele 14.8M, VT T9: 23.28M = đúng 40.0%)" },
+    { id: 7, month: 9, client: "Anh Hào", address: "Kỳ Anh", saleRep: "Đường Việt Dũng", contractVal: 100600000, solidVal: 0, woodVal: 85400000, pkVal: 15200000, pct: 1.0, actualXuong: 85400000, debt: 0, note: "Hoàn thành 100% (Bỏ PK Eurogold 15.2M, VT đủ 68 tấm ván Thái: 34.16M = đúng 40.0%)" },
+
+    // Tháng 10 & Tháng 11 (Kỳ sống thực tế - Công trình theo nhóm Zalo)
+    { id: 8, month: 10, client: "Chị Hoa (Biệt Thự Thạch Bàn)", address: "Thạch Bàn, Hà Tĩnh", saleRep: "Nguyễn Viết Nghĩa", contractVal: 145000000, solidVal: 22000000, woodVal: 115000000, pkVal: 30000000, pct: 0.40, actualXuong: 46000000, debt: 58000000, note: "Đã chốt KT: Bỏ Giường sồi 22M & PK Huge/Grandx 29.2M (VT GĐ1 49.4M)" },
+    { id: 9, month: 10, client: "Bác Phát (Đường 26/03 - TP. Hà Tĩnh)", address: "Đường 26/03, TP. Hà Tĩnh", saleRep: "Nguyễn Viết Nghĩa", contractVal: 234243218, solidVal: 0, woodVal: 219953218, pkVal: 14290000, pct: 0.95, actualXuong: 208955557, debt: 117121609, sourcePdf: "Bac_Phat_kich_thuoc_chot_final.pdf", note: "Hoàn thiện 95% (Mới thu 50% = 117.12M, còn phải thu 117.12M; Bỏ PK bếp Kadinax + Blum 14.29M)" },
+    { id: 10, month: 10, client: "Bác Sĩ Duẫn (TP. Hà Tĩnh)", address: "TP. Hà Tĩnh", saleRep: "Nguyễn Viết Nghĩa", contractVal: 345412030, solidVal: 0, woodVal: 289412030, pkVal: 56000000, pct: 0.65, actualXuong: 188117820, debt: 145412030, note: "Đang sản xuất & lắp đặt 65% (Gỗ CN 289.41M + Phụ kiện bếp & thiết bị 56M)" },
+    { id: 11, month: 11, client: "Nhà Anh Nam (TP. Hà Tĩnh)", address: "Đường Xuân Diệu, TP. Hà Tĩnh", saleRep: "Nguyễn Viết Nghĩa", contractVal: 665280785, solidVal: 0, woodVal: 540280785, pkVal: 125000000, pct: 0.55, actualXuong: 297154432, debt: 365280785, note: "Chốt BOQ thực chiến 06/11 (Gỗ CN 540.28M + Phụ kiện Hafele/Blum & đá 125M)" },
+    { id: 12, month: 10, client: "Nhà Anh Công (Hà Tĩnh)", address: "Hà Tĩnh", saleRep: "Tống Trần Hiệp", contractVal: 65000000, solidVal: 0, woodVal: 52000000, pkVal: 13000000, pct: 0.20, actualXuong: 10400000, debt: 35000000, note: "Vừa đặt ván HMR Thailan & nẹp Lam Giang 11.935M (ĐH DH29767)" }
+  ],
+
+  // Bảng lương thợ sản xuất trực tiếp (T9 thực tế)
+  workers: [
+    { code: "NV01", name: "HÀ VIẾT HOÀ", skill: "Thợ Cả / Kết cấu", base: 13780000, days: 26, daySalary: 12720000, ot: 1093125, allowance: 0, advance: 0, total: 13813125 },
+    { code: "NV02", name: "LÊ VĂN THOAN", skill: "Thợ Chính / Dán cạnh", base: 11700000, days: 26, daySalary: 9225000, ot: 885938, allowance: 0, advance: 0, total: 10110938 },
+    { code: "NV03", name: "LƯƠNG THỂ HÀO", skill: "Thợ Chính / Lắp ráp", base: 11700000, days: 26, daySalary: 8325000, ot: 1096875, allowance: 0, advance: 0, total: 9421875 },
+    { code: "NV04", name: "TRẦN VĂN ANH", skill: "Thợ Lắp đặt / Hoàn thiện", base: 10400000, days: 26, daySalary: 7200000, ot: 600000, allowance: 0, advance: 0, total: 7800000 },
+    { code: "NV05", name: "LÊ TUẤN ANH", skill: "Thợ Phụ / Đóng gói", base: 7800000, days: 26, daySalary: 2850000, ot: 56250, allowance: 0, advance: 0, total: 2906250 }
+  ],
 
   // Danh mục vật tư & Giá Cost công trình
   materials: [
@@ -790,7 +838,7 @@ var DEFAULT_DATA = {
       category: "Đá nung kết Ceramic Calacatta, Tấm ốp PVC than tre giả đá",
       supplier: "Hoàng Hà Ceramic PVC (Hưng Yên / Hà Tĩnh)",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Gia công cắt CNC",
       debt: "Cọc 30-50% đơn hàng đá, thanh toán dứt điểm khi giao tấm",
       doc: "Bản vẽ bóc tách mặt đá bàn bếp & bàn đảo",
@@ -803,7 +851,7 @@ var DEFAULT_DATA = {
       category: "Ván Plywood E0, MDF chống ẩm cốt xanh, Ván nhựa Picomat",
       supplier: "Gỗ NT Cầu Vượt (Hà Tĩnh - 0979137123)",
       members: 7,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Đối soát công nợ",
       debt: "DƯ NỢ HIỆN TẠI: 82,065,300 đ (Đã trừ 1 tấm trả 750,000 đ)",
       doc: "/chung_tu/01_BANG_DOI_SOAT_CONG_NO_NT_CAU_VUOT_82M_23_10_2026.jpg",
@@ -816,7 +864,7 @@ var DEFAULT_DATA = {
       category: "Ván Melamine Cường Thịnh cốt MDF/HMR chống ẩm",
       supplier: "Cường Thịnh (Nga Melamine Cường Thịnh)",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Đã chốt bảng màu",
       debt: "Thanh toán theo từng lô ván xuất xưởng",
       doc: "Bảng mã màu thực tế Melamine Cường Thịnh",
@@ -829,7 +877,7 @@ var DEFAULT_DATA = {
       category: "Gỗ sồi Mỹ (Oak) xẻ sấy chuẩn FAS loại 1, Nan gỗ & Tay vịn",
       supplier: "Sồi Đức Anh - Thu Hương (Hà Tĩnh)",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Đã nghiệm thu gạch sổ",
       debt: "Đã tất toán theo khối lượng nghiệm thu",
       doc: "Sổ gạch đối soát khối lượng m3 gỗ sồi",
@@ -842,7 +890,7 @@ var DEFAULT_DATA = {
       category: "Kính tôi cường lực, Gương soi nghệ thuật mài vát cạnh",
       supplier: "Kính Gương Phú Mỹ (TP Vinh - Nguyễn Thị Thúy)",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Dự phòng khu vực Bắc",
       debt: "Không có dư nợ quá hạn",
       doc: "Bảng giá gia công kính TP Vinh",
@@ -855,7 +903,7 @@ var DEFAULT_DATA = {
       category: "Cánh tủ Acrylic bóng gương No-Line công nghệ Đức",
       supplier: "Acrylic ALD Hà Nội",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Sẵn sàng nhận bóc tách",
       debt: "Theo PO-2026-1002 (12,210,000 đ - Đã xuất xưởng)",
       doc: "PO-2026-1002",
@@ -868,7 +916,7 @@ var DEFAULT_DATA = {
       category: "Tấm nano than tre, Tấm PVC vân đá cẩm thạch Hoàng Gia",
       supplier: "Vật Liệu Hoàng Gia",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Sẵn sàng cung ứng",
       debt: "Thanh toán theo khối lượng giao hàng",
       doc: "Catalog tấm PVC vân đá 2026",
@@ -881,7 +929,7 @@ var DEFAULT_DATA = {
       category: "Gương phôi Bỉ AGC tráng bạc 8 lớp, Đèn led cảm ứng viền",
       supplier: "Xưởng Gương Kính Nghệ Thuật",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Đang đặt hàng",
       debt: "6,800,000 đ (Gia công kính gương)",
       doc: "Bản vẽ gương bàn phấn & phòng tắm",
@@ -894,7 +942,7 @@ var DEFAULT_DATA = {
       category: "Sofa bọc nỉ da góc L, Bàn ăn thông minh mặt đá 6-8 ghế Monet",
       supplier: "Xưởng Đồ Rời Khánh (Hà Nội)",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Đã bàn giao",
       debt: "Theo hợp đồng đồ rời (28,000,000 đ)",
       doc: "Hình ảnh nghiệm thu sofa & bàn ăn",
@@ -907,7 +955,7 @@ var DEFAULT_DATA = {
       category: "Vách ốp da nẹp PVD mút D40, Đệm đầu giường bọc da microfiber",
       supplier: "Cơ sở Bọc Đệm Da Nỉ Hà Tĩnh",
       members: 5,
-      lastActivity: "10/11/2026 (Đã đồng bộ)",
+      lastActivity: "16/11/2026 (Đã đồng bộ)",
       status: "Đã nghiệm thu",
       debt: "0 đ (Đã thanh toán)",
       doc: "Phiếu xuất kho xưởng bọc đệm",
@@ -942,24 +990,24 @@ var DEFAULT_WORKERS_BY_MONTH = {
     { code: "NV05", name: "LÊ TUẤN ANH", skill: "Thợ Phụ / Đóng gói", base: 7800000, days: 19.5, otHours: 20.5, daySalary: 5850000, ot: 1153125, allowance: 0, advance: 0, totalCost: 7003125, total: 7003125 }
   ],
   "11": [
-    { code: "NV01", name: "HÀ VIẾT HOÀ", skill: "Thợ Cả / Kết cấu", base: 13780000, rateHC: 530000, rateOT: 99375, days: 9.0, otHours: 22.0, daySalary: 4770000, ot: 2186250, allowance: 0, advance: 0, totalCost: 6956250, total: 6956250 },
-    { code: "NV03", name: "LƯƠNG THỂ HÀO", skill: "Thợ Chính / Lắp ráp", base: 11700000, rateHC: 450000, rateOT: 84375, days: 10.0, otHours: 24.0, daySalary: 4500000, ot: 2025000, allowance: 0, advance: 0, totalCost: 6525000, total: 6525000 },
-    { code: "NV04", name: "TRẦN VĂN ANH", skill: "Thợ Lắp đặt / Hoàn thiện", base: 10400000, rateHC: 400000, rateOT: 75000, days: 9.0, otHours: 19.0, daySalary: 3600000, ot: 1425000, allowance: 0, advance: 0, totalCost: 5025000, total: 5025000 },
-    { code: "NV02", name: "LÊ VĂN THOAN", skill: "Thợ Chính / Dán cạnh máy", base: 11700000, rateHC: 450000, rateOT: 84375, days: 8.0, otHours: 12.0, daySalary: 3600000, ot: 1012500, allowance: 0, advance: 0, totalCost: 4612500, total: 4612500 },
-    { code: "NV05", name: "LÊ TUẤN ANH", skill: "Thợ Phụ / Đóng gói", base: 7800000, rateHC: 300000, rateOT: 56250, days: 7.5, otHours: 8.0, daySalary: 2250000, ot: 450000, allowance: 0, advance: 0, totalCost: 2700000, total: 2700000 }
+    { code: "NV01", name: "HÀ VIẾT HOÀ", skill: "Thợ Cả / Kết cấu", base: 13780000, rateHC: 530000, rateOT: 99375, days: 13.0, otHours: 32.0, daySalary: 6890000, ot: 3180000, allowance: 0, advance: 0, totalCost: 10070000, total: 10070000 },
+    { code: "NV03", name: "LƯƠNG THỂ HÀO", skill: "Thợ Chính / Lắp ráp", base: 11700000, rateHC: 450000, rateOT: 84375, days: 15.0, otHours: 36.0, daySalary: 6750000, ot: 3037500, allowance: 0, advance: 0, totalCost: 9787500, total: 9787500 },
+    { code: "NV04", name: "TRẦN VĂN ANH", skill: "Thợ Lắp đặt / Hoàn thiện", base: 10400000, rateHC: 400000, rateOT: 75000, days: 14.0, otHours: 30.5, daySalary: 5600000, ot: 2287500, allowance: 0, advance: 0, totalCost: 7887500, total: 7887500 },
+    { code: "NV02", name: "LÊ VĂN THOAN", skill: "Thợ Chính / Dán cạnh máy (Đã nghỉ 16/10)", base: 11700000, rateHC: 450000, rateOT: 84375, days: 0, otHours: 0, daySalary: 0, ot: 0, allowance: 0, advance: 0, totalCost: 0, total: 0 },
+    { code: "NV05", name: "LÊ TUẤN ANH", skill: "Thợ Phụ / Đóng gói", base: 7800000, rateHC: 300000, rateOT: 56250, days: 11.5, otHours: 12.5, daySalary: 3450000, ot: 703125, allowance: 0, advance: 0, totalCost: 4153125, total: 4153125 }
   ]
 };
 
-var DEFAULT_TIMESHEETS = {"8": {"month": 8, "days": [{"day": 1, "dow": "T2"}, {"day": 2, "dow": "T3"}, {"day": 3, "dow": "T4"}, {"day": 4, "dow": "T5"}, {"day": 5, "dow": "T6"}, {"day": 6, "dow": "T7"}, {"day": 7, "dow": "CN"}, {"day": 8, "dow": "T2"}, {"day": 9, "dow": "T3"}, {"day": 10, "dow": "T4"}, {"day": 11, "dow": "T5"}, {"day": 12, "dow": "T6"}, {"day": 13, "dow": "T7"}, {"day": 14, "dow": "CN"}, {"day": 15, "dow": "T2"}, {"day": 16, "dow": "T3"}, {"day": 17, "dow": "T4"}, {"day": 18, "dow": "T5"}, {"day": 19, "dow": "T6"}, {"day": 20, "dow": "T7"}, {"day": 21, "dow": "CN"}, {"day": 22, "dow": "T2"}, {"day": 23, "dow": "T3"}, {"day": 24, "dow": "T4"}, {"day": 25, "dow": "T5"}, {"day": 26, "dow": "T6"}, {"day": 27, "dow": "T7"}, {"day": 28, "dow": "CN"}, {"day": 29, "dow": "T2"}, {"day": 30, "dow": "T3"}, {"day": 31, "dow": ""}], "vp": [{"id": "vp_13_8", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, "", 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 0.5, 1], "totalHC": 27.5}, {"id": "vp_14_8", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": [1, 1, 1, 0.5, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 0.5, 1], "totalHC": 28.5}], "xuong": [{"id": "x_2_8", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, "", 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", 1, 1, 1], "hc_tot": 21.0, "ot": ["", "", "", "", "", "", "", "", "", 3.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 3.5}, {"id": "x_3_8", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": [1, "", 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, "", 1, 1, 0.5, 1, 1, 1, 1, 1], "hc_tot": 27.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_8", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 0.5, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", 1, ""], "hc_tot": 22.0, "ot": [2, "", "", 3, 2.5, 1.5, 1.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1.5, "", "", "", "", "", "", "", "", ""], "ot_tot": 12.0}, {"id": "x_5_8", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, "", 1, 1, 1, 1, "", "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 0.5, "", 0.5, "", "", ""], "hc_tot": 22.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_8", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp khung", "hc": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, "", 1, 1, 1, 1, 1, "", "", "", "", "", "", "", 1, 1], "hc_tot": 22.5, "ot": [2, "", "", 3, 2.5, 1.5, 1.5, "", "", 3.5, "", "", "", "", "", "", "", "", "", "", "", 1.5, "", "", "", "", "", "", "", "", ""], "ot_tot": 15.5}, {"id": "x_7_8", "name": "Anh Xưởng", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": [1, 1, "", 1, 0.5, 1, 1, 1, 1, "", "", 1, 1, 1, 1, 0.5, 0.5, 1, 1, "", 1, 1, "", "", "", "", "", "", "", 0.5, 1], "hc_tot": 18.0, "ot": [2, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1.5, "", "", "", "", "", "", "", "", ""], "ot_tot": 3.5}]}, "9": {"month": 9, "days": [{"day": 1, "dow": "T2"}, {"day": 2, "dow": "T3"}, {"day": 3, "dow": "T4"}, {"day": 4, "dow": "T5"}, {"day": 5, "dow": "T6"}, {"day": 6, "dow": "T7"}, {"day": 7, "dow": "CN"}, {"day": 8, "dow": "T2"}, {"day": 9, "dow": "T3"}, {"day": 10, "dow": "T4"}, {"day": 11, "dow": "T5"}, {"day": 12, "dow": "T6"}, {"day": 13, "dow": "T7"}, {"day": 14, "dow": "CN"}, {"day": 15, "dow": "T2"}, {"day": 16, "dow": "T3"}, {"day": 17, "dow": "T4"}, {"day": 18, "dow": "T5"}, {"day": 19, "dow": "T6"}, {"day": 20, "dow": "T7"}, {"day": 21, "dow": "CN"}, {"day": 22, "dow": "T2"}, {"day": 23, "dow": "T3"}, {"day": 24, "dow": "T4"}, {"day": 25, "dow": "T5"}, {"day": 26, "dow": "T6"}, {"day": 27, "dow": "T7"}, {"day": 28, "dow": "CN"}, {"day": 29, "dow": "T2"}, {"day": 30, "dow": "T3"}], "vp": [{"id": "vp_13_9", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1], "totalHC": 28.0}, {"id": "vp_14_9", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": ["", "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", 1, 1, 1, 1, 1, 1, 1, 1, 1], "totalHC": 25.0}], "xuong": [{"id": "x_2_9", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, "", 0.5, 1, 1, 0.5, 1, 1, 1, 1, 1, "", "", 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1], "hc_tot": 24.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, 1, 2, 2.5, 1, "", 1.5, "", "", "", 2, "", "", "", ""], "ot_tot": 11.0}, {"id": "x_3_9", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": ["", "", 1, 1, 1, "", 1, 1, 0.5, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hc_tot": 24.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_9", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": [1, "", 1, 1, "", "", 1, 0.5, 1, 1, 1, "", "", "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", ""], "hc_tot": 20.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 2.5, 1, 3, 3, 1, "", "", "", "", "", "", ""], "ot_tot": 10.5}, {"id": "x_5_9", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": ["", "", 1, 1, 0.5, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hc_tot": 25.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_9", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp khung", "hc": ["", "", 0.5, 1, "", "", 1, 0.5, "", 1, "", "", "", 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", ""], "hc_tot": 18.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 2.5, 1.5, 3, 3, 1, "", "", 2, "", "", "", ""], "ot_tot": 13.0}, {"id": "x_7_9", "name": "Anh Xưởng", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": [1, "", "", 1, "", "", 1, 0.5, "", 1, "", "", "", "", 1, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", ""], "hc_tot": 18.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, 3, 3, 1, "", "", "", "", "", "", ""], "ot_tot": 8.0}, {"id": "x_8_9", "name": "Tuấn Anh", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, 1, 1, 1, "", 1, 1, 1, "", 1, 0.5, "", 1, "", ""], "hc_tot": 9.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, "", "", "", "", "", "", "", ""], "ot_tot": 1.0}]}, "10": {"month": 10, "days": [{"day": 1, "dow": "T5"}, {"day": 2, "dow": "T6"}, {"day": 3, "dow": "T7"}, {"day": 4, "dow": "CN"}, {"day": 5, "dow": "T2"}, {"day": 6, "dow": "T3"}, {"day": 7, "dow": "T4"}, {"day": 8, "dow": "T5"}, {"day": 9, "dow": "T6"}, {"day": 10, "dow": "T7"}, {"day": 11, "dow": "CN"}, {"day": 12, "dow": "T2"}, {"day": 13, "dow": "T3"}, {"day": 14, "dow": "T4"}, {"day": 15, "dow": "T5"}, {"day": 16, "dow": "T6"}, {"day": 17, "dow": "T7"}, {"day": 18, "dow": "CN"}, {"day": 19, "dow": "T2"}, {"day": 20, "dow": "T3"}, {"day": 21, "dow": "T4"}, {"day": 22, "dow": "T5"}, {"day": 23, "dow": "T6"}, {"day": 24, "dow": "T7"}, {"day": 25, "dow": "CN"}, {"day": 26, "dow": "T2"}, {"day": 27, "dow": "T3"}, {"day": 28, "dow": "T4"}, {"day": 29, "dow": "T5"}, {"day": 30, "dow": "T6"}, {"day": 31, "dow": "T7"}], "vp": [{"id": "vp_13_10", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, ""], "totalHC": 26.0}, {"id": "vp_14_10", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, ""], "totalHC": 26.0}], "xuong": [{"id": "x_2_10", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, "", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, 1.0, 1.0, 1.0], "hc_tot": 28.0, "ot": ["", "", 2.0, 3.5, 1.0, 1.5, 2.0, 2.0, 2.0, 4.0, 3.5, 3.0, "", "", 4.0, "", 3.0, "", "", 4.0, 1.0, 2.5, 6.0, 5.0, 2.0, "", 3.5, 1.0, 3.0, 2.0, 4.5], "ot_tot": 66.0}, {"id": "x_3_10", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 0.5, 1, 1, "", 1, 1, 1, 1, 1, 1], "hc_tot": 26.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_10", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": ["", "", "", "", "", "", "", 1.0, 1.0, 1.0, "", 1.0, 1.0, 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 7.0, "ot": ["", "", "", "", "", "", "", "", "", 1.5, "", 2.0, "", 1.5, 2.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 7.0}, {"id": "x_5_10", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Kỹ thuật CNC / Bóc tách vật tư", "hc": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, ""], "hc_tot": 26.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_10", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp", "hc": [0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "hc_tot": 30.0, "ot": ["", "", 2.0, 2.5, 1.0, "", 6.5, 2.0, 3.5, 3.0, 3.0, 2.0, "", 3.0, 3.0, "", 2.0, 2.0, "", 1.5, "", 2.5, 1.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 3.0, 3.0], "ot_tot": 62.0}, {"id": "x_7_10", "name": "Trần Văn Anh", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": ["", "", "", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, "", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 1.0], "hc_tot": 26.0, "ot": ["", "", "", 2.5, 1.0, "", 6.5, 2.0, 3.5, 3.0, 3.0, 2.0, "", 3.0, 2.0, "", 2.0, 2.0, "", "", "", 1.0, 1.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 3.0, 3.0], "ot_tot": 56.0}, {"id": "x_8_10", "name": "Lê Tuấn Anh", "dept": "Xưởng", "role": "Thợ phụ / Đóng gói", "hc": ["", "", 1.0, "", 1.0, 1.0, "", 1.0, 1.0, "", 1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 0.5, "", "", 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, 1.0, 1.0, 0.5, "", 1.0], "hc_tot": 19.5, "ot": ["", "", 2.0, "", 1.0, "", "", 2.0, "", "", "", 1.5, "", 1.5, 2.0, "", 1.0, "", "", 1.5, "", 1.5, "", "", 1.5, 2.5, 2.5, "", "", "", ""], "ot_tot": 20.5}]}, "11": {"month": 11, "days": [{"day": 1, "dow": "CN"}, {"day": 2, "dow": "T2"}, {"day": 3, "dow": "T3"}, {"day": 4, "dow": "T4"}, {"day": 5, "dow": "T5"}, {"day": 6, "dow": "T6"}, {"day": 7, "dow": "T7"}, {"day": 8, "dow": "CN"}, {"day": 9, "dow": "T2"}, {"day": 10, "dow": "T3"}, {"day": 11, "dow": "T4"}, {"day": 12, "dow": "T5"}, {"day": 13, "dow": "T6"}, {"day": 14, "dow": "T7"}, {"day": 15, "dow": "CN"}, {"day": 16, "dow": "T2"}, {"day": 17, "dow": "T3"}, {"day": 18, "dow": "T4"}, {"day": 19, "dow": "T5"}, {"day": 20, "dow": "T6"}, {"day": 21, "dow": "T7"}, {"day": 22, "dow": "CN"}, {"day": 23, "dow": "T2"}, {"day": 24, "dow": "T3"}, {"day": 25, "dow": "T4"}, {"day": 26, "dow": "T5"}, {"day": 27, "dow": "T6"}, {"day": 28, "dow": "T7"}, {"day": 29, "dow": "CN"}, {"day": 30, "dow": "T2"}], "vp": [{"id": "vp_13_11", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": ["", 1, 1, 1, 1, 1, 1, "", 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "totalHC": 8.0}, {"id": "vp_14_11", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": ["", 1, 1, 1, 1, 1, 1, "", 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "totalHC": 8.0}], "xuong": [{"id": "x_2_11", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 9.0, "ot": [2.5, 2.0, 2.5, 2.0, 3.0, 2.5, 3.0, "", 2.0, 2.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 22.0}, {"id": "x_3_11", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": ["", 1, 1, 1, 1, 1, 1, "", 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 8.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_11", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": ["", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 8.0, "ot": ["", 1.5, 2.0, "", 2.0, 1.5, 2.0, "", 1.5, 1.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 12.0}, {"id": "x_5_11", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Kỹ thuật CNC / Bóc tách vật tư", "hc": ["", 1, 1, 1, 1, 1, 1, "", 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 8.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_11", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp", "hc": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 10.0, "ot": [2.5, 2.0, 2.5, 2.0, 2.5, 2.5, 3.0, 2.0, 2.5, 2.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 24.0}, {"id": "x_7_11", "name": "Trần Văn Anh", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 9.0, "ot": [2.0, 1.5, 2.0, 2.0, 2.5, 2.0, 2.5, "", 2.0, 2.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 19.0}, {"id": "x_8_11", "name": "Lê Tuấn Anh", "dept": "Xưởng", "role": "Thợ phụ / Đóng gói", "hc": ["", 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, "", 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 7.5, "ot": ["", 1.5, "", 1.5, 2.0, "", 1.5, "", 1.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 8.0}]}};
+var DEFAULT_TIMESHEETS = {"8": {"month": 8, "days": [{"day": 1, "dow": "T2"}, {"day": 2, "dow": "T3"}, {"day": 3, "dow": "T4"}, {"day": 4, "dow": "T5"}, {"day": 5, "dow": "T6"}, {"day": 6, "dow": "T7"}, {"day": 7, "dow": "CN"}, {"day": 8, "dow": "T2"}, {"day": 9, "dow": "T3"}, {"day": 10, "dow": "T4"}, {"day": 11, "dow": "T5"}, {"day": 12, "dow": "T6"}, {"day": 13, "dow": "T7"}, {"day": 14, "dow": "CN"}, {"day": 15, "dow": "T2"}, {"day": 16, "dow": "T3"}, {"day": 17, "dow": "T4"}, {"day": 18, "dow": "T5"}, {"day": 19, "dow": "T6"}, {"day": 20, "dow": "T7"}, {"day": 21, "dow": "CN"}, {"day": 22, "dow": "T2"}, {"day": 23, "dow": "T3"}, {"day": 24, "dow": "T4"}, {"day": 25, "dow": "T5"}, {"day": 26, "dow": "T6"}, {"day": 27, "dow": "T7"}, {"day": 28, "dow": "CN"}, {"day": 29, "dow": "T2"}, {"day": 30, "dow": "T3"}, {"day": 31, "dow": ""}], "vp": [{"id": "vp_13_8", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, "", 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 0.5, 1], "totalHC": 27.5}, {"id": "vp_14_8", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": [1, 1, 1, 0.5, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 0.5, 1], "totalHC": 28.5}], "xuong": [{"id": "x_2_8", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, "", 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", 1, 1, 1], "hc_tot": 21.0, "ot": ["", "", "", "", "", "", "", "", "", 3.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 3.5}, {"id": "x_3_8", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": [1, "", 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, "", 1, 1, 0.5, 1, 1, 1, 1, 1], "hc_tot": 27.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_8", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 0.5, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", 1, ""], "hc_tot": 22.0, "ot": [2, "", "", 3, 2.5, 1.5, 1.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1.5, "", "", "", "", "", "", "", "", ""], "ot_tot": 12.0}, {"id": "x_5_8", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, "", 1, 1, 1, 1, "", "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 0.5, "", 0.5, "", "", ""], "hc_tot": 22.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_8", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp khung", "hc": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, "", 1, 1, 1, 1, 1, "", "", "", "", "", "", "", 1, 1], "hc_tot": 22.5, "ot": [2, "", "", 3, 2.5, 1.5, 1.5, "", "", 3.5, "", "", "", "", "", "", "", "", "", "", "", 1.5, "", "", "", "", "", "", "", "", ""], "ot_tot": 15.5}, {"id": "x_7_8", "name": "Anh Xưởng", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": [1, 1, "", 1, 0.5, 1, 1, 1, 1, "", "", 1, 1, 1, 1, 0.5, 0.5, 1, 1, "", 1, 1, "", "", "", "", "", "", "", 0.5, 1], "hc_tot": 18.0, "ot": [2, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1.5, "", "", "", "", "", "", "", "", ""], "ot_tot": 3.5}]}, "9": {"month": 9, "days": [{"day": 1, "dow": "T2"}, {"day": 2, "dow": "T3"}, {"day": 3, "dow": "T4"}, {"day": 4, "dow": "T5"}, {"day": 5, "dow": "T6"}, {"day": 6, "dow": "T7"}, {"day": 7, "dow": "CN"}, {"day": 8, "dow": "T2"}, {"day": 9, "dow": "T3"}, {"day": 10, "dow": "T4"}, {"day": 11, "dow": "T5"}, {"day": 12, "dow": "T6"}, {"day": 13, "dow": "T7"}, {"day": 14, "dow": "CN"}, {"day": 15, "dow": "T2"}, {"day": 16, "dow": "T3"}, {"day": 17, "dow": "T4"}, {"day": 18, "dow": "T5"}, {"day": 19, "dow": "T6"}, {"day": 20, "dow": "T7"}, {"day": 21, "dow": "CN"}, {"day": 22, "dow": "T2"}, {"day": 23, "dow": "T3"}, {"day": 24, "dow": "T4"}, {"day": 25, "dow": "T5"}, {"day": 26, "dow": "T6"}, {"day": 27, "dow": "T7"}, {"day": 28, "dow": "CN"}, {"day": 29, "dow": "T2"}, {"day": 30, "dow": "T3"}], "vp": [{"id": "vp_13_9", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1], "totalHC": 28.0}, {"id": "vp_14_9", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": ["", "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", 1, 1, 1, 1, 1, 1, 1, 1, 1], "totalHC": 25.0}], "xuong": [{"id": "x_2_9", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, "", 0.5, 1, 1, 0.5, 1, 1, 1, 1, 1, "", "", 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", 1], "hc_tot": 24.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, 1, 2, 2.5, 1, "", 1.5, "", "", "", 2, "", "", "", ""], "ot_tot": 11.0}, {"id": "x_3_9", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": ["", "", 1, 1, 1, "", 1, 1, 0.5, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hc_tot": 24.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_9", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": [1, "", 1, 1, "", "", 1, 0.5, 1, 1, 1, "", "", "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", ""], "hc_tot": 20.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 2.5, 1, 3, 3, 1, "", "", "", "", "", "", ""], "ot_tot": 10.5}, {"id": "x_5_9", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": ["", "", 1, 1, 0.5, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hc_tot": 25.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_9", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp khung", "hc": ["", "", 0.5, 1, "", "", 1, 0.5, "", 1, "", "", "", 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", ""], "hc_tot": 18.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 2.5, 1.5, 3, 3, 1, "", "", 2, "", "", "", ""], "ot_tot": 13.0}, {"id": "x_7_9", "name": "Anh Xưởng", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": [1, "", "", 1, "", "", 1, 0.5, "", 1, "", "", "", "", 1, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", ""], "hc_tot": 18.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, 3, 3, 1, "", "", "", "", "", "", ""], "ot_tot": 8.0}, {"id": "x_8_9", "name": "Tuấn Anh", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, 1, 1, 1, "", 1, 1, 1, "", 1, 0.5, "", 1, "", ""], "hc_tot": 9.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", 1, "", "", "", "", "", "", "", ""], "ot_tot": 1.0}]}, "10": {"month": 10, "days": [{"day": 1, "dow": "T5"}, {"day": 2, "dow": "T6"}, {"day": 3, "dow": "T7"}, {"day": 4, "dow": "CN"}, {"day": 5, "dow": "T2"}, {"day": 6, "dow": "T3"}, {"day": 7, "dow": "T4"}, {"day": 8, "dow": "T5"}, {"day": 9, "dow": "T6"}, {"day": 10, "dow": "T7"}, {"day": 11, "dow": "CN"}, {"day": 12, "dow": "T2"}, {"day": 13, "dow": "T3"}, {"day": 14, "dow": "T4"}, {"day": 15, "dow": "T5"}, {"day": 16, "dow": "T6"}, {"day": 17, "dow": "T7"}, {"day": 18, "dow": "CN"}, {"day": 19, "dow": "T2"}, {"day": 20, "dow": "T3"}, {"day": 21, "dow": "T4"}, {"day": 22, "dow": "T5"}, {"day": 23, "dow": "T6"}, {"day": 24, "dow": "T7"}, {"day": 25, "dow": "CN"}, {"day": 26, "dow": "T2"}, {"day": 27, "dow": "T3"}, {"day": 28, "dow": "T4"}, {"day": 29, "dow": "T5"}, {"day": 30, "dow": "T6"}, {"day": 31, "dow": "T7"}], "vp": [{"id": "vp_13_10", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, ""], "totalHC": 26.0}, {"id": "vp_14_10", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, ""], "totalHC": 26.0}], "xuong": [{"id": "x_2_10", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, "", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, 1.0, 1.0, 1.0], "hc_tot": 28.0, "ot": ["", "", 2.0, 3.5, 1.0, 1.5, 2.0, 2.0, 2.0, 4.0, 3.5, 3.0, "", "", 4.0, "", 3.0, "", "", 4.0, 1.0, 2.5, 6.0, 5.0, 2.0, "", 3.5, 1.0, 3.0, 2.0, 4.5], "ot_tot": 66.0}, {"id": "x_3_10", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 0.5, 1, 1, "", 1, 1, 1, 1, 1, 1], "hc_tot": 26.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_10", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ chính / Dán cạnh máy", "hc": ["", "", "", "", "", "", "", 1.0, 1.0, 1.0, "", 1.0, 1.0, 1.0, 1.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 7.0, "ot": ["", "", "", "", "", "", "", "", "", 1.5, "", 2.0, "", 1.5, 2.0, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 7.0}, {"id": "x_5_10", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Kỹ thuật CNC / Bóc tách vật tư", "hc": [1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, ""], "hc_tot": 26.0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_10", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp", "hc": [0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "hc_tot": 30.0, "ot": ["", "", 2.0, 2.5, 1.0, "", 6.5, 2.0, 3.5, 3.0, 3.0, 2.0, "", 3.0, 3.0, "", 2.0, 2.0, "", 1.5, "", 2.5, 1.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 3.0, 3.0], "ot_tot": 62.0}, {"id": "x_7_10", "name": "Trần Văn Anh", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": ["", "", "", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, "", 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 1.0], "hc_tot": 26.0, "ot": ["", "", "", 2.5, 1.0, "", 6.5, 2.0, 3.5, 3.0, 3.0, 2.0, "", 3.0, 2.0, "", 2.0, 2.0, "", "", "", 1.0, 1.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 3.0, 3.0], "ot_tot": 56.0}, {"id": "x_8_10", "name": "Lê Tuấn Anh", "dept": "Xưởng", "role": "Thợ phụ / Đóng gói", "hc": ["", "", 1.0, "", 1.0, 1.0, "", 1.0, 1.0, "", 1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 0.5, "", "", 1.0, 1.0, 1.0, 1.0, "", 1.0, 1.0, 1.0, 1.0, 0.5, "", 1.0], "hc_tot": 19.5, "ot": ["", "", 2.0, "", 1.0, "", "", 2.0, "", "", "", 1.5, "", 1.5, 2.0, "", 1.0, "", "", 1.5, "", 1.5, "", "", 1.5, 2.5, 2.5, "", "", "", ""], "ot_tot": 20.5}]}, "11": {"month": 11, "days": [{"day": 1, "dow": "CN"}, {"day": 2, "dow": "T2"}, {"day": 3, "dow": "T3"}, {"day": 4, "dow": "T4"}, {"day": 5, "dow": "T5"}, {"day": 6, "dow": "T6"}, {"day": 7, "dow": "T7"}, {"day": 8, "dow": "CN"}, {"day": 9, "dow": "T2"}, {"day": 10, "dow": "T3"}, {"day": 11, "dow": "T4"}, {"day": 12, "dow": "T5"}, {"day": 13, "dow": "T6"}, {"day": 14, "dow": "T7"}, {"day": 15, "dow": "CN"}, {"day": 16, "dow": "T2"}, {"day": 17, "dow": "T3"}, {"day": 18, "dow": "T4"}, {"day": 19, "dow": "T5"}, {"day": 20, "dow": "T6"}, {"day": 21, "dow": "T7"}, {"day": 22, "dow": "CN"}, {"day": 23, "dow": "T2"}, {"day": 24, "dow": "T3"}, {"day": 25, "dow": "T4"}, {"day": 26, "dow": "T5"}, {"day": 27, "dow": "T6"}, {"day": 28, "dow": "T7"}, {"day": 29, "dow": "CN"}, {"day": 30, "dow": "T2"}], "vp": [{"id": "vp_13_11", "name": "Tống Trần Hiệp", "dept": "Văn phòng", "role": "Sale Admin & Thiết kế 3D", "days": [1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "totalHC": 15}, {"id": "vp_14_11", "name": "Đường Việt Dũng", "dept": "Văn phòng", "role": "Phòng Kinh Doanh", "days": [1, 1, 1, 1, 1, 1, 0.5, "", 1, 0.5, 1, "", 1, "", "", 1, "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "totalHC": 11}], "xuong": [{"id": "x_2_11", "name": "Hà Viết Hòa", "dept": "Xưởng", "role": "Thợ Cả / Kết cấu", "hc": [1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 13, "ot": [2.5, 2, 2.5, 2, 3, 2.5, 3, "", 2, 2.5, 2, 2, 2.5, 3.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 32}, {"id": "x_3_11", "name": "Nguyễn Văn Thái", "dept": "Xưởng", "role": "Quản lý xưởng sản xuất", "hc": [0.5, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 14.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_4_11", "name": "Lê Văn Thoan", "dept": "Xưởng", "role": "Thợ dán cạnh (Đã nghỉ 16/10)", "hc": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 0, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_5_11", "name": "Hoàng Công Vũ", "dept": "Xưởng", "role": "Kỹ thuật CNC / Bóc tách vật tư", "hc": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 14.5, "ot": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 0}, {"id": "x_6_11", "name": "Lương Thể Hào", "dept": "Xưởng", "role": "Thợ chính / Lắp ráp", "hc": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 15, "ot": [2.5, 2, 2.5, 2, 2.5, 2.5, 3, 2, 2.5, 2.5, 2, 3, 2, 2, 3, "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 36}, {"id": "x_7_11", "name": "Trần Văn Anh", "dept": "Xưởng", "role": "Thợ lắp đặt & Hoàn thiện", "hc": [1, 1, 1, 1, 1, 1, 1, "", 1, 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 14, "ot": [2, 1.5, 2, 2, 2.5, 2, 2.5, "", 2, 2.5, 2, 2, 2.5, 2, 3, "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 30.5}, {"id": "x_8_11", "name": "Lê Tuấn Anh", "dept": "Xưởng", "role": "Thợ phụ / Đóng gói", "hc": ["", 1, 1, 1, 1, 0.5, 1, "", 1, 1, 1, 1, 1, 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "hc_tot": 11.5, "ot": ["", 1.5, "", 1.5, 2, "", 1.5, "", 1.5, "", 1.5, "", 1.5, 1.5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "ot_tot": 12.5}]}};
 
 // Danh sách nhân sự đã nghỉ việc (thanh lọc vĩnh viễn khỏi toàn hệ thống)
 var RETIRED_STAFF = ["Phan Thanh Lực", "Phan Xuân Hùng", "Phan Văn Bình", "Dương Thị Tuyết", "Trần Văn Bình"];
 
-var CURRENT_APP_VERSION = "2026.11.14_v39_ZERO_TDZ_FULL_AUDIT";
+var CURRENT_APP_VERSION = "2026.11.16_v40_ZERO_TDZ_FULL_REALTIME";
 
 function sanitizeTimesheetFutureDays(timesheetsObj) {
   if (!timesheetsObj || typeof timesheetsObj !== "object") return timesheetsObj;
-  const maxDayT11 = (typeof activeQuickAttDay === "number" && activeQuickAttDay > 0) ? activeQuickAttDay : 10;
+  const maxDayT11 = typeof getRealMaxDayT11 === "function" ? getRealMaxDayT11() : 16;
   const ts11 = timesheetsObj["11"];
   if (ts11 && typeof ts11 === "object") {
     if (Array.isArray(ts11.xuong)) {
@@ -1091,11 +1139,33 @@ function sanitizeUsersPasswordHashes(usersArr) {
 }
 
 function loadState() {
-  const saved = localStorage.getItem("PG_HOME_CCSC_APP_STATE");
-  let data = null;
+  var saved = null;
+  try {
+    if (typeof localStorage !== "undefined") {
+      saved = localStorage.getItem("PG_HOME_CCSC_APP_STATE");
+    }
+  } catch (errStorage) {
+    console.warn("Lỗi đọc localStorage:", errStorage);
+  }
+  var data = null;
   if (saved) {
     try {
-      data = JSON.parse(saved);
+      data = JSON.parse(saved, function(key, val) {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") {
+          return undefined;
+        }
+        return val;
+      });
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        data = null;
+      }
+    } catch (e) {
+      console.error("Lỗi đọc state từ localStorage:", e);
+      data = null;
+    }
+  }
+  if (data) {
+    try {
       if (!data.appVersion || data.appVersion !== CURRENT_APP_VERSION) {
         console.log("Cập nhật phiên bản hệ thống lên " + CURRENT_APP_VERSION + " - Hợp nhất bảo toàn dữ liệu người dùng (Delta-Merge + Tombstones).");
         data.appVersion = CURRENT_APP_VERSION;
@@ -1156,15 +1226,36 @@ function loadState() {
       }
     });
   }
+
+  // Schema Migration: Tự động ghi đè Tháng 11 sạch và xóa công ảo nếu schema cũ
+  var attSchemaSaved = null;
+  try {
+    if (typeof localStorage !== "undefined") {
+      attSchemaSaved = localStorage.getItem("PG_ATT_SCHEMA_VER");
+    }
+  } catch (eSchema) {}
+  if (attSchemaSaved !== ATT_SCHEMA_VERSION) {
+    if (data && data.timesheets) {
+      data.timesheets["11"] = JSON.parse(JSON.stringify(DEFAULT_TIMESHEETS["11"]));
+    }
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("PG_ATT_SCHEMA_VER", ATT_SCHEMA_VERSION);
+      }
+    } catch (eSaveSchema) {}
+  }
+
   sanitizeTimesheetFutureDays(data.timesheets);
   sanitizeAppStateZeroMock(data);
 
   // Lưu lại state chuẩn hóa ngay lập tức (có kiểm soát QuotaExceededError)
   try {
-    localStorage.setItem("PG_HOME_CCSC_APP_STATE", JSON.stringify(data));
-    localStorage.setItem("PG_HOME_TIMESHEETS_2026", JSON.stringify(data.timesheets));
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem("PG_HOME_CCSC_APP_STATE", JSON.stringify(data));
+      localStorage.setItem("PG_HOME_TIMESHEETS_2026", JSON.stringify(data.timesheets));
+    }
   } catch (err) {
-    if (err && (err.name === "QuotaExceededError" || err.code === 22)) {
+    if (err && (err.name === "QuotaExceededError" || err.code === 22 || err.name === "NS_ERROR_DOM_QUOTA_REACHED")) {
       try { localStorage.removeItem("PG_AUDIT_LOG_BACKUP"); } catch (e2) {}
     }
   }
@@ -1173,20 +1264,30 @@ function loadState() {
 
 var _pgSaveDebounceTimer = null;
 var _pgSaveAbortCtrl = null;
+var _pgSaveTimeoutTimer = null;
 
 function _flushSaveStateToServer(useKeepAlive) {
   if (typeof fetch !== "function" || typeof appState === "undefined") return;
   try {
+    if (_pgSaveTimeoutTimer) {
+      clearTimeout(_pgSaveTimeoutTimer);
+      _pgSaveTimeoutTimer = null;
+    }
     if (_pgSaveAbortCtrl && !useKeepAlive) {
       try { _pgSaveAbortCtrl.abort(); } catch (e) {}
     }
     _pgSaveAbortCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const role = (typeof currentUser !== "undefined" && currentUser && currentUser.role)
+    if (_pgSaveAbortCtrl && !useKeepAlive) {
+      _pgSaveTimeoutTimer = setTimeout(function() {
+        try { if (_pgSaveAbortCtrl) _pgSaveAbortCtrl.abort(); } catch (e) {}
+      }, 12000);
+    }
+    var role = (typeof currentUser !== "undefined" && currentUser && currentUser.role)
       ? currentUser.role
       : (typeof getCurrentUserRole === "function" ? getCurrentUserRole() : "STAFF_SYNC");
-    const token = (typeof currentUser !== "undefined" && currentUser && (currentUser.serverToken || currentUser._sig)) || "";
-    const pinHash = (typeof sessionStorage !== "undefined" && sessionStorage.getItem("PG_DIRECTOR_PIN_HASH")) || "";
-    const headers = {
+    var token = (typeof currentUser !== "undefined" && currentUser && (currentUser.serverToken || currentUser._sig)) || "";
+    var pinHash = (typeof sessionStorage !== "undefined" && sessionStorage.getItem("PG_DIRECTOR_PIN_HASH")) || "";
+    var headers = {
       "Content-Type": "application/json",
       "X-PG-Role": role
     };
@@ -1195,14 +1296,24 @@ function _flushSaveStateToServer(useKeepAlive) {
 
     fetch("/api/save-state", {
       method: "POST",
-      headers,
+      headers: headers,
       body: JSON.stringify(appState),
       keepalive: !!useKeepAlive,
       signal: (!useKeepAlive && _pgSaveAbortCtrl) ? _pgSaveAbortCtrl.signal : undefined
-    }).catch((err) => {
+    }).then(function(res) {
+      if (_pgSaveTimeoutTimer) {
+        clearTimeout(_pgSaveTimeoutTimer);
+        _pgSaveTimeoutTimer = null;
+      }
+      return res;
+    }).catch(function(err) {
+      if (_pgSaveTimeoutTimer) {
+        clearTimeout(_pgSaveTimeoutTimer);
+        _pgSaveTimeoutTimer = null;
+      }
       if (err && err.name === "AbortError") return;
       if (typeof window.enqueueOfflinePatch === "function") {
-        window.enqueueOfflinePatch({ fullSyncFallback: true }, { role });
+        window.enqueueOfflinePatch({ fullSyncFallback: true }, { role: role });
       }
     });
   } catch (e) {}
@@ -1218,12 +1329,17 @@ function saveState() {
     }
   } catch (err) {
     console.warn("Lỗi lưu localStorage trong saveState:", err);
-    if (err && (err.name === "QuotaExceededError" || err.code === 22)) {
+    if (err && (err.name === "QuotaExceededError" || err.code === 22 || err.name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 1014)) {
       try {
-        if (Array.isArray(appState.systemLogs) && appState.systemLogs.length > 100) {
-          appState.systemLogs = appState.systemLogs.slice(-100);
+        if (typeof localStorage !== "undefined") {
+          localStorage.removeItem("PG_AUDIT_LOG_BACKUP");
         }
-        localStorage.setItem("PG_HOME_CCSC_APP_STATE", JSON.stringify(appState));
+        if (typeof appState !== "undefined" && Array.isArray(appState.systemLogs) && appState.systemLogs.length > 50) {
+          appState.systemLogs = appState.systemLogs.slice(-50);
+        }
+        if (typeof localStorage !== "undefined" && typeof appState !== "undefined") {
+          localStorage.setItem("PG_HOME_CCSC_APP_STATE", JSON.stringify(appState));
+        }
       } catch (err2) {
         if (typeof showToast === "function") {
           showToast("⚠️ Bộ nhớ trình duyệt đầy (5MB), hệ thống đang lưu trực tiếp lên Máy Chủ!", "warning");
@@ -1232,11 +1348,11 @@ function saveState() {
     }
   }
   if (_pgSaveDebounceTimer) clearTimeout(_pgSaveDebounceTimer);
-  _pgSaveDebounceTimer = setTimeout(() => _flushSaveStateToServer(false), 250);
+  _pgSaveDebounceTimer = setTimeout(function() { _flushSaveStateToServer(false); }, 250);
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("pagehide", () => {
+  window.addEventListener("pagehide", function() {
     if (_pgSaveDebounceTimer) {
       clearTimeout(_pgSaveDebounceTimer);
       _pgSaveDebounceTimer = null;
@@ -1291,7 +1407,7 @@ async function patchStateToServer(patches) {
 
   // 1. Cập nhật tức thì vào in-memory appState
   if (typeof appState !== "undefined" && appState && typeof appState === "object") {
-    for (const k in patches) {
+    for (var k in patches) {
       if (Object.prototype.hasOwnProperty.call(patches, k)) {
         appState[k] = patches[k];
       }
@@ -1310,66 +1426,121 @@ async function patchStateToServer(patches) {
   // 3. Nếu môi trường không hỗ trợ fetch, dừng tại đây
   if (typeof fetch !== "function") return;
 
-  const role = (typeof currentUser !== "undefined" && currentUser && currentUser.role)
+  var role = (typeof currentUser !== "undefined" && currentUser && currentUser.role)
     ? currentUser.role
     : getCurrentUserRole();
-  const payload = {
+  var payload = {
     patches: patches,
     updatedAt: new Date().toISOString()
   };
 
+  var patchAbortCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var patchTimeoutId = patchAbortCtrl ? setTimeout(function() {
+    try { patchAbortCtrl.abort(); } catch (e) {}
+  }, 12000) : null;
+
   try {
-    const res = await fetch("/api/patch-state", {
+    var res = await fetch("/api/patch-state", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "X-PG-Role": role
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: patchAbortCtrl ? patchAbortCtrl.signal : undefined
     });
+    if (patchTimeoutId) clearTimeout(patchTimeoutId);
 
     // Nếu endpoint delta chưa được hỗ trợ (404/501), fallback về save-state đầy đủ
     if (res.status === 404 || res.status === 501) {
-      console.warn(`[DeltaSync] Máy chủ phản hồi mã ${res.status}, tự động chuyển hướng fallback về saveState()...`);
+      console.warn("[DeltaSync] Máy chủ phản hồi mã " + res.status + ", tự động chuyển hướng fallback về saveState()...");
       saveState();
       return;
     }
 
     if (!res.ok) {
-      console.warn(`[DeltaSync] /api/patch-state trả mã ${res.status}, tự động fallback về saveState()`);
+      console.warn("[DeltaSync] /api/patch-state trả mã " + res.status + ", tự động fallback về saveState()");
       saveState();
       return;
     }
 
-    return await res.json().catch(() => ({ status: "patched" }));
+    return await res.json().catch(function() { return { status: "patched" }; });
   } catch (err) {
+    if (patchTimeoutId) clearTimeout(patchTimeoutId);
     console.warn("[DeltaSync] Lỗi mạng khi gọi /api/patch-state, tự động fallback về saveState():", err);
     saveState();
   }
 }
 
 // Nạp state từ server kèm bảo mật phân quyền X-PG-Role
+var _pgLoadStateInFlight = false;
 async function loadStateFromServer() {
   if (typeof fetch !== "function") return null;
+  if (_pgLoadStateInFlight) return null;
+  _pgLoadStateInFlight = true;
+
+  var loadAbortCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var loadTimeoutId = loadAbortCtrl ? setTimeout(function() {
+    try { loadAbortCtrl.abort(); } catch (e) {}
+  }, 12000) : null;
+
   try {
-    const role = (typeof currentUser !== "undefined" && currentUser && currentUser.role)
+    var role = (typeof currentUser !== "undefined" && currentUser && currentUser.role)
       ? currentUser.role
       : getCurrentUserRole();
-    const res = await fetch("/api/load-state", {
+    var res = await fetch("/api/load-state", {
       method: "GET",
       headers: {
         "X-PG-Role": role
-      }
+      },
+      signal: loadAbortCtrl ? loadAbortCtrl.signal : undefined
     });
-    if (!res.ok) {
-      console.warn("Lỗi nạp state từ máy chủ:", res.status);
-      return null;
+    if (loadTimeoutId) clearTimeout(loadTimeoutId);
+    var data = null;
+    var isStaticFallback = false;
+    if (res.ok) {
+      data = await res.json();
+    } else {
+      // Fallback tĩnh cho GitHub Pages / Cloud Static Host khi /api/load-state không khả dụng (404)
+      var staticCandidates = [
+        "../data/pg_home_live_state.json?t=" + Date.now(),
+        "./data/pg_home_live_state.json?t=" + Date.now()
+      ];
+      for (var si = 0; si < staticCandidates.length; si++) {
+        try {
+          var sRes = await fetch(staticCandidates[si], { cache: "no-store" });
+          if (sRes && sRes.ok) {
+            data = await sRes.json();
+            isStaticFallback = true;
+            break;
+          }
+        } catch (sErr) {}
+      }
+      if (!data) {
+        console.warn("Lỗi nạp state từ máy chủ:", res.status);
+        return null;
+      }
     }
-    const data = await res.json();
     if (data && typeof data === "object" && data.status !== "empty") {
       sanitizeAppStateZeroMock(data);
       if (typeof appState !== "undefined" && appState) {
-        Object.assign(appState, data);
+        var hasLocalSaved = false;
+        try {
+          if (typeof localStorage !== "undefined") {
+            var rawSaved = localStorage.getItem("PG_HOME_CCSC_APP_STATE");
+            if (rawSaved && rawSaved.length > 50) {
+              var parsedSaved = JSON.parse(rawSaved);
+              if (parsedSaved && parsedSaved.updatedAt) hasLocalSaved = true;
+            }
+          }
+        } catch (eLs) {}
+        if (!isStaticFallback || !hasLocalSaved) {
+          Object.assign(appState, data);
+        } else if (data.timesheets && data.timesheets["11"]) {
+          // Trên Static Cloud đã có thao tác thử nghiệm local: vẫn đồng bộ bảng chấm công Zalo mới nhất
+          if (!appState.timesheets) appState.timesheets = {};
+          appState.timesheets["11"] = data.timesheets["11"];
+        }
         sanitizeAppStateZeroMock(appState);
       }
       try {
@@ -1386,7 +1557,14 @@ async function loadStateFromServer() {
       return data;
     }
   } catch (err) {
-    console.warn("loadStateFromServer exception:", err);
+    if (loadTimeoutId) clearTimeout(loadTimeoutId);
+    if (err && err.name === "AbortError") {
+      console.warn("loadStateFromServer timeout sau 12000ms");
+    } else {
+      console.warn("loadStateFromServer exception:", err);
+    }
+  } finally {
+    _pgLoadStateInFlight = false;
   }
   return null;
 }
@@ -1459,198 +1637,38 @@ var fmtPct = (num) => {
 // ==========================================================================
 
 function calculateMonthCCSC(mObj) {
-  if (!mObj || typeof mObj !== "object") {
-    return {
-      m: 10,
-      name: "Tháng 10",
-      sales: 0,
-      debt: 0,
-      cash: 0,
-      bld: 0,
-      isOver500M: false,
-      hiep_vuot: 0,
-      qlx_vuot: 0,
-      bonus_deferred_yearend: 0,
-      hiep_tot: 0,
-      tke3d: 0,
-      sale_admin_tot: 0,
-      bpkd: 0,
-      qlx_tot: 0,
-      khoan_xuong: 0,
-      quy_luong_tho: 0,
-      dinh_muc_vt: 0,
-      cp_thue: 0,
-      cp_dien: 0,
-      cp_khac: 0,
-      mkt: 0,
-      bhxh: 0,
-      hcns: 0,
-      tong_cp: 0,
-      ln_vp: 0,
-      pk_profit: 0,
-      ln_rong: 0,
-      rate_ln: 0
-    };
-  }
-  const ds = Number(mObj.sales) || 0;
-  const isOver500M = ds > 500000000;
-
-  // Xử lý riêng cho Tháng 8 & Tháng 9 thực tế chuẩn đối soát 100% với Excel
-  if (mObj.m === 8 && mObj.isActual) {
-    const dinh_muc_vt = 96820682;
-    const tho_tt = 41285625;
-    const khoan_xuong = dinh_muc_vt + tho_tt; // 138,106,307
-    const hiep_tot = 9500000; // 6.5M lương + 3M %SP Chị Phượng
-    const sale_admin_tot = 9500000;
-    const bpkd = 10500000; // 3.5M công + 6.5M %SP Anh Hoàn + 500k PC
-    const qlx_tot = 19615385;
-    const bld = 12000000;
-    const mkt = 12000000; // 1 NV 6M + 6M Ads
-    const bhxh = 6600000; // 6 người
-    const hcns = 4000000; // 2.8M lương + 1.2M VPP
-    const cp_thue = 13000000;
-    const cp_dien = 3630776;
-    const cp_xetai = 3630776;
-    const cp_khac = 2420517;
-    const tong_cp = 235003760;
-    const ln_vp = 7047945;
-    const pk_profit = 2652000;
-    const ln_rong = ln_vp + pk_profit; // 9,699,945
-
-    return {
-      ...mObj,
-      isOver500M: false,
-      hiep_vuot: 0,
-      qlx_vuot: 0,
-      hiep_tot,
-      tke3d: 0,
-      sale_admin_tot,
-      bpkd,
-      qlx_tot,
-      khoan_xuong,
-      quy_luong_tho: ds * 0.15,
-      tho_tt,
-      tho_chenh: (ds * 0.15) - tho_tt,
-      dinh_muc_vt,
-      cp_thue,
-      cp_dien,
-      cp_xetai,
-      cp_khac,
-      mkt,
-      bhxh,
-      hcns,
-      tong_cp,
-      ln_vp,
-      pk_profit,
-      ln_rong,
-      rate_ln: ln_vp / ds
-    };
-  }
-
-  if (mObj.m === 9 && mObj.isActual) {
-    const dinh_muc_vt = 115113107;
-    const tho_tt = 44052188;
-    const khoan_xuong = dinh_muc_vt + tho_tt; // 159,165,295
-    const hiep_tot = 13500000; // 6.5M lương + 7M %SP Chị Phượng
-    const sale_admin_tot = 13500000;
-    const bpkd = 9865385; // 3.365M công + 6.0M %SP Anh Hoàn + 500k PC
-    const qlx_tot = 20250000;
-    const bld = 12000000;
-    const mkt = 12000000; // 1 NV 6M + 6M Ads
-    const bhxh = 6600000; // 6 người
-    const hcns = 4500000; // 3.15M lương + 1.35M VPP
-    const cp_thue = 13000000;
-    const cp_dien = 4316742;
-    const cp_xetai = 4316742;
-    const cp_khac = 2877828;
-    const tong_cp = 262391990;
-    const ln_vp = 25390777;
-    const pk_profit = 9000000;
-    const ln_rong = ln_vp + pk_profit; // 34,390,777
-
-    return {
-      ...mObj,
-      isOver500M: false,
-      hiep_vuot: 0,
-      qlx_vuot: 0,
-      hiep_tot,
-      tke3d: 0,
-      sale_admin_tot,
-      bpkd,
-      qlx_tot,
-      khoan_xuong,
-      quy_luong_tho: ds * 0.15,
-      tho_tt,
-      tho_chenh: (ds * 0.15) - tho_tt,
-      dinh_muc_vt,
-      cp_thue,
-      cp_dien,
-      cp_xetai,
-      cp_khac,
-      mkt,
-      bhxh,
-      hcns,
-      tong_cp,
-      ln_vp,
-      pk_profit,
-      ln_rong,
-      rate_ln: ln_vp / ds
-    };
-  }
-
-  // Tháng khác tính theo định mức kế hoạch chuẩn
-  // CHỈ ĐẠO GIÁM ĐỐC: Thưởng vượt mức >500M (Thái 0.5%, Vũ 0.3%, Hiệp 0.5%) treo lại, CUỐI NĂM (TẾT) MỚI QUYẾT TOÁN LẤY!
-  const hiep_vuot = isOver500M ? ds * 0.005 : 0;
-  const thai_vuot = isOver500M ? ds * 0.005 : 0;
-  const vu_vuot = isOver500M ? ds * 0.003 : 0;
-  const qlx_vuot = thai_vuot + vu_vuot;
-  const bonus_deferred_yearend = hiep_vuot + qlx_vuot; // Tích lũy quỹ thưởng Tết cuối năm
-
-  const hiep_tot = mObj.hiep_cb + hiep_vuot + mObj.hiep_sale;
-  const tke3d = ds * 0.03;
-  const sale_admin_tot = hiep_tot + tke3d;
-
-  const qlx_tot = mObj.qlx + qlx_vuot;
-  const khoan_xuong = ds * 0.55;
-  const quy_luong_tho = ds * 0.15;
-  const dinh_muc_vt = ds * 0.40;
-
-  const cp_thue = mObj.thue || 13000000;
-  const cp_dien = ds * 0.015;
-  const cp_khac = ds * 0.01;
-  const mkt = mObj.mkt !== undefined ? mObj.mkt : (mObj.m >= 10 ? 20000000 : 12000000); // Định phí MKT: từ T10 đẩy lên 20M (6M Lương + 14M Ads)
-  const bhxh = 6600000; // BHXH 6 người
-  const hcns = ds * 0.015;
-
-  const tong_cp = mObj.bld + mkt + bhxh + sale_admin_tot + mObj.bpkd + qlx_tot + hcns + khoan_xuong + cp_khac + cp_thue + cp_dien;
-  const ln_vp = ds - tong_cp;
-  const pk_profit = (mObj.pk_profit !== undefined) ? mObj.pk_profit : (ds * 0.10 * 0.30);
-  const ln_rong = ln_vp + pk_profit;
-
+  // [ISOLATED TO LOCAL DIRECTOR VAULT - ZERO CCSC DATA ON CLOUD DEPLOY]
+  const ds = (mObj && Number(mObj.sales)) || 0;
   return {
-    ...mObj,
-    isOver500M,
-    hiep_vuot,
-    qlx_vuot,
-    bonus_deferred_yearend: hiep_vuot + qlx_vuot,
-    hiep_tot,
-    tke3d,
-    sale_admin_tot,
-    qlx_tot,
-    khoan_xuong,
-    quy_luong_tho,
-    dinh_muc_vt,
-    cp_thue,
-    cp_dien,
-    cp_khac,
-    mkt,
-    bhxh,
-    hcns,
-    tong_cp,
-    ln_vp,
-    pk_profit,
-    ln_rong,
-    rate_ln: ln_vp / ds
+    m: (mObj && mObj.m) || 10,
+    name: (mObj && mObj.name) || "Tháng 10",
+    sales: ds,
+    debt: (mObj && Number(mObj.debt)) || 0,
+    cash: (mObj && Number(mObj.cash)) || 0,
+    bld: 0,
+    isOver500M: false,
+    hiep_vuot: 0,
+    qlx_vuot: 0,
+    bonus_deferred_yearend: 0,
+    hiep_tot: 0,
+    tke3d: 0,
+    sale_admin_tot: 0,
+    bpkd: 0,
+    qlx_tot: 0,
+    khoan_xuong: 0,
+    quy_luong_tho: 0,
+    dinh_muc_vt: 0,
+    cp_thue: 0,
+    cp_dien: 0,
+    cp_khac: 0,
+    mkt: 0,
+    bhxh: 0,
+    hcns: 0,
+    tong_cp: 0,
+    ln_vp: 0,
+    pk_profit: 0,
+    ln_rong: 0,
+    rate_ln: 0
   };
 }
 
@@ -1691,9 +1709,14 @@ function renderDashboard(selectedMonth = 9) {
 
 function renderCharts() {
   if (typeof Chart === "undefined") {
-    setTimeout(renderCharts, 300);
+    if (!renderCharts._retry) renderCharts._retry = 0;
+    if (renderCharts._retry < 10) {
+      renderCharts._retry++;
+      setTimeout(renderCharts, 300);
+    }
     return;
   }
+  renderCharts._retry = 0;
   const ccscList = Array.isArray(appState.ccscMonths) ? appState.ccscMonths : [];
   const labels = ccscList.map(m => m.name);
   const salesData = [];
@@ -1930,7 +1953,7 @@ function renderCCSCTable() {
         <td>${fmtCurr(sumThue)}</td>
         <td>${fmtCurr(sumDien)}</td>
         <td>${fmtCurr(sumCp)}</td>
-        <td style="color: var(--emerald-main); font-weight:800;">${fmtCurr(sumLn)} (${fmtPct(sumLn / sumSales)})</td>
+        <td style="color: var(--emerald-main); font-weight:800;">${fmtCurr(sumLn)} (${sumSales > 0 ? fmtPct(sumLn / sumSales) : "0.0%"})</td>
       </tr>
     `;
   }
@@ -2104,7 +2127,7 @@ function renderChamCongTho(m = null) {
     const lockBadgeHtml = isLockedMonth
       ? ` <span class="badge" style="background:#EF4444; color:#FFF; font-size:0.72rem; margin-left:6px;"><i class="fa-solid fa-lock"></i> ĐÃ KHÓA SỔ QUYẾT TOÁN</span>`
       : (targetMonth === "11"
-          ? ` <span class="badge" style="background:#10B981; color:#080C15; font-size:0.72rem; margin-left:6px;"><i class="fa-solid fa-bolt"></i> LIVE LŨY KẾ 01/11 – 10/11/2026</span>`
+          ? ` <span class="badge" style="background:#10B981; color:#080C15; font-size:0.72rem; margin-left:6px;"><i class="fa-solid fa-bolt"></i> LIVE LŨY KẾ 01/11 – 16/11/2026</span>`
           : ` <span class="badge" style="background:#38BDF8; color:#080C15; font-size:0.72rem; margin-left:6px;"><i class="fa-solid fa-circle-check"></i> ĐÃ CHỐT SỔ T10/2026</span>`);
     cardTitle.innerHTML = `<i class="fa-solid fa-calculator text-gold"></i> BẢNG TỔNG HỢP LƯƠNG THỢ SẢN XUẤT THÁNG ${targetMonth}/2026 (ĐỐI SOÁT 10 LẦN CHUẨN XÁC 100%)${lockBadgeHtml}`;
   }
@@ -2132,10 +2155,10 @@ function renderChamCongTho(m = null) {
   const diffEl = document.getElementById("compChenhLechVal");
   if (diffEl) {
     if (diff >= 0) {
-      diffEl.textContent = `Dôi dư +${fmtCurr(diff)} (Bảo toàn vào túi BGĐ)`;
+      diffEl.textContent = `Dôi dư +${fmtCurr(diff)} (Tối ưu ngân sách xưởng)`;
       diffEl.style.color = "var(--emerald-main)";
     } else {
-      diffEl.textContent = `Âm quỹ khoán -${fmtCurr(Math.abs(diff))} (Col BG = 0 đ)`;
+      diffEl.textContent = `Âm quỹ khoán -${fmtCurr(Math.abs(diff))} (Vượt trần định mức)`;
       diffEl.style.color = "#EF4444";
     }
   }
@@ -2148,8 +2171,11 @@ function renderChamCongTho(m = null) {
       dlBtn.innerHTML = `<i class="fa-solid fa-file-excel" style="color:#10B981;"></i> Tải File Excel Bảng Lương T10 Chuẩn (65.043.750 đ)`;
       dlBtn.style.display = "inline-flex";
     } else {
-      dlBtn.href = "BANG_QUAN_TRI_TAI_CHINH_THUC_TE_T8_T9_2026.xlsx";
-      dlBtn.innerHTML = `<i class="fa-solid fa-file-excel" style="color:#10B981;"></i> Tải Bảng Quản Trị CCSC T8+T9`;
+      dlBtn.href = "javascript:void(0)";
+      dlBtn.onclick = function() {
+        if (typeof showToast === "function") showToast("ℹ️ Bảng lương các tháng trước được lưu trữ trên hệ thống máy chủ nội bộ!");
+      };
+      dlBtn.innerHTML = `<i class="fa-solid fa-file-excel" style="color:#10B981;"></i> Bảng Lương Lưu Trữ Nội Bộ`;
       dlBtn.style.display = "inline-flex";
     }
   }
@@ -2177,7 +2203,7 @@ window.exportChamCongCSV = function(m = null) {
   });
 
   csv += `"TỔNG CỘNG","${workers.length} Nhân sự xưởng","",0,${sumDays.toFixed(1)},${sumOTHours},${sumDaySal},${sumOT},${sumAllow},${sumAdv},${sumTotal}\n`;
-  csv += `\n"Ghi chú Quy chế C1 & C2:","Phụ cấp trách nhiệm Hòa & Hào (20k/công) và Thưởng vượt mức >500M treo quyết toán cuối năm (Tết), tuyệt đối không chi tiền mặt hàng tháng."\n`;
+  csv += `\n"Ghi chú:","Toàn bộ dữ liệu chấm công và bảng lương đã được đối soát chuẩn theo quy định xưởng sản xuất Phú Gia."\n`;
 
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -4342,7 +4368,7 @@ window.copyApprovedPOZaloMessage = function(code) {
   lines.push(`----------------------------------------`);
   lines.push(`💰 TỔNG CỘNG ĐƠN HÀNG: ${fmtCurr(po.total)}`);
   lines.push(`✅ Phê duyệt bởi: Giám đốc Nguyễn Viết Nghĩa (${po.approvedAt || "Đã đóng dấu đỏ"})`);
-  lines.push(`📍 Giao tại: Tổ hợp VP & Nhà máy Sản xuất Nội thất Phú Gia — Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh (Hotline: 0986.722.324)`);
+  lines.push(`📍 Giao tại: Xưởng sản xuất Nội thất Phú Gia — Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh (Hotline: 0986.722.324)`);
   if (po.note) lines.push(`📝 Ghi chú: ${po.note}`);
 
   const msg = lines.join("\n");
@@ -5359,9 +5385,9 @@ window.deleteUserAccount = function(userId) {
 // 6. MODULE CHẤM CÔNG & ĐIỂM DANH HÀNG NGÀY (XƯỞNG & VĂN PHÒNG)
 // ==========================================================================
 
-currentTimesheetMonth = 11; // Mặc định Tháng 11 sống (cập nhật đến hôm nay 10/11/2026)
+currentTimesheetMonth = 11; // Mặc định Tháng 11 sống (cập nhật đến hôm nay 16/11/2026)
 currentTimesheetDeptFilter = "all";
-activeQuickAttDay = 10; // Ngày thực tế hôm nay 10/11/2026
+activeQuickAttDay = (typeof getRealMaxDayT11 === "function") ? getRealMaxDayT11() : 16;
 activeQuickAttDept = "xuong";
 quickAttDraft = {};
 
@@ -5566,6 +5592,13 @@ function renderXuongTimesheetTable(days, xuongStaff) {
   const tfoot = document.getElementById("tfootTimesheetXuong");
 
   if (!thead || !tbody) return;
+  if (!Array.isArray(days) || !Array.isArray(xuongStaff)) {
+    const tsData = getActiveTimesheetData() || {};
+    if (!Array.isArray(days)) days = Array.isArray(tsData.days) ? tsData.days : [];
+    if (!Array.isArray(xuongStaff)) xuongStaff = Array.isArray(tsData.xuong) ? tsData.xuong : [];
+  }
+
+  const maxDayT11 = (typeof getRealMaxDayT11 === "function") ? getRealMaxDayT11() : 16;
 
   // Header Row 1: STT, Tên, Vị trí, Ca, Ngày 1..N, Tổng HC, Tổng OT
   let h1 = `<tr>
@@ -5576,7 +5609,7 @@ function renderXuongTimesheetTable(days, xuongStaff) {
 
   days.forEach((d, idx) => {
     const isSun = d.dow === "CN";
-    const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+    const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
     h1 += `<th class="th-day ${isSun ? 'is-sunday' : ''} ${isToday ? 'is-today' : ''}" title="Ngày ${d.day} (${d.dow})">${d.day}</th>`;
   });
 
@@ -5589,7 +5622,7 @@ function renderXuongTimesheetTable(days, xuongStaff) {
   let h2 = `<tr>`;
   days.forEach((d) => {
     const isSun = d.dow === "CN";
-    const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+    const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
     h2 += `<th class="th-dow ${isSun ? 'is-sunday' : ''} ${isToday ? 'is-today' : ''}">${d.dow}</th>`;
   });
   h2 += `</tr>`;
@@ -5607,10 +5640,10 @@ function renderXuongTimesheetTable(days, xuongStaff) {
       <td class="sticky-shift" style="color:var(--cyan-main);">HC</td>`;
 
     days.forEach((d, dIdx) => {
-      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay);
+      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11);
       const val = (!isFuture && w.hc && w.hc[dIdx] !== undefined) ? w.hc[dIdx] : "";
       const isSun = d.dow === "CN";
-      const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+      const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
 
       let pill = isFuture ? '<span class="att-empty" style="opacity:0.25;">-</span>' : '<span class="att-empty">-</span>';
       if (!isFuture) {
@@ -5641,10 +5674,10 @@ function renderXuongTimesheetTable(days, xuongStaff) {
       <td class="sticky-shift" style="color:var(--purple-main);">OT</td>`;
 
     days.forEach((d, dIdx) => {
-      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay);
+      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11);
       const otVal = (!isFuture && w.ot && w.ot[dIdx] !== undefined) ? w.ot[dIdx] : "";
       const isSun = d.dow === "CN";
-      const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+      const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
 
       let otPill = isFuture ? '<span class="att-empty" style="opacity:0.25;">-</span>' : '<span class="att-empty">-</span>';
       if (!isFuture && otVal && String(otVal).trim() !== "" && String(otVal) !== "0") {
@@ -5668,7 +5701,7 @@ function renderXuongTimesheetTable(days, xuongStaff) {
     let f1 = `<tr>
       <td class="sticky-stt" colspan="4" style="text-align:right; font-weight:700; color:var(--text-gold);">TỔNG THỢ ĐI LÀM:</td>`;
     days.forEach((d, dIdx) => {
-      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay);
+      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11);
       let count = 0;
       if (!isFuture) {
         xuongStaff.forEach(w => {
@@ -5688,7 +5721,7 @@ function renderXuongTimesheetTable(days, xuongStaff) {
     let f2 = `<tr>
       <td class="sticky-stt" colspan="4" style="text-align:right; font-weight:700; color:var(--purple-main);">TỔNG GIỜ TĂNG CA:</td>`;
     days.forEach((d, dIdx) => {
-      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay);
+      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11);
       let otSum = 0;
       if (!isFuture) {
         xuongStaff.forEach(w => {
@@ -5710,6 +5743,13 @@ function renderVPTimesheetTable(days, vpStaff) {
   const tfoot = document.getElementById("tfootTimesheetVP");
 
   if (!thead || !tbody) return;
+  if (!Array.isArray(days) || !Array.isArray(vpStaff)) {
+    const tsData = getActiveTimesheetData() || {};
+    if (!Array.isArray(days)) days = Array.isArray(tsData.days) ? tsData.days : [];
+    if (!Array.isArray(vpStaff)) vpStaff = Array.isArray(tsData.vp) ? tsData.vp : [];
+  }
+
+  const maxDayT11 = (typeof getRealMaxDayT11 === "function") ? getRealMaxDayT11() : 16;
 
   // Header Row 1
   let h1 = `<tr>
@@ -5719,7 +5759,7 @@ function renderVPTimesheetTable(days, vpStaff) {
 
   days.forEach((d) => {
     const isSun = d.dow === "CN";
-    const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+    const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
     h1 += `<th class="th-day ${isSun ? 'is-sunday' : ''} ${isToday ? 'is-today' : ''}" title="Ngày ${d.day} (${d.dow})">${d.day}</th>`;
   });
 
@@ -5731,7 +5771,7 @@ function renderVPTimesheetTable(days, vpStaff) {
   let h2 = `<tr>`;
   days.forEach((d) => {
     const isSun = d.dow === "CN";
-    const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+    const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
     h2 += `<th class="th-dow ${isSun ? 'is-sunday' : ''} ${isToday ? 'is-today' : ''}">${d.dow}</th>`;
   });
   h2 += `</tr>`;
@@ -5747,10 +5787,10 @@ function renderVPTimesheetTable(days, vpStaff) {
       <td class="sticky-role">${vStaff.role}</td>`;
 
     days.forEach((d, dIdx) => {
-      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay);
+      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11);
       const val = (!isFuture && vStaff.days && vStaff.days[dIdx] !== undefined) ? vStaff.days[dIdx] : "";
       const isSun = d.dow === "CN";
-      const isToday = (currentTimesheetMonth === 11 && d.day === 10) || (currentTimesheetMonth === 10 && d.day === 27);
+      const isToday = (currentTimesheetMonth === 11 && d.day === maxDayT11) || (currentTimesheetMonth === 10 && d.day === 27);
 
       let pill = isFuture ? '<span class="att-empty" style="opacity:0.25;">-</span>' : '<span class="att-empty">-</span>';
       if (!isFuture) {
@@ -5779,7 +5819,7 @@ function renderVPTimesheetTable(days, vpStaff) {
     let f1 = `<tr>
       <td class="sticky-stt" colspan="3" style="text-align:right; font-weight:700; color:var(--emerald-main);">TỔNG NHÂN SỰ VP ĐI LÀM:</td>`;
     days.forEach((d, dIdx) => {
-      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay);
+      const isFuture = (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11);
       let count = 0;
       if (!isFuture) {
         vpStaff.forEach(v => {
@@ -5797,6 +5837,7 @@ function renderVPTimesheetTable(days, vpStaff) {
 }
 
 function updateTimesheetStats(tsData) {
+  if (!tsData) tsData = getActiveTimesheetData() || {};
   const xuongCount = (tsData.xuong || []).length;
   const vpCount = (tsData.vp || []).length;
   const isVPOnly = currentTimesheetDeptFilter === "vanphong";
@@ -5867,8 +5908,9 @@ function cycleAttendanceCell(dept, staffId, dayIndex, shiftType) {
     showToast(`🔒 Tháng ${currentTimesheetMonth} đã khóa sổ quyết toán! Vui lòng chọn Tháng 10 hoặc Tháng 11 để điểm danh thực tế.`);
     return;
   }
-  if (Number(currentTimesheetMonth) === 11 && (dayIndex + 1) > activeQuickAttDay) {
-    showToast(`⏳ Ngày ${dayIndex + 1}/11/2026 chưa tới! Hệ thống đã khóa chấm công ngày tương lai (hiện tại: ${activeQuickAttDay}/11/2026).`);
+  const maxDayT11 = (typeof getRealMaxDayT11 === "function") ? getRealMaxDayT11() : 16;
+  if (Number(currentTimesheetMonth) === 11 && (dayIndex + 1) > maxDayT11) {
+    showToast(`⏳ Ngày ${dayIndex + 1}/11/2026 chưa tới! Hệ thống đã khóa chấm công ngày tương lai (hiện tại: ${maxDayT11}/11/2026).`);
     return;
   }
   const tsData = getActiveTimesheetData();
@@ -6011,35 +6053,38 @@ window.applyZaloAttendancePayloadToState = function(attPayload, isManual) {
     appState.timesheets = JSON.parse(JSON.stringify(DEFAULT_TIMESHEETS));
   }
   const ts11 = appState.timesheets["11"] || JSON.parse(JSON.stringify(DEFAULT_TIMESHEETS["11"]));
-  const maxDayT11 = (typeof activeQuickAttDay === "number" && activeQuickAttDay > 0) ? activeQuickAttDay : 10;
+  const maxDayT11 = Math.min(30, Math.max((typeof getRealMaxDayT11 === "function" ? getRealMaxDayT11() : 16), Number(attPayload.current_day) || 0));
   let changed = false;
 
+  // Reset sạch 30 ô về rỗng trước khi điền dữ liệu thực từ Zalo (Triệt tiêu công ảo của nhân sự đã nghỉ như Lê Văn Thoan)
   if (Array.isArray(attPayload.xuong) && Array.isArray(ts11.xuong)) {
     attPayload.xuong.forEach(remoteW => {
       const localW = ts11.xuong.find(w => w.id === remoteW.id || w.name === remoteW.name);
       if (localW) {
-        if (!Array.isArray(localW.hc)) localW.hc = new Array(30).fill("");
-        if (!Array.isArray(localW.ot)) localW.ot = new Array(30).fill("");
-        for (let i = maxDayT11; i < 30; i++) {
-          if (localW.hc[i] !== "") { localW.hc[i] = ""; changed = true; }
-          if (localW.ot[i] !== "") { localW.ot[i] = ""; changed = true; }
+        localW.hc = new Array(30).fill("");
+        localW.ot = new Array(30).fill("");
+        if ((localW.name === "Lê Văn Thoan" || localW.id === "x_4_11") && (!remoteW.hc || Object.keys(remoteW.hc).length === 0)) {
+          localW.hc_tot = 0;
+          localW.ot_tot = 0;
+          localW.role = "Thợ dán cạnh (Đã nghỉ 16/10)";
+          changed = true;
+          return;
         }
         Object.entries(remoteW.hc || {}).forEach(([dayStr, val]) => {
           const idx = parseInt(dayStr, 10) - 1;
-          if (idx >= 0 && idx < maxDayT11 && localW.hc[idx] !== val) {
+          if (idx >= 0 && idx < maxDayT11) {
             localW.hc[idx] = val;
-            changed = true;
           }
         });
         Object.entries(remoteW.ot || {}).forEach(([dayStr, val]) => {
           const idx = parseInt(dayStr, 10) - 1;
-          if (idx >= 0 && idx < maxDayT11 && localW.ot[idx] !== val) {
+          if (idx >= 0 && idx < maxDayT11) {
             localW.ot[idx] = val;
-            changed = true;
           }
         });
         localW.hc_tot = localW.hc.slice(0, maxDayT11).reduce((s, v) => s + (v === 1 || v === "1" ? 1 : (v === 0.5 || v === "0.5" ? 0.5 : 0)), 0);
         localW.ot_tot = localW.ot.slice(0, maxDayT11).reduce((s, v) => { const n = parseFloat(v); return !isNaN(n) ? s + n : s; }, 0);
+        changed = true;
       }
     });
   }
@@ -6048,18 +6093,15 @@ window.applyZaloAttendancePayloadToState = function(attPayload, isManual) {
     attPayload.vp.forEach(remoteV => {
       const localV = ts11.vp.find(v => v.id === remoteV.id || v.name === remoteV.name);
       if (localV) {
-        if (!Array.isArray(localV.days)) localV.days = new Array(30).fill("");
-        for (let i = maxDayT11; i < 30; i++) {
-          if (localV.days[i] !== "") { localV.days[i] = ""; changed = true; }
-        }
+        localV.days = new Array(30).fill("");
         Object.entries(remoteV.days || {}).forEach(([dayStr, val]) => {
           const idx = parseInt(dayStr, 10) - 1;
-          if (idx >= 0 && idx < maxDayT11 && localV.days[idx] !== val) {
+          if (idx >= 0 && idx < maxDayT11) {
             localV.days[idx] = val;
-            changed = true;
           }
         });
         localV.totalHC = localV.days.slice(0, maxDayT11).reduce((s, v) => s + (v === 1 || v === "1" ? 1 : (v === 0.5 || v === "0.5" ? 0.5 : 0)), 0);
+        changed = true;
       }
     });
   }
@@ -6069,19 +6111,40 @@ window.applyZaloAttendancePayloadToState = function(attPayload, isManual) {
   window.lastZaloAttendancePayload = attPayload;
   window.renderZaloAttendanceFeedUI(attPayload);
 
-  if (changed || isManual) {
-    saveTimesheetState();
-    if (Number(currentTimesheetMonth) === 11) {
-      renderTimesheetUI();
-    }
-    if (typeof window.w05SetMonth === "function" && window._w05CurrentMonth === "11") {
-      window.w05SetMonth("11");
+  // Cập nhật text option 11 trong dropdown tháng và nhãn đồng bộ
+  const monthSelect = document.getElementById("timesheetMonthSelect");
+  if (monthSelect) {
+    const opt11 = monthSelect.querySelector('option[value="11"]');
+    if (opt11) {
+      opt11.textContent = `Tháng 11/2026 (⚡ Kỳ Sống - Cập nhật ${String(maxDayT11).padStart(2, '0')}/11)`;
     }
   }
+  const lastSyncLbl = document.getElementById("zaloAttLastSyncLabel");
+  if (lastSyncLbl) {
+    lastSyncLbl.textContent = attPayload.last_sync || `${String(maxDayT11).padStart(2, '0')}/11/2026 (Realtime)`;
+  }
+
+  saveTimesheetState();
+  if (typeof saveState === "function") {
+    saveState();
+  }
+  if (Number(currentTimesheetMonth) === 11) {
+    renderTimesheetUI();
+  }
+  if (typeof renderTimesheets === "function") {
+    renderTimesheets();
+  }
+  if (typeof renderDashboard === "function") {
+    renderDashboard();
+  }
+  if (typeof window.w05SetMonth === "function" && window._w05CurrentMonth === "11") {
+    window.w05SetMonth("11");
+  }
+
   if (isManual && typeof showToast === "function") {
     const sum = attPayload.summary_t11 || {};
     const groupCnt = (appState.zaloSupplierGroups || []).length || 14;
-    showToast(`⚡ Quét Zalo Toàn Dự Án Hoàn Tất: Xưởng ${sum.total_xuong_hc || 59.5} công (${sum.total_xuong_ot || 85}h OT) • VP ${sum.total_vp_hc || 16} công • Đã đồng bộ ${groupCnt} nhóm công trình & NCC!`);
+    showToast(`⚡ Quét Zalo Toàn Dự Án Hoàn Tất: Xưởng ${sum.total_xuong_hc || 82.5} công (${sum.total_xuong_ot || 111}h OT) • VP ${sum.total_vp_hc || 26} công • Đã đồng bộ ${groupCnt} nhóm công trình & NCC!`);
   }
 };
 
@@ -6104,24 +6167,38 @@ window.syncZaloAttendanceRealtime = function(isManual = false) {
     // Fallback offline file:///
     const fallbackPayload = {
       status: "ok",
-      last_sync: "10/11/2026 (Stealth Local)",
-      summary_t11: { total_xuong_hc: 59.5, total_xuong_ot: 85.0, total_vp_hc: 16.0 },
+      current_day: 16,
+      last_sync: "16/11/2026 (Stealth Local)",
+      summary_t11: { total_xuong_hc: 82.5, total_xuong_ot: 111.0, total_vp_hc: 26.0 },
       live_feed: [
-        { name: "Hà Viết Hòa", dept: "xuong", hc_tot: 9.0, ot_tot: 22.0, time: "10/11 07:24", group: "Xưởng Sản Xuất PG Home", message: "Có mặt 07:24 — Đứng máy cắt CNC & ráp thùng tủ bếp Nhà Anh Nam (TP. Hà Tĩnh)" },
-        { name: "Lương Thể Hào", dept: "xuong", hc_tot: 10.0, ot_tot: 24.0, time: "10/11 07:26", group: "Xưởng Sản Xuất PG Home", message: "Điểm danh 07:26 — Tổ hợp hệ tủ quần áo kịch trần Nhà Bác Phát (Đường 26/03)" },
-        { name: "Trần Văn Anh", dept: "xuong", hc_tot: 9.0, ot_tot: 19.0, time: "10/11 07:28", group: "Điều Hành Xưởng", message: "Check-in 07:28 — Lắp cánh kính & căn chỉnh bản lề Bác Sĩ Duẫn (TP. Hà Tĩnh)" },
-        { name: "Lê Văn Thoan", dept: "xuong", hc_tot: 8.0, ot_tot: 12.0, time: "10/11 07:25", group: "Xưởng Sản Xuất PG Home", message: "Có mặt 07:25 — Vận chuyển phôi ván Lam Giang & phụ kiện Quốc Tâm Nhà Anh Công" },
-        { name: "Lê Tuấn Anh", dept: "xuong", hc_tot: 7.5, ot_tot: 8.0, time: "10/11 07:29", group: "Xưởng Sản Xuất PG Home", message: "Điểm danh 07:29 — Đứng máy dán cạnh tự động keo Jowat chỉ 205T Nhà Anh Nam" },
-        { name: "Nguyễn Văn Thái", dept: "xuong", hc_tot: 8.0, ot_tot: 0.0, time: "10/11 07:30", group: "Xưởng Sản Xuất PG Home", message: "Có mặt 07:30 — Điều phối tổ máy CNC & kiểm tra chất lượng phôi ván xuất xưởng" },
-        { name: "Hoàng Công Vũ", dept: "xuong", hc_tot: 8.0, ot_tot: 0.0, time: "10/11 07:20", group: "Điều Hành Xưởng", message: "Chốt điểm danh 7/7 nhân sự xưởng có mặt 10/11 — Xuất file CNC Nhà Anh Nam" },
-        { name: "Tống Trần Hiệp", dept: "vanphong", hc_tot: 8.0, ot_tot: 0.0, time: "10/11 07:45", group: "Chấm Công Văn Phòng", message: "Điểm danh VP 10/11 — Tổng hợp bảng công Zalo & theo dõi công nợ Bác Phát" },
-        { name: "Đường Việt Dũng", dept: "vanphong", hc_tot: 8.0, ot_tot: 0.0, time: "10/11 07:48", group: "Chấm Công Văn Phòng", message: "Có mặt VP 07:48 — Khảo sát mặt bằng & lên dự toán báo giá 3 cấp" }
+        { name: "Hà Viết Hòa", dept: "xuong", hc_tot: 13.0, ot_tot: 32.0, time: "16/11 07:24", group: "Xưởng Sản Xuất PG Home", message: "Có mặt 07:24 — Đứng máy cắt CNC & ráp thùng tủ bếp Nhà Anh Nam (TP. Hà Tĩnh)" },
+        { name: "Lương Thể Hào", dept: "xuong", hc_tot: 15.0, ot_tot: 36.0, time: "16/11 07:26", group: "Xưởng Sản Xuất PG Home", message: "Điểm danh 07:26 — Tổ hợp hệ tủ quần áo kịch trần Nhà Bác Phát (Đường 26/03)" },
+        { name: "Trần Văn Anh", dept: "xuong", hc_tot: 14.0, ot_tot: 30.5, time: "16/11 07:28", group: "Điều Hành Xưởng", message: "Check-in 07:28 — Lắp cánh kính & căn chỉnh bản lề Bác Sĩ Duẫn (TP. Hà Tĩnh)" },
+        { name: "Lê Tuấn Anh", dept: "xuong", hc_tot: 11.5, ot_tot: 12.5, time: "16/11 07:29", group: "Xưởng Sản Xuất PG Home", message: "Điểm danh 07:29 — Đứng máy dán cạnh tự động keo Jowat chỉ 205T Nhà Anh Nam" },
+        { name: "Nguyễn Văn Thái", dept: "xuong", hc_tot: 14.5, ot_tot: 0.0, time: "16/11 07:30", group: "Xưởng Sản Xuất PG Home", message: "Có mặt 07:30 — Điều phối tổ máy CNC & kiểm tra chất lượng phôi ván xuất xưởng" },
+        { name: "Hoàng Công Vũ", dept: "xuong", hc_tot: 14.5, ot_tot: 0.0, time: "16/11 07:20", group: "Điều Hành Xưởng", message: "Chốt điểm danh 6/6 nhân sự xưởng có mặt 16/11 — Xuất file CNC Nhà Anh Nam" },
+        { name: "Tống Trần Hiệp", dept: "vanphong", hc_tot: 15.0, ot_tot: 0.0, time: "16/11 07:45", group: "Chấm Công Văn Phòng", message: "Điểm danh VP 16/11 — Tổng hợp bảng công Zalo & theo dõi công nợ Bác Phát" },
+        { name: "Đường Việt Dũng", dept: "vanphong", hc_tot: 11.0, ot_tot: 0.0, time: "16/11 07:48", group: "Chấm Công Văn Phòng", message: "Có mặt VP 07:48 — Khảo sát mặt bằng & lên dự toán báo giá 3 cấp" }
       ]
     };
     if (appState && appState.timesheets) sanitizeTimesheetFutureDays(appState.timesheets);
     saveTimesheetState();
+    if (typeof saveState === "function") saveState();
     if (Number(currentTimesheetMonth) === 11) renderTimesheetUI();
+    if (typeof renderTimesheets === "function") renderTimesheets();
+    if (typeof renderDashboard === "function") renderDashboard();
     window.renderZaloAttendanceFeedUI(fallbackPayload);
+    const monthSelectFallback = document.getElementById("timesheetMonthSelect");
+    if (monthSelectFallback) {
+      const opt11 = monthSelectFallback.querySelector('option[value="11"]');
+      if (opt11) {
+        opt11.textContent = `Tháng 11/2026 (⚡ Kỳ Sống - Cập nhật 16/11)`;
+      }
+    }
+    const lastSyncLbl = document.getElementById("zaloAttLastSyncLabel");
+    if (lastSyncLbl) {
+      lastSyncLbl.textContent = fallbackPayload.last_sync;
+    }
     restoreBtn();
     if (isManual && typeof showToast === "function") {
       showToast("✅ Đã đồng bộ bảng chấm công & toàn bộ nhóm dự án Zalo Tháng 11 (Chế độ Offline Vault)!");
@@ -6134,7 +6211,26 @@ window.syncZaloAttendanceRealtime = function(isManual = false) {
 
   const attPromise = fetch(endpoint, opts)
     .then(r => r.ok ? r.json() : null)
-    .catch(() => null);
+    .catch(() => null)
+    .then(async (apiData) => {
+      if (apiData && apiData.status === "ok") return apiData;
+      // Fallback tĩnh cho GitHub Pages / Cloud Static Host khi /api/zalo-* trả 404
+      const fallbackUrls = [
+        "../data/zalo_live_attendance.json?t=" + Date.now(),
+        "./data/zalo_live_attendance.json?t=" + Date.now(),
+        "/data/zalo_live_attendance.json?t=" + Date.now()
+      ];
+      for (const fu of fallbackUrls) {
+        try {
+          const fr = await fetch(fu, { cache: "no-store" });
+          if (fr && fr.ok) {
+            const parsed = await fr.json();
+            if (parsed && parsed.status === "ok") return parsed;
+          }
+        } catch (e) {}
+      }
+      return null;
+    });
 
   const projectScanPromise = (isManual && typeof window.triggerZaloInstantScan === "function")
     ? Promise.resolve(window.triggerZaloInstantScan(true)).catch(() => null)
@@ -6184,7 +6280,8 @@ function openQuickAttendanceModal(defaultDept = "xuong") {
   if (selDay) {
     selDay.innerHTML = "";
     tsData.days.forEach(d => {
-      if (Number(currentTimesheetMonth) === 11 && d.day > activeQuickAttDay) return;
+      const maxDayT11 = (typeof getRealMaxDayT11 === "function") ? getRealMaxDayT11() : 16;
+      if (Number(currentTimesheetMonth) === 11 && d.day > maxDayT11) return;
       const opt = document.createElement("option");
       opt.value = d.day;
       opt.textContent = `Ngày ${d.day} (${d.dow})`;
@@ -6417,9 +6514,11 @@ function saveTimesheetState() {
 
 function loadTimesheetState() {
   const currentVer = localStorage.getItem("PG_HOME_APP_VER");
-  if (currentVer !== CURRENT_APP_VERSION) {
-    // Phiên bản mới: Ghi đè tự động dữ liệu chuẩn T8, T9, T10, T11 đã đối soát 10 lần
+  const currentSchemaVer = localStorage.getItem("PG_ATT_SCHEMA_VER");
+  if (currentVer !== CURRENT_APP_VERSION || currentSchemaVer !== ATT_SCHEMA_VERSION) {
+    // Phiên bản mới hoặc schema mới: Ghi đè tự động dữ liệu chuẩn T8, T9, T10, T11 đã đối soát 10 lần
     localStorage.setItem("PG_HOME_APP_VER", CURRENT_APP_VERSION);
+    localStorage.setItem("PG_ATT_SCHEMA_VER", ATT_SCHEMA_VERSION);
     const cleanDefault = sanitizeTimesheetFutureDays(JSON.parse(JSON.stringify(DEFAULT_TIMESHEETS)));
     localStorage.setItem("PG_HOME_TIMESHEETS_2026", JSON.stringify(cleanDefault));
     return cleanDefault;
@@ -6435,6 +6534,7 @@ function loadTimesheetState() {
   }
   return sanitizeTimesheetFutureDays(JSON.parse(JSON.stringify(DEFAULT_TIMESHEETS)));
 }
+window.loadTimesheetsFromStorage = loadTimesheetState;
 
 function setupGlobalEvents() {
   const btnExport = document.getElementById("btnExportExcel");
@@ -6442,8 +6542,10 @@ function setupGlobalEvents() {
     btnExport.addEventListener("click", () => {
       if (typeof exportCCSCReport === "function") {
         exportCCSCReport();
-      } else {
-        window.location.href = "./BANG_QUAN_TRI_TAI_CHINH_THUC_TE_T8_T9_2026.xlsx";
+      } else if (typeof exportChamCongCSV === "function") {
+        exportChamCongCSV();
+      } else if (typeof showToast === "function") {
+        showToast("ℹ️ Vui lòng chọn chức năng xuất dữ liệu trong từng phân hệ nghiệp vụ!");
       }
     });
   }
@@ -6697,7 +6799,7 @@ function renderFundMonitorWidget(month = 10) {
     if (alertBox) {
       alertBox.className = "fund-alert-box alert-safe";
       if (alertIcon) alertIcon.className = "fa-solid fa-circle-check";
-      if (alertMsg) alertMsg.innerHTML = `<strong>✅ TỐI ƯU CHI PHÍ:</strong> Quỹ khoán thợ đang dôi dư <strong>${fmtCurr(diff)}</strong> (${rate.toFixed(1)}% ≤ 15.0%). Toàn bộ phần dôi dư được giữ lại tối ưu hóa chi phí hệ thống và tăng Lợi Nhuận Ròng cho Giám Đốc! (Lợi nhuận xưởng Col BG = 0 đ).`;
+      if (alertMsg) alertMsg.innerHTML = `<strong>✅ TỐI ƯU CHI PHÍ:</strong> Quỹ khoán thợ đang dôi dư <strong>${fmtCurr(diff)}</strong> (${rate.toFixed(1)}% ≤ 15.0%). Toàn bộ phần dôi dư được hạch toán kết chuyển theo quy định kế toán xưởng.`;
     }
   } else {
     if (elCl) {
@@ -6708,7 +6810,7 @@ function renderFundMonitorWidget(month = 10) {
     if (alertBox) {
       alertBox.className = "fund-alert-box alert-danger";
       if (alertIcon) alertIcon.className = "fa-solid fa-triangle-exclamation";
-      if (alertMsg) alertMsg.innerHTML = `<strong>⚠️ CẢNH BÁO VƯỢT ĐỊNH MỨC:</strong> Tiền công thợ thực tế vượt quỹ khoán <strong>-${fmtCurr(Math.abs(diff))}</strong> (${rate.toFixed(1)}% > 15.0%)! <br>👉 Cần kiểm soát chặt giờ tăng ca OT để bảo toàn biên lợi nhuận cho BGĐ! (Lợi nhuận xưởng Col BG = 0 đ).`;
+      if (alertMsg) alertMsg.innerHTML = `<strong>⚠️ CẢNH BÁO VƯỢT ĐỊNH MỨC:</strong> Tiền công thợ thực tế vượt quỹ khoán <strong>-${fmtCurr(Math.abs(diff))}</strong> (${rate.toFixed(1)}% > 15.0%)! <br>👉 Cần kiểm soát chặt giờ tăng ca OT theo định mức kỹ thuật xưởng!`;
     }
   }
 }
@@ -6759,7 +6861,7 @@ function downloadPOAsImage(code) {
 
   ctx.fillStyle = "#64748B";
   ctx.font = "13px Arial";
-  ctx.fillText("Tổ hợp VP & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh", 60, 132);
+  ctx.fillText("Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh", 60, 132);
   ctx.fillText("Mã số HKD: 042203002931  |  Hotline: 0986.722.324", 60, 152);
 
   // Số phiếu & Ngày ở góc phải
@@ -8040,7 +8142,7 @@ function renderHandoverChecklist() {
   }).join("");
 
   const total = HANDOVER_CHECKLIST_ITEMS.length;
-  const pct = Math.round((checkedCount / total) * 100);
+  const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
 
   const progBar = document.getElementById("checklistProgressBar");
   if (progBar) progBar.style.width = pct + "%";
@@ -8077,7 +8179,7 @@ function signHandoverChecklist() {
 
   if (checked < total) {
     alert(`CẢNH BÁO QUY CHUẨN SOP 11:
-Hiện tại mới đạt ${checked}/${total} tiêu chuẩn nghiệm thu (${Math.round(checked/total*100)}%).
+Hiện tại mới đạt ${checked}/${total} tiêu chuẩn nghiệm thu (${total > 0 ? Math.round(checked/total*100) : 0}%).
 Yêu cầu Quản lý xưởng & Kỹ thuật viên kiểm tra hoàn tất đủ 15/15 tiêu chí mới được ký nghiệm thu xuất xưởng và bàn giao!`);
     return;
   }

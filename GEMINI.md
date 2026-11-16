@@ -101,21 +101,37 @@ Toàn bộ 25 mục quy chuẩn chi tiết và kinh nghiệm xương máu đư�
 
 ---
 
-## 5. KỶ LUẬT PHÂN LOẠI TÁC VỤ, CẮT BỎ TÁC VỤ THỪA & TỔ CHỨC SUB-AGENT V30 (FAST-PATH & ZERO-CEREMONY PROTOCOL)
-- **5.1. Phân loại Quy mô Tác vụ (`Anti-Overcomplication / Fast-Path`)**:
-  - **Tác vụ Nhỏ (`<= 3 files`, sửa lỗi nhanh, tra cứu trạng thái)**: Tổng Chỉ Huy **LÀM TRỰC TIẾP** trong `1 – 5 bước` (`< 30s`), **CẤM** đẻ Sub-Agent.
-  - **Tách bạch Tra cứu Nhanh (`< 15s`) vs Chạy Chiến dịch Thật**: Khi chỉ hỏi thông tin/xem lịch, chạy **duy nhất 1 lệnh đọc dữ liệu** (tra lịch Task Scheduler dùng `schtasks /query /fo CSV`, cấm `Get-ScheduledTask` trơn).
-  - **Tác vụ Lớn (`>= 4 files` độc lập)**: Chia nhỏ huy động Sub-Agent (`100% Model="flash"`) chạy song song (`1 Công nhân = 1 File độc lập`), cấm gọi `schedule` timer chờ Sub-Agent, thu hồi bằng `manage_subagents(Action="kill_all")`.
-- **5.2. Kỷ Luật Đọc 1 Lần Bằng `fast_lookup.py` (`<= 2 lần/file`) & Chạy Gatekeeper 1 Lần Cuối**:
-  - Trước khi mở file `> 200 dòng`, bắt buộc chạy `python "C:\Users\Admin\.gemini\fast_lookup.py" "<file>" "<query>"` (`< 15ms`) lấy `StartLine–EndLine`, chỉ gọi `read_file` tối đa `1 – 2 lần` và sửa dứt điểm bằng `edit_file`.
-  - Gom toàn bộ thay đổi rồi chỉ chạy **duy nhất 1 lần** script Gatekeeper chính thức ở bước nghiệm thu cuối cùng.
-- **5.3. Kỷ Luật Tốc Độ & Sửa Trực Tiếp File Đích Trong Sub-Agent (`<= 20 Steps`)**:
-  - Sub-Agent ghi thẳng vào file đích, cấm đẻ `scratch/w*_report.md`, cấm truyền code nhiều dòng qua `python -c "..."`.
-- **5.4. Cơ Chế Tự Động Sang Số 3 Tầng (`Auto-Tiering` Qua 9Router `:20128`)**:
-  - **Cấp `1T` (`gemini-3.8-flash-high`, `< 30s`, 0 Sub-Agent)**: Tra cứu, sửa lỗi nhỏ `<= 3 files`.
-  - **Cấp `2T` (`gpt-oss-120b-medium` + `3.8 Flash`)**: Viết/sửa tính năng mới `>= 4 files`.
-  - **Cấp `3T` (`claude-sonnet-4-6` Carbon -> Argon -> Flash)**: Pháp y toàn diện dự án, tìm 20–50 điểm cải tiến, thiết kế hệ thống mới.
+## 5. KỶ LUẬT PHÂN LOẠI TÁC VỤ & QUY TRÌNH 3T / 2T / 1T V31.2 — CARBON -> DUAL-T3 (GEM 3.8 6-SUB / HYDROGEN T3H) -> ARGON
+> **QUY TẮC TỐI THƯỢNG VỀ KHÓA CỨNG MODEL KÉP `9ROUTER (:20128)`, LUỒNG 4 PHA TUẦN TỰ & DUAL-MODE T3 V31.2**:
+> Khóa cứng `aliases.json` + SQLite `kv` + nhãn `[T1-CARBON]` / `[T2-ARGON]` / `[T3-GEM38]` / `[T3H-HYDROGEN]` tại `9Router (:20128)` (`88 CPU / 64GB RAM`):
 
+- **5.1. Luồng 4 Pha Tuần Tự, Tầng 3 Kép (`Dual-Mode T3`) & Quân Số Động `6-Sub` (`CẤM Song Song Giả Hiệu`)**:
+  - **Chế độ `3T` (`3-Tier` — Rà soát sâu, tối ưu toàn diện, liên dự án hoặc `>= 3` hạng mục lớn)**:
+    1. **Pha 1 — Tầng 1 Tổng Chỉ Huy (`Carbon` = `ag/gemini-4-carbon-high`)**: `Claude Sonnet 4.6` (nếu UI để model khác: chạy `python "d:\Cài đặt các phần mềm\pg_3t_tier_lock.py" T1` + Sub-Agent `[T1-CARBON]`). Đọc `PROJECT_STATE.md` + `GEMINI.md`, chọn **Profile (`A..E`)**, **Hộp Số (`1/2/3`)** & **Chế Độ T3 (`T3` 6-Sub hay `T3H` 1–3 Sub)**, chia lát độc lập (`0%` tự đọc ruột code dài).
+    2. **Pha 2 — Tầng 3 Công Nhân Thực Thi Kép (`1 Worker = 1 file/module`, cấm nhồi nhiều file, cấm đụng DB SQLite; MKT giữ `<= 4 procs`)**:
+       + **`T3` Mặc định (`ag/gemini-3.8-flash-high` — Cày diện rộng 6 nick + Cache `90%`)**: Chạy `pg_3t_tier_lock.py T3` + `invoke_subagent(TypeName="self", Model="flash")` kèm `[T3-GEM38]`. Việc vừa: `2–3 Workers/đợt`; **Task Nặng (`5–6 mảng`)**: **`5–6 Workers/đợt`** song song; **Đại Công Trường (`>= 7–18 mảng`)**: **Đa Đợt x `6 Workers/đợt`** (`kill_all` giữa các Đợt).
+       + **`T3H` Đặc nhiệm (`ag/gemini-4-hydrogen-high` — Phẫu thuật thuật toán/ca khó tốc độ `2x`)**: Chạy `pg_3t_tier_lock.py T3H` + `invoke_subagent(TypeName="self", Model="flash")` kèm `[T3H-HYDROGEN]`, giới hạn **`1 – 3 Workers/đợt`** (chạy trên 3 nick VIP, không lạm dụng đại trà tránh hao quota uncached).
+       + Bắt buộc quét `pg_deep_vuln_scanner.py` đạt `scanned_files > 0` (**Cấm `PASS` rỗng!**), chạy test `Exit=0`, trả JSON `<= 3 dòng`. Xong Pha 2 gọi `kill_all`.
+    3. **Pha 3 (BẮT BUỘC SAU PHA 2) — Tầng 2 Giám Sát Độc Lập (`Argon` = `ag/gemini-4-argon-high`)**: Chạy `python "d:\Cài đặt các phần mềm\pg_3t_tier_lock.py" T2` + `invoke_subagent(TypeName="self", Model="pro")` kèm `[T2-ARGON]` **sau khi Pha 2 hoàn tất** (`1 Argon` việc vừa; **`2 – 3 Argon` song song** soi chéo cho Task Nặng/Đại Công Trường). Nếu ẩu/sót lỗi/`Placebo Edit` đánh `FAIL` bắt làm lại ngay!
+    4. **Pha 4 — Tổng Chỉ Huy Nghiệm Thu Cuối**: Gọi `manage_subagents(Action="kill_all")`, chạy `python "d:\Cài đặt các phần mềm\pg_3t_tier_lock.py" DEFAULT`, chạy Gatekeeper dự án đích `Exit=0`, cập nhật `PROJECT_STATE.md` (`< 10 KB`) và báo cáo Bố.
+  - **Chế độ `2T` (`2-Tier` — Sửa/kiểm định vừa `2–3 files`)**: **Tầng 1 (Carbon/Argon)** chỉ huy kiêm hậu kiểm + **Tầng 2 (`T3` Gem 3.8 hoặc `T3H` Hydrogen `1–3 Workers`)**.
+  - **Chế độ `1T` (`1-Tier` — Tra cứu `< 15s`, xem lịch/trạng thái, sửa `<= 2 files`)**: Thực thi trực tiếp `1–4 steps` (`< 20s`), **CẤM gọi Sub-Agent**.
+- **5.2. Năm Profile Radar V31.0 (`pg_deep_vuln_scanner.py`) & Hộp Số 3 Cấp (`Adaptive 3-Gear Quota`)**:
+  - **5 Profile Quét Sâu Đa Ngôn Ngữ (`scanned_files > 0` bắt buộc)**:
+    + **Profile A (`CODE_WEB_APP` — PG Home, SAT_Web, Điều Phối AI, Root)**: AST Python, JS/TS/TSX, HTML/Jinja2, SQL, PS1/BAT & Cross-Contract API.
+    + **Profile B (`MKT_STEALTH_SAFETY` — Phần mềm MKT, QC FB)**: Kỷ luật MKT (`threads_run=1`, `delay >= 25-30s`, `<= 4 procs`), Stealth `0x08000000`, chống đụng DB sống.
+    + **Profile C (`MEDIA_STUDIO_RENDER` — VideoAutomation, VideoStudio, TK Nhà, TK Nội Thất)**: FFmpeg GPU `h264_amf`, chống treo subprocess, kiểm tra `.mp4/.png/.jpg` thật trên đĩa.
+    + **Profile D (`BRAND_DOC_FINANCE` — Bài Viết, KM, MKT 2026, Báo giá, SAT_NghiaGuru)**: Chuẩn Phú Gia (Ngõ 49 Trương Quốc Dụng & 35 Đồng Quế, Hotline `0986.722.324`, MST `042203002931`), tài chính & JSON/HTML.
+    + **Profile E (`DATA_VAULT_INDEX` — Kho Tư Liệu Master)**: SQLite FTS5 (`?mode=ro`), chống đường dẫn chết & trùng media.
+  - **Hộp Số 3 Cấp Cho Sub-Agent**:
+    + **Số 1 (`Fast-Audit`: `2–4 Calls`, `10–25s`)**: Quét `pg_deep_vuln_scanner.py` + `fast_lookup.py`; nếu `0 VULN` & `scanned_files > 0` báo `PASS` ngay ở Lượt 2.
+    + **Số 2 (`Heavy-Duty Surgical`: `5–8 Calls`, `35–60s`)**: `1 Worker = 1 file/module`: Quét Radar + `fast_lookup.py` $\rightarrow$ đọc ngữ cảnh $\rightarrow$ sửa code (`T3` hoặc `T3H`) $\rightarrow$ **chạy test (`py_compile` + test hàm + `pg_deep_vuln_scanner.py`) đạt `Exit=0`** trước khi `send_message`.
+    + **Số 3 (`Multi-Wave 6-Sub`: Đại tu `>= 7 modules`)**: Chia nhiều Đợt tuần tự (`tối đa 6 Workers T3/Đợt` + `kill_all` giữa các Đợt), hậu kiểm bằng `2–3 Giám sát Argon`.
+- **5.3. Bảng Khóa Nóng `pg_3t_tier_lock.py` <-> `9Router (:20128)` (`Hot-Reload < 3ms`)**:
+  - `claude-sonnet-4-6` / `pg_3t_tier_lock.py T1` (`[T1-CARBON]`) $\rightarrow$ `ag/gemini-4-carbon-high` (**Carbon** — Tổng Chỉ Huy).
+  - `gpt-oss-120b-medium` / `pg_3t_tier_lock.py T2` (`[T2-ARGON]`) $\rightarrow$ `ag/gemini-4-argon-high` (**Argon** — Giám Sát Độc Lập).
+  - `pg_3t_tier_lock.py T3` / `DEFAULT` (`[T3-GEM38]`) $\rightarrow$ `ag/gemini-3.8-flash-high` (**Gem 3.8 High** — T3 Mặc Định `5–6 Sub`).
+  - `pg_3t_tier_lock.py T3H` (`[T3H-HYDROGEN]`) $\rightarrow$ `ag/gemini-4-hydrogen-high` (**Hydrogen High** — T3 Đặc Nhiệm `1–3 Sub`).
 ---
 
 ## 6. KỶ LUẬT CHỐNG QUÊN, CHỐNG TRÀN CONTEXT & BỘ NHỚ NGOÀI BẤT TỬ V30
@@ -126,14 +142,4 @@ Toàn bộ 25 mục quy chuẩn chi tiết và kinh nghiệm xương máu đư�
 - **6.5. Vệ Sinh Đọc File & Cổng Nghiệm Thu Vật Lý (`Physical Disk Gate`)**: Kiểm tra file thật trên đĩa (ảnh `> 50 KB`, video `> 500 KB`, SQLite có bản ghi thật).
 - **6.6. Ngưỡng Xoay Vòng Phiên Chat**: Khi DB phiên chat `> 40 MB` hoặc `> 3.000 steps`, lưu `PROJECT_STATE.md` và nhắc Bố `/compact`.
 - **6.7. KỶ LUẬT ĐỊNH TUYẾN ĐÍCH, SOI KỸ QUY TRÌNH SOP TRƯỚC KHI THỰC HIỆN & BƠM LỆNH TRỰC TIẾP VÀO ĐÚNG DỰ ÁN (`Universal Direct-Injection & Pre-Execution SOP Audit`)**:
-  + **3 BƯỚC CƯỠNG CHẾ BẤT KHẢ XÂM PHẠM**: Dù Bố mở phiên chat ở bất kỳ đâu (như `d:\Cài đặt các phần mềm`), hễ Bố yêu cầu rà soát/tối ưu/vận hành dự án nào trong **15 Phân Khu Dự Án Phú Gia**, AI bắt buộc thực hiện:
-    1. **BƯỚC 1 — SOI KỸ QUY TRÌNH SOP DỰ ÁN ĐÍCH TRƯỚC KHI LÀM**: Đọc ngay `<Dự_Án_Đích>\GEMINI.md` + `PROJECT_STATE.md` (và tra mục lục `luat_sat_chi_tiet/` bằng `fast_lookup.py` nếu có) trước khi chạm vào code/dữ liệu.
-    2. **BƯỚC 2 — BƠM LỆNH / CODE / CẢI TIẾN TRỰC TIẾP VÀO THƯ MỤC GỐC DỰ ÁN ĐÍCH**: Ghi thẳng 100% code (`.py`/`.js`), sổ cái (`.json`), SQLite và quy trình (`GEMINI.md`, `PROJECT_STATE.md`) vào thư mục vật lý của dự án đích; **CẤM TUYỆT ĐỐI** chỉ trả lời lý thuyết trên chat hoặc ghi nhầm vào workspace đang mở (`d:\Cài đặt các phần mềm`).
-    3. **BƯỚC 3 — CHẠY GATEKEEPER CỦA ĐÚNG DỰ ÁN ĐÍCH ĐẠT `EXIT=0`**:
-       - `01_ROOT_CMD` (`d:\Cài đặt các phần mềm`) & `14_DIEU_PHOI_AI` (`f:\Điều Phối AI`): `python "d:\Cài đặt các phần mềm\unified_health_doctor.py"` (`12/12 PASS`)
-       - `02_PG_HOME_QUAN_TRI` (`f:\PG Home - Quản trị`): `python "d:\Cài đặt các phần mềm\unified_health_doctor.py"` (Cổng 04 & 05 `PASS`)
-       - `03_PHAN_MEM_MKT` (`f:\Phần mềm MKT`): `python "f:\Phần mềm MKT\pre_flight_inspector.py" --sop-status` (`<2s`) / `--passive-proxy` (`15/15 PASS`)
-       - `04A_VIDEO_AUTOMATION` (`d:\VideoAutomation`) & `04B_VIDEO_STUDIO` (`d:\PhuGiaHome_VideoStudio`): `python "d:\VideoAutomation\zero_trust_auditor.py"` (`5/5 PASS`)
-       - `05_TK_NHA` (`01_THIẾT KẾ NHÀ`): `audit_zero_trust_gatekeeper.py` | `06_TK_NOI_THAT` (`02_THIẾT KẾ NỘI THẤT`): `verify_render_gate.py`
-       - `07`–`11_MARKETING` (`f:\MARKETING\...`): `python "f:\MARKETING\MARKETING\audit_master_permanent_gatekeeper.py"` (`Exit=0`)
-       - `12_MKT_2026` (`d:\MKT 2026`): `fast_ocr.py --vision-only` | `13A_SAT_WEB` (`f:\SAT_Web`) & `13B_SAT_NGHIAGURU`: Gatekeeper học liệu SAT.
+  + Dù Bố mở chat ở đâu, khi làm việc với dự án nào phải: **(1) Đọc `<Dự_Án_Đích>\GEMINI.md` + `PROJECT_STATE.md`**, **(2) Bơm thẳng code/JSON/DB vào `<Dự_Án_Đích>\`** (cấm bỏ nhầm vào `d:\Cài đặt các phần mềm`), **(3) Chạy Gatekeeper của dự án đích đạt `Exit=0`** (`sop_pre_response_gate.py` & `unified_health_doctor.py`).

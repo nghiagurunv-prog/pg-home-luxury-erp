@@ -758,7 +758,15 @@
    */
   function importFromLedgerJson(ledgerJson) {
     if (!ledgerJson) return false;
-    var data = typeof ledgerJson === 'string' ? JSON.parse(ledgerJson) : ledgerJson;
+    var data = ledgerJson;
+    if (typeof ledgerJson === 'string') {
+      try {
+        data = JSON.parse(ledgerJson);
+      } catch (e) {
+        return false;
+      }
+    }
+    if (!data || typeof data !== 'object') return false;
     
     if (data.top_20_chung_tu_anh_moi_nhat_thang_11_2026) {
       var top20 = data.top_20_chung_tu_anh_moi_nhat_thang_11_2026;

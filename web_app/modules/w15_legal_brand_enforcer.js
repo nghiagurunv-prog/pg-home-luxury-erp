@@ -30,7 +30,9 @@
         LEGAL_REPRESENTATIVE: "Nguyễn Trọng Nghĩa",
         REGISTERED_ADDRESS: "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
         TRADE_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-        FACTORY_FACILITY_TITLE: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+        WORKSHOP_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
+        OFFICE_ADDRESS: "35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh",
+        FACTORY_FACILITY_TITLE: "Xưởng sản xuất Nội thất Phú Gia",
         HOTLINE: "0986.722.324",
         HOTLINE_NUMERIC: "0986722324",
         EMAIL_OFFICIAL: "noithatphugiahatinh@gmail.com"
@@ -43,6 +45,12 @@
 
     // 2. DANH MỤC CÁC MẪU DỮ LIỆU SAI LỆCH / VI PHẠM CẦN TRIỆT TIÊU
     const VIOLATIONS_CONFIG = [
+        // Danh xưng cấm "Tổ hợp" (Bố chốt 13/11/2026 - CẤM dùng danh xưng "Tổ hợp")
+        {
+            name: "Danh xưng cấm Tổ hợp",
+            regex: /Tổ\s*hợp\s*(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất)/gi,
+            replacement: LEGAL_STANDARD.FACTORY_FACILITY_TITLE
+        },
         // Địa chỉ sai, địa chỉ cũ, địa chỉ bịa đặt
         {
             name: "Địa chỉ cũ Ngô Đức Kế",

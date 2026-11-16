@@ -157,16 +157,16 @@
         totals: { cong_hc: 99.0, gio_ot: 160.0, thuc_linh: 54686250, quy_khoan: 0 }
       },
       T11: {
-        title: "Tháng 11/2026 (Lũy kế 01/11 - 10/11/2026)",
+        title: "Tháng 11/2026 (Lũy kế 01/11 - 16/11/2026)",
         days_in_month: 30,
         workers: [
-          { name: "Hà Viết Hòa", cong_hc: 9.0, gio_ot: 22.0, don_gia_hc: 530000, don_gia_ot: 99375, tam_ung: 0, luong_hc: 4770000, luong_ot: 2186250, thuc_linh: 6956250, quy_nong_cot: 180000 },
-          { name: "Lương Thể Hào", cong_hc: 10.0, gio_ot: 24.0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 4500000, luong_ot: 2025000, thuc_linh: 6525000, quy_nong_cot: 200000 },
-          { name: "Trần Văn Anh", cong_hc: 9.0, gio_ot: 19.0, don_gia_hc: 400000, don_gia_ot: 75000, tam_ung: 0, luong_hc: 3600000, luong_ot: 1425000, thuc_linh: 5025000, quy_nong_cot: 0 },
-          { name: "Lê Văn Thoan", cong_hc: 8.0, gio_ot: 12.0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 3600000, luong_ot: 1012500, thuc_linh: 4612500, quy_nong_cot: 0 },
-          { name: "Tuấn Anh", cong_hc: 7.5, gio_ot: 8.0, don_gia_hc: 300000, don_gia_ot: 56250, tam_ung: 0, luong_hc: 2250000, luong_ot: 450000, thuc_linh: 2700000, quy_nong_cot: 0 }
+          { name: "Hà Viết Hòa", cong_hc: 13.0, gio_ot: 32.0, don_gia_hc: 530000, don_gia_ot: 99375, tam_ung: 0, luong_hc: 6890000, luong_ot: 3180000, thuc_linh: 10070000, quy_nong_cot: 260000 },
+          { name: "Lương Thể Hào", cong_hc: 15.0, gio_ot: 36.0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 6750000, luong_ot: 3037500, thuc_linh: 9787500, quy_nong_cot: 300000 },
+          { name: "Trần Văn Anh", cong_hc: 14.0, gio_ot: 30.5, don_gia_hc: 400000, don_gia_ot: 75000, tam_ung: 0, luong_hc: 5600000, luong_ot: 2287500, thuc_linh: 7887500, quy_nong_cot: 0 },
+          { name: "Tuấn Anh", cong_hc: 11.5, gio_ot: 12.5, don_gia_hc: 300000, don_gia_ot: 56250, tam_ung: 0, luong_hc: 3450000, luong_ot: 703125, thuc_linh: 4153125, quy_nong_cot: 0 },
+          { name: "Lê Văn Thoan", cong_hc: 0, gio_ot: 0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 0, luong_ot: 0, thuc_linh: 0, quy_nong_cot: 0, note: "Đã nghỉ từ 16/10/2026" }
         ],
-        totals: { cong_hc: 43.5, gio_ot: 85.0, thuc_linh: 25818750, quy_khoan: 0 }
+        totals: { cong_hc: 53.5, gio_ot: 111.0, thuc_linh: 31898125, quy_khoan: 0 }
       }
     }
   };
@@ -670,7 +670,7 @@
             </h2>
             <div class="pg-w05-sub">
               <strong>HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG</strong> (MST/ĐKKD: 042203002931)<br>
-              Tổ hợp Văn phòng & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
+              Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
             </div>
           </div>
           <div style="text-align: right; font-size: 12px; color: #94a3b8;">
@@ -740,7 +740,7 @@
       <div class="pg-w05-filter-bar">
         <div class="pg-w05-filter-group">
           <span class="pg-w05-filter-label">Kỳ Chấm Công:</span>
-          <button class="pg-w05-btn-pill ${state.selectedMonth === 'T11' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T11')">⚡ Tháng 11/2026 (Lũy kế 10/11)</button>
+          <button class="pg-w05-btn-pill ${state.selectedMonth === 'T11' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T11')">⚡ Tháng 11/2026 (Lũy kế 16/11)</button>
           <button class="pg-w05-btn-pill ${state.selectedMonth === 'T10' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T10')">Tháng 10/2026 (Chi Tiết)</button>
           <button class="pg-w05-btn-pill ${state.selectedMonth === 'T09' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T09')">Tháng 09/2026</button>
           <button class="pg-w05-btn-pill ${state.selectedMonth === 'T08' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T08')">Tháng 08/2026</button>
@@ -945,8 +945,79 @@
     return html;
   }
 
-  // Render Bảng tháng Lịch sử (T8 hoặc T9)
+  // Đồng bộ động dữ liệu Tháng 11 từ appState.timesheets["11"]
+  function syncLiveT11FromAppState() {
+    if (typeof window === 'undefined' || !window.appState || !window.appState.timesheets) {
+      return;
+    }
+    var t11 = window.appState.timesheets["11"] || window.appState.timesheets[11];
+    if (!t11 || !Array.isArray(t11.xuong)) {
+      return;
+    }
+
+    var t11Target = RAW_PAYROLL_DATA.history_months.T11;
+    if (!t11Target || !Array.isArray(t11Target.workers)) {
+      return;
+    }
+
+    var totalHc = 0;
+    var totalOt = 0;
+    var totalThucLinh = 0;
+
+    t11Target.workers.forEach(function (w) {
+      if (w.name && w.name.indexOf('Thoan') !== -1) {
+        w.cong_hc = 0;
+        w.gio_ot = 0;
+        w.luong_hc = 0;
+        w.luong_ot = 0;
+        w.tam_ung = 0;
+        w.thuc_linh = 0;
+        w.quy_nong_cot = 0;
+        w.note = "Đã nghỉ từ 16/10/2026";
+        return;
+      }
+
+      var found = t11.xuong.find(function (xw) {
+        var n = (xw.name || '').toLowerCase();
+        var wn = (w.name || '').toLowerCase();
+        if (wn.indexOf('hòa') !== -1 || wn.indexOf('hoa') !== -1) return xw.id === 'x_2_11' || n.indexOf('hòa') !== -1 || n.indexOf('hoa') !== -1;
+        if (wn.indexOf('hào') !== -1 || wn.indexOf('hao') !== -1) return xw.id === 'x_6_11' || n.indexOf('hào') !== -1 || n.indexOf('hao') !== -1;
+        if (wn.indexOf('văn anh') !== -1) return xw.id === 'x_7_11' || n.indexOf('văn anh') !== -1;
+        if (wn.indexOf('tuấn anh') !== -1) return xw.id === 'x_8_11' || n.indexOf('tuấn anh') !== -1;
+        return false;
+      });
+
+      if (found && found.hc_tot !== undefined) {
+        var hc = parseFloat(found.hc_tot) || 0;
+        var ot = parseFloat(found.ot_tot) || 0;
+        w.cong_hc = hc;
+        w.gio_ot = ot;
+        w.luong_hc = hc * (w.don_gia_hc || 0);
+        w.luong_ot = ot * (w.don_gia_ot || 0);
+        w.thuc_linh = w.luong_hc + w.luong_ot - (w.tam_ung || 0);
+        if (w.name.indexOf('Hòa') !== -1 || w.name.indexOf('Hào') !== -1) {
+          w.quy_nong_cot = hc * 20000;
+        } else {
+          w.quy_nong_cot = 0;
+        }
+      }
+
+      totalHc += (w.cong_hc || 0);
+      totalOt += (w.gio_ot || 0);
+      totalThucLinh += (w.thuc_linh || 0);
+    });
+
+    t11Target.totals.cong_hc = totalHc;
+    t11Target.totals.gio_ot = totalOt;
+    t11Target.totals.thuc_linh = totalThucLinh;
+    t11Target.title = "Tháng 11/2026 (Live Zalo Đồng Bộ)";
+  }
+
+  // Render Bảng tháng Lịch sử (T8, T9 hoặc T11)
   function renderHistoryMonth(monthKey) {
+    if (monthKey === 'T11') {
+      syncLiveT11FromAppState();
+    }
     const data = RAW_PAYROLL_DATA.history_months[monthKey];
     if (!data) return '<div>Không có dữ liệu</div>';
 
@@ -971,7 +1042,7 @@
           <tbody>
             ${data.workers.map(w => `
               <tr>
-                <td style="text-align: left; font-weight: 600;">${w.name}</td>
+                <td style="text-align: left; font-weight: 600;">${w.name} ${w.note ? `<span style="font-size:11px;color:#94a3b8;font-weight:normal;">(${w.note})</span>` : ''}</td>
                 <td>${formatVND(w.don_gia_hc)}</td>
                 <td>${formatVND(w.don_gia_ot)}</td>
                 <td style="font-weight: 700; color: #38bdf8;">${w.cong_hc.toFixed(1)}</td>
@@ -1155,6 +1226,7 @@
       state.showZaloEvidence = !state.showZaloEvidence;
       render();
     },
+    syncLiveT11FromAppState: syncLiveT11FromAppState,
     exportCSV: exportCSV,
     getData: function () {
       return {

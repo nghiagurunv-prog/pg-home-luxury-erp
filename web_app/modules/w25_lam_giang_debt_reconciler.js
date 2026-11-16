@@ -488,7 +488,7 @@
               Đơn vị: <strong style="color: #cbd5e1;">${BRAND_INFO.buyerName}</strong> | MST/HKD: <strong style="color: #38bdf8;">${BRAND_INFO.buyerTaxCode}</strong>
             </div>
             <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
-              Tổ hợp VP & Nhà máy: ${BRAND_INFO.buyerAddress} | Hotline: <strong style="color: #4ade80;">${BRAND_INFO.buyerHotline}</strong>
+              Xưởng sản xuất: ${BRAND_INFO.buyerAddress} | Hotline: <strong style="color: #4ade80;">${BRAND_INFO.buyerHotline}</strong>
             </div>
           </div>
           <div style="text-align: right; background: #1e293b; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155;">

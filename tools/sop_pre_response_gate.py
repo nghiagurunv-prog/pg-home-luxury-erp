@@ -24,8 +24,11 @@ import subprocess
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-if sys.stdout.encoding != 'utf-8':
-    sys.stdout.reconfigure(encoding='utf-8')
+if sys.stdout is not None and getattr(sys.stdout, "encoding", None) != "utf-8" and hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 ROOT_DIR = r"f:\PG Home - Quản trị"
 WEB_APP_DIR = os.path.join(ROOT_DIR, "web_app")

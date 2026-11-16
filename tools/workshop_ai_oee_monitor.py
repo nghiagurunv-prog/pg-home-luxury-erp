@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 ========================================================================================
-TỔ HỢP VĂN PHÒNG & NHÀ MÁY SẢN XUẤT NỘI THẤT PHÚ GIA (PG HOME LUXURY)
+Xưởng sản xuất Nội thất Phú Gia (PG HOME LUXURY)
 HỆ THỐNG GIÁM SÁT THÔNG MINH GIAI ĐOẠN 2 - R07:
 AI WORKSHOP FACE ATTENDANCE & CNC / EDGE-BANDING MACHINE OEE MONITORING ENGINE
 ========================================================================================
@@ -47,7 +47,7 @@ LEGAL_INFO = {
     "tax_and_reg_id": "042203002931",
     "legal_representative": "Nguyễn Trọng Nghĩa",
     "registered_address": "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
-    "factory_facility_name": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    "factory_facility_name": "Xưởng sản xuất Nội thất Phú Gia",
     "operating_address": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
     "hotline": "0986.722.324",
     "engine_version": "2.7.0-PROD-2026",
@@ -133,21 +133,21 @@ WORKSHOP_TEAMS = {
                 "seed": 1005
             },
             {
-                "worker_id": "PG-W06-LR",
-                "full_name": "Lê Văn Thoan",
-                "display_name": "Lê Văn Thoan",
-                "role": "Thợ mộc tinh chế lắp ráp module thùng & ngăn kéo",
-                "hourly_rate_hc": 420000,
-                "hourly_rate_ot": 78750,
+                "worker_id": "PG-W06-KC",
+                "full_name": "Hoàng Công Vũ",
+                "display_name": "Hoàng Công Vũ",
+                "role": "Kỹ thuật CNC / Vận hành máy Khoan Cam tự động",
+                "hourly_rate_hc": 450000,
+                "hourly_rate_ot": 84375,
                 "seed": 1006
             },
             {
                 "worker_id": "PG-W07-LR",
-                "full_name": "Tuấn Anh",
-                "display_name": "Tuấn Anh",
-                "role": "Thợ mộc tinh chế cánh kính & phụ kiện thông minh",
-                "hourly_rate_hc": 400000,
-                "hourly_rate_ot": 75000,
+                "full_name": "Lê Tuấn Anh",
+                "display_name": "Lê Tuấn Anh",
+                "role": "Thợ đóng gói & hoàn thiện module phụ kiện thông minh",
+                "hourly_rate_hc": 300000,
+                "hourly_rate_ot": 56250,
                 "seed": 1007
             }
         ]
@@ -804,7 +804,7 @@ class ProductionQRWorkflowEngine:
                     {"stage_code": "KHOAN_CAM", "status": "COMPLETED", "operator": "Lương Thể Hào", "qc_pass": 1.0, "timestamp": "2026-11-07 09:20:00"},
                     {"stage_code": "LAP_RAP_THU", "status": "COMPLETED", "operator": "Lương Thể Hào", "qc_pass": 1.0, "timestamp": "2026-11-07 15:45:00"},
                     {"stage_code": "KIEM_DINH_QC", "status": "IN_PROGRESS", "operator": "Đinh Văn Tuyến", "qc_pass": 0.98, "timestamp": "2026-11-08 08:00:00"},
-                    {"stage_code": "DONG_GOI", "status": "QUEUED_PENDING", "operator": "Lê Văn Thoan", "qc_pass": None, "timestamp": None},
+                    {"stage_code": "DONG_GOI", "status": "QUEUED_PENDING", "operator": "Lê Tuấn Anh", "qc_pass": None, "timestamp": None},
                     {"stage_code": "BAN_GIAO_LAP_DAT", "status": "QUEUED_PENDING", "operator": "Nguyễn Văn Kiên", "qc_pass": None, "timestamp": None}
                 ]
             },
@@ -819,7 +819,7 @@ class ProductionQRWorkflowEngine:
                 "stages_tracking": [
                     {"stage_code": "CAT_VAN_CNC", "status": "COMPLETED", "operator": "Nguyễn Văn Nam", "qc_pass": 1.0, "timestamp": "2026-11-07 10:15:00"},
                     {"stage_code": "DAN_CANH", "status": "IN_PROGRESS", "operator": "Trần Văn Anh", "qc_pass": 0.99, "timestamp": "2026-11-08 08:30:00"},
-                    {"stage_code": "KHOAN_CAM", "status": "QUEUED_PENDING", "operator": "Lê Văn Thoan", "qc_pass": None, "timestamp": None},
+                    {"stage_code": "KHOAN_CAM", "status": "QUEUED_PENDING", "operator": "Hoàng Công Vũ", "qc_pass": None, "timestamp": None},
                     {"stage_code": "LAP_RAP_THU", "status": "QUEUED_PENDING", "operator": "Tuấn Anh", "qc_pass": None, "timestamp": None},
                     {"stage_code": "KIEM_DINH_QC", "status": "QUEUED_PENDING", "operator": "Đinh Văn Tuyến", "qc_pass": None, "timestamp": None},
                     {"stage_code": "DONG_GOI", "status": "QUEUED_PENDING", "operator": "Lương Thể Hào", "qc_pass": None, "timestamp": None},

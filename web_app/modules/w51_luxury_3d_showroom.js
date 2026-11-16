@@ -11,12 +11,12 @@
  * - Mã số ĐKKD/HKD & MST: 042203002931
  * - Đại diện pháp luật: Nguyễn Trọng Nghĩa
  * - Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * - Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia:
+ * - Xưởng sản xuất Nội thất Phú Gia:
  *   Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Hotline chuẩn duy nhất: 0986.722.324
  * 
  * TUÂN THỦ HIẾN PHÁP KỶ LUẬT THÉP:
- * 1. Chuẩn thương hiệu & pháp lý: 100% đúng tên, MST, hotline, địa chỉ Tổ hợp Văn phòng & Nhà máy.
+ * 1. Chuẩn thương hiệu & pháp lý: 100% đúng tên, MST, hotline, địa chỉ Xưởng sản xuất Nội thất Phú Gia.
  *    Tuân thủ nghiêm ngặt Hiến pháp Kỷ luật Thép Phú Gia.
  * 2. Kỷ luật tàng hình (Stealth Protocol): Không cướp focus, không pop-up gián đoạn công việc.
  * 3. Kỷ luật chống báo cáo láo (Zero-Trust Audit): Tính toán định mức & chi phí thực tế.
@@ -52,7 +52,7 @@
     businessLicense: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
     registeredOffice: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
-    factoryComplex: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    factoryComplex: 'Xưởng sản xuất Nội thất Phú Gia',
     tradingAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324',
     website: 'https://pghome.vn'

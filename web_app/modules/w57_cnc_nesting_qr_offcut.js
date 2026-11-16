@@ -7,9 +7,9 @@
  * Thương hiệu: CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY
  * Mã số HKD / MST: 042203002931 (ĐKKD: 13/01/2025 - Đại diện: Nguyễn Trọng Nghĩa)
  * Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ * Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * Hotline duy nhất: 0986.722.324
- * Danh xưng chuẩn duy nhất: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia"
+ * Danh xưng chuẩn duy nhất: "Xưởng sản xuất Nội thất Phú Gia"
  * ==============================================================================================
  * TÍNH NĂNG CHÍNH:
  * 1. Sơ đồ cắt ván 2D Interactive trên HTML5 Canvas tỉ lệ chuẩn (1220 x 2440 mm).
@@ -44,7 +44,7 @@
     HOTLINE: '0986.722.324',
     FACTORY_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     REGISTERED_ADDRESS: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
-    FACILITY_NAME: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    FACILITY_NAME: 'Xưởng sản xuất Nội thất Phú Gia',
 
     // Thông số ván công nghiệp tiêu chuẩn
     SHEET: {
@@ -1860,7 +1860,7 @@
             <div><b>Đơn vị:</b> ${FACTORY_CONFIG.LEGAL_NAME}</div>
             <div><b>Thương hiệu:</b> <span style="color:#38bdf8; font-weight:bold;">${FACTORY_CONFIG.BRAND_NAME}</span> (${FACTORY_CONFIG.COMPANY_TITLE})</div>
             <div><b>Mã số thuế / HKD:</b> ${FACTORY_CONFIG.TAX_ID}</div>
-            <div><b>Tổ hợp sản xuất:</b> ${FACTORY_CONFIG.FACILITY_NAME}</div>
+            <div><b>Xưởng sản xuất:</b> ${FACTORY_CONFIG.FACILITY_NAME}</div>
             <div><b>Địa chỉ giao dịch:</b> ${FACTORY_CONFIG.FACTORY_ADDRESS}</div>
             <div><b>Hotline:</b> <span style="color:#facc15; font-weight:bold;">${FACTORY_CONFIG.HOTLINE}</span></div>
             <div style="margin-top:12px; padding:10px; background:#1e293b; border-radius:6px; border-left:4px solid #38bdf8; font-size:12px;">

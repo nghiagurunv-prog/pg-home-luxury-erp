@@ -16,7 +16,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'pg-home-erp-v2026.11.14-v40';
+const CACHE_NAME = 'pg-home-erp-v2026.11.16-v43';
 
 // Danh mục tài nguyên cốt lõi bản Online Nhân Viên (TUYỆT ĐỐI KHÔNG CACHE MODULE CCSC ADMIN W01-W04, W38, W45)
 const PRECACHE_ASSETS = [
@@ -136,11 +136,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.map((k) => {
-          if (k !== CACHE_NAME) {
-            console.log(`[PWA] Dọn dẹp cache cũ không còn sử dụng: ${k}`);
-            return caches.delete(k);
-          }
+        keys.filter((k) => k !== CACHE_NAME).map((k) => {
+          console.log(`[PWA] Dọn dẹp cache cũ không còn sử dụng: ${k}`);
+          return caches.delete(k);
         })
       );
     }).then(() => self.clients.claim())
@@ -176,9 +174,27 @@ async function handleNetworkFirst(request) {
   try {
     const networkResponse = await fetch(request);
     if (networkResponse && networkResponse.status === 200) {
-      const cache = await caches.open(CACHE_NAME);
-      cache.put(request, networkResponse.clone());
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        if (!networkResponse.bodyUsed) {
+          await cache.put(request, networkResponse.clone());
+        }
+      } catch (cacheErr) {
+        console.warn(`[PWA] Bỏ qua lỗi ghi cache cho ${request.url}:`, cacheErr.message);
+      }
+      return networkResponse;
     }
+
+    // Nếu server trả về lỗi 5xx (500, 502, 503, 504), ưu tiên fallback cache đã lưu
+    if (networkResponse && networkResponse.status >= 500) {
+      const cached = await caches.match(request, { ignoreSearch: true }) ||
+                     await caches.match(new URL(request.url).pathname);
+      if (cached) {
+        console.warn(`[PWA] Server lỗi ${networkResponse.status}, kích hoạt cache fallback cho: ${request.url}`);
+        return cached;
+      }
+    }
+
     return networkResponse;
   } catch (error) {
     console.warn(`[PWA] Mất kết nối mạng tại công trình, kích hoạt Cache Fallback cho: ${request.url}`);
@@ -202,6 +218,19 @@ async function handleNetworkFirst(request) {
       if (liveStateFallback) return liveStateFallback;
     }
 
+    // Chống màn hình trắng và lỗi crash kết nối: Phục vụ JSON offline an toàn cho /api/ hoặc .json
+    if (url.pathname.startsWith('/api/') || url.pathname.includes('/data/') || url.pathname.endsWith('.json')) {
+      return new Response(JSON.stringify({
+        status: 'offline_unavailable',
+        offline: true,
+        message: 'Hệ thống đang ngoại tuyến và chưa có bản lưu cục bộ cho yêu cầu này.'
+      }), {
+        status: 503,
+        statusText: 'Service Unavailable (Offline)',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
+    }
+
     throw error;
   }
 }
@@ -222,7 +251,9 @@ async function handleStaleWhileRevalidate(request) {
   const fetchPromise = fetch(request).then(async (networkResponse) => {
     if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
       try {
-        await cache.put(request, networkResponse.clone());
+        if (!networkResponse.bodyUsed) {
+          await cache.put(request, networkResponse.clone());
+        }
       } catch (cacheErr) {
         // Bỏ qua lỗi với một số request đặc biệt không thể lưu trữ
       }
@@ -252,7 +283,15 @@ async function handleStaleWhileRevalidate(request) {
     }
   }
 
-  throw new Error(`[PWA] Ngoại tuyến: Không tìm thấy tài nguyên trong cache: ${request.url}`);
+  // Fallback an toàn cho hình ảnh tránh vỡ giao diện khi ngoại tuyến
+  if (request.destination === 'image' || url.pathname.match(/\.(png|jpg|jpeg|svg|webp|gif|ico)$/i)) {
+    return new Response(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>',
+      { headers: { 'Content-Type': 'image/svg+xml' } }
+    );
+  }
+
+  return new Response('', { status: 404, statusText: 'Offline Asset Not Cached' });
 }
 
 /**
@@ -261,6 +300,22 @@ async function handleStaleWhileRevalidate(request) {
 self.addEventListener('fetch', (event) => {
   // Chỉ xử lý các yêu cầu HTTP GET
   if (event.request.method !== 'GET') {
+    return;
+  }
+
+  // Bỏ qua ngay các request ngoại lai không bắt đầu bằng http (như chrome-extension://)
+  if (!event.request.url.startsWith('http')) {
+    return;
+  }
+
+  // Tuyệt đối không lưu cache cho bất kỳ URL nào chứa /local_admin_vault/ hoặc /data/ccsc_ hoặc API xác thực PIN
+  if (
+    event.request.url.includes('/local_admin_vault/') ||
+    event.request.url.includes('/data/ccsc_') ||
+    event.request.url.includes('/api/verify-director-pin') ||
+    event.request.url.includes('/api/auth-sign-session') ||
+    event.request.url.includes('/api/local-ccsc-vault')
+  ) {
     return;
   }
 
@@ -290,5 +345,20 @@ self.addEventListener('sync', (event) => {
         });
       })
     );
+  }
+});
+
+/**
+ * 5. SỰ KIỆN ĐIỀU KHIỂN TỪ CLIENT (MESSAGE)
+ * Cho phép Client yêu cầu cập nhật ngay (SKIP_WAITING) hoặc dọn dẹp cache (CLEAR_CACHE)
+ */
+self.addEventListener('message', (event) => {
+  if (event.data && (event.data.type === 'SKIP_WAITING' || event.data === 'skipWaiting')) {
+    self.skipWaiting();
+  }
+  if (event.data && event.data.type === 'CLEAR_CACHE') {
+    caches.delete(CACHE_NAME).then(() => {
+      console.log(`[PWA] Đã xóa cache ${CACHE_NAME} theo chỉ thị.`);
+    });
   }
 });

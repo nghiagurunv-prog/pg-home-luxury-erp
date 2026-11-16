@@ -14,7 +14,7 @@ Phục vụ: Kết xuất 3D WebGL (Three.js/Babylon.js), Unreal Engine, và tư
 - Thương hiệu: CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY
 - Mã số thuế / ĐKKD: 042203002931 (Đại diện: Nguyễn Trọng Nghĩa)
 - Trụ sở ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
-- Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia:
+- Xưởng sản xuất Nội thất Phú Gia:
   Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
 - Hotline CSKH & Kỹ thuật: 0986.722.324
 ================================================================================
@@ -45,7 +45,7 @@ BRAND_IDENTITY = {
     "hotline": "0986.722.324",
     "registered_address": "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
     "factory_and_office_address": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-    "facility_title": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    "facility_title": "Xưởng sản xuất Nội thất Phú Gia",
     "website": "https://pghome.vn",
     "standard_compliance": "HIẾN PHÁP KỶ LUẬT THÉP PHÚ GIA - ISO/IEC WebGL & glTF 2.0 PBR Standard"
 }
@@ -2007,7 +2007,7 @@ def self_verify_catalog(catalog_data):
         errors.append(f"SAI MST: {brand.get('tax_id')}")
     if "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh" not in brand.get("factory_and_office_address", ""):
         errors.append(f"SAI ĐỊA CHỈ NHÀ MÁY: {brand.get('factory_and_office_address')}")
-    if brand.get("facility_title") != "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia":
+    if brand.get("facility_title") != "Xưởng sản xuất Nội thất Phú Gia":
         errors.append(f"SAI DANH XƯNG NHÀ MÁY: {brand.get('facility_title')}")
 
     # Kiểm tra cấm các từ khóa vi phạm
@@ -2017,7 +2017,7 @@ def self_verify_catalog(catalog_data):
         "Hàm Nghi",
         "Trương Quốc Dung",  # Thiếu dấu
         "xưởng mộc",
-        "0973.562.789",
+        "0986.722.324",
         "0912.345.678",
         "0988.888.999",
         "0868.448.625",

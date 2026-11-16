@@ -22,6 +22,8 @@ import threading
 import subprocess
 import contextlib
 import gzip
+import time
+import importlib
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote
@@ -29,6 +31,34 @@ from urllib.parse import unquote
 _STATE_LOCK = threading.RLock()
 _AUDIT_LOCK = threading.RLock()
 _SERVER_SESSION_SECRET = os.environ.get("PG_SESSION_SECRET") or hashlib.sha256(b"PG_HOME_LUXURY_042203002931_LOCAL_VAULT_2026").hexdigest()
+
+
+def _safe_log(msg: str):
+    """Ghi log an toàn không bao giờ văng lỗi khi chạy ngầm dưới pythonw.exe (sys.stderr is None)."""
+    try:
+        if sys.stderr is not None and hasattr(sys.stderr, "write"):
+            sys.stderr.write(f"{msg}\n")
+            if hasattr(sys.stderr, "flush"):
+                sys.stderr.flush()
+    except Exception:
+        pass
+
+
+def _safe_json_loads(raw_bytes: bytes, default=None):
+    """Giải mã JSON an toàn với fallback UTF-8 replace để chống lỗi UnicodeDecodeError / JSONDecodeError."""
+    if not raw_bytes:
+        return default if default is not None else {}
+    try:
+        text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        try:
+            text = raw_bytes.decode("utf-8", errors="replace")
+        except Exception:
+            return default if default is not None else {}
+    try:
+        return json.loads(text)
+    except Exception:
+        return default if default is not None else {}
 
 # SHA-256 của 2 mã PIN Giám Đốc hợp lệ (0986 & 2026) - tuyệt đối không lưu plaintext PIN trong mã nguồn
 DIRECTOR_PIN_HASHES = (
@@ -44,6 +74,9 @@ BLOCKED_DATA_FILES = {
     "zalo_private_chats_vault.json",
     "ccsc_director_vault.json",
     "audit_log.jsonl",
+    "app_state.json",
+    "pg_home_live_state.json",
+    "app_state_live.json",
 }
 
 DEFAULT_PROTECTED_KEYS = {"ccscMonths", "contracts", "users", "salaryT8", "salaryT9", "ccscT8T9", "directorVault", "ccsc_director_vault"}
@@ -55,7 +88,8 @@ ROLE_PROTECTED_KEYS = {
     "STAFF_SYNC": {"ccscMonths", "users", "salaryT8", "salaryT9", "ccscT8T9", "directorVault", "ccsc_director_vault"},
     "GUEST_STAFF": DEFAULT_PROTECTED_KEYS,
 }
-MAX_POST_BODY_BYTES = 25 * 1024 * 1024
+PROTO_KEYS = frozenset({"__proto__", "constructor", "prototype"})
+MAX_POST_BODY_BYTES = 15 * 1024 * 1024  # 15 MB
 
 
 def _verify_pin_value(pin_input: str) -> bool:
@@ -114,11 +148,16 @@ def _append_hash_chained_audit(user: str, action: str, detail: str, extra: dict 
                     if fsize > 0:
                         rf.seek(max(0, fsize - 4096))
                         lines = [ln.strip() for ln in rf.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-                        if lines:
-                            last_obj = json.loads(lines[-1])
-                            prev_hash = last_obj.get("hash", prev_hash)
-            except Exception:
-                pass
+                        for ln in reversed(lines):
+                            try:
+                                last_obj = json.loads(ln)
+                                if isinstance(last_obj, dict) and "hash" in last_obj:
+                                    prev_hash = last_obj["hash"]
+                                    break
+                            except Exception:
+                                continue
+            except Exception as _audit_err:
+                _safe_log(f"[WARN] audit log read error: {_audit_err}")
         ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         raw_chain = f"{prev_hash}|{ts}|{user}|{action}|{detail}"
         cur_hash = hashlib.sha256(raw_chain.encode("utf-8")).hexdigest()
@@ -203,9 +242,19 @@ def _get_cursor_count():
     if isinstance(cursor_data, dict):
         groups = cursor_data.get("groups", {})
         if isinstance(groups, dict):
-            return sum(g.get("seen_count", len(g.get("seen_keys", []))) if isinstance(g, dict) else 0 for g in groups.values())
+            total = 0
+            for g in groups.values():
+                if isinstance(g, dict):
+                    cnt = g.get("seen_count")
+                    if isinstance(cnt, (int, float)):
+                        total += int(cnt)
+                    else:
+                        keys = g.get("seen_keys")
+                        if isinstance(keys, (list, dict, set, tuple)):
+                            total += len(keys)
+            return total
         return len(cursor_data)
-    elif isinstance(cursor_data, list):
+    elif isinstance(cursor_data, (list, tuple, set)):
         return len(cursor_data)
     return 0
 
@@ -221,7 +270,14 @@ def _get_zalo_v6_engine_summary():
     w_sentinel = (health_data.get("window_sentinel") or {}) if isinstance(health_data, dict) else {}
     sec_audit = (health_data.get("security_audit") or {}) if isinstance(health_data, dict) else {}
     benchmarks = ((health_data.get("storage_benchmark") or {}).get("storage_hubs") or {}) if isinstance(health_data, dict) else {}
-    throughputs = {k: (v.get("throughput_mb_s") or 0.0) for k, v in benchmarks.items() if isinstance(v, dict)}
+    throughputs = {}
+    for k, v in benchmarks.items():
+        if isinstance(v, dict):
+            raw_tp = v.get("throughput_mb_s")
+            try:
+                throughputs[k] = float(raw_tp) if raw_tp is not None else 0.0
+            except (ValueError, TypeError):
+                throughputs[k] = 0.0
 
     health_summary = {
         "window_sentinel_status": h_sum.get("window_sentinel_status", "OPERATIONAL_HEALTHY"),
@@ -254,13 +310,26 @@ def _get_zalo_v6_engine_summary():
     # 3. Filenoise Summary
     filenoise_data = _read_json_cached(ZALO_FILENOISE_INDEX_FILE, {})
     f_sum = (filenoise_data.get("format_summary") or {}) if isinstance(filenoise_data, dict) else {}
+
+    def _safe_int_val(val, default=0):
+        try:
+            return int(val) if val is not None else default
+        except (ValueError, TypeError):
+            return default
+
+    def _safe_float_val(val, default=0.0):
+        try:
+            return float(val) if val is not None else default
+        except (ValueError, TypeError):
+            return default
+
     filenoise_summary = {
-        "total_files_decoded": int(filenoise_data.get("total_files_scanned") or 0) if isinstance(filenoise_data, dict) else 0,
-        "total_decoded_mb": round(float(filenoise_data.get("total_decoded_bytes") or 0) / (1024 * 1024), 2) if isinstance(filenoise_data, dict) else 0.0,
+        "total_files_decoded": _safe_int_val(filenoise_data.get("total_files_scanned") if isinstance(filenoise_data, dict) else 0),
+        "total_decoded_mb": round(_safe_float_val(filenoise_data.get("total_decoded_bytes") if isinstance(filenoise_data, dict) else 0) / (1024 * 1024), 2),
         "format_summary": f_sum,
-        "pdf_count": int(f_sum.get("PDF") or 0),
-        "xlsx_count": int(f_sum.get("XLSX") or 0) + int(f_sum.get("XLS") or 0),
-        "docx_count": int(f_sum.get("DOCX") or 0) + int(f_sum.get("DOC") or 0),
+        "pdf_count": _safe_int_val(f_sum.get("PDF")),
+        "xlsx_count": _safe_int_val(f_sum.get("XLSX")) + _safe_int_val(f_sum.get("XLS")),
+        "docx_count": _safe_int_val(f_sum.get("DOCX")) + _safe_int_val(f_sum.get("DOC")),
         "status": filenoise_data.get("status", "SUCCESS") if isinstance(filenoise_data, dict) else "UNKNOWN",
         "timestamp": filenoise_data.get("timestamp") if isinstance(filenoise_data, dict) else None
     }
@@ -311,8 +380,8 @@ def _atomic_write_json(filepath, data):
             f.flush()
             try:
                 os.fsync(f.fileno())
-            except Exception:
-                pass
+            except Exception as _fsync_err:
+                _safe_log(f"[WARN] atomic write fsync note: {_fsync_err}")
         os.replace(tmp_path, filepath)
         try:
             mtime = os.stat(filepath).st_mtime
@@ -337,8 +406,9 @@ def _sync_to_sqlite_wal(action, state_data, patches=None):
             )
             payload_str = json.dumps(patches, ensure_ascii=False) if patches is not None else state_str
 
-            with contextlib.closing(sqlite3.connect(WAL_DB_FILE, timeout=5.0)) as conn:
+            with contextlib.closing(sqlite3.connect(WAL_DB_FILE, timeout=15.0)) as conn:
                 cursor = conn.cursor()
+                cursor.execute("PRAGMA busy_timeout=15000;")
                 cursor.execute("PRAGMA journal_mode=WAL;")
                 cursor.execute("PRAGMA synchronous=NORMAL;")
                 cursor.execute("PRAGMA wal_autocheckpoint=1000;")
@@ -397,7 +467,7 @@ def _sync_to_sqlite_wal(action, state_data, patches=None):
                 )
                 conn.commit()
         except Exception as exc:
-            print(f"[SQLITE WAL SYNC ERROR] {action}: {exc}", file=sys.stderr)
+            _safe_log(f"[SQLITE WAL SYNC ERROR] {action}: {exc}")
 
 
 SENSITIVE_STATE_KEYS = {
@@ -418,33 +488,464 @@ SENSITIVE_STATE_KEYS = {
 }
 
 
-def _filter_sensitive_state(data):
+def _sanitize_proto_keys(data, depth: int = 0):
+    """
+    Làm sạch các key nguy hiểm (__proto__, constructor, prototype) và
+    khóa độ sâu đệ quy depth > 12 để chống RecursionError / Prototype Pollution khi gặp JSON lồng sâu độc hại.
+    """
+    if depth > 12:
+        return None
+    if isinstance(data, dict):
+        cleaned = {}
+        for k, v in data.items():
+            k_str = str(k).strip()
+            if k_str in PROTO_KEYS or k_str.lower() in PROTO_KEYS:
+                continue
+            cleaned[k] = _sanitize_proto_keys(v, depth + 1)
+        return cleaned
+    elif isinstance(data, list):
+        return [_sanitize_proto_keys(item, depth + 1) for item in data]
+    return data
+
+
+def _filter_sensitive_state(data, depth: int = 0):
     """
     Lọc bỏ các trường mật của Bố (như secret_notes, bgd_private_vault nếu có)
     khi client gửi header X-PG-Role khác ADMIN (ví dụ STAFF, GUEST).
+    Khóa độ sâu đệ quy depth > 12 để chống RecursionError.
     """
+    if depth > 12:
+        return None
     if isinstance(data, dict):
         filtered = {}
         for k, v in data.items():
-            k_lower = str(k).lower().strip()
+            k_str = str(k).strip()
+            k_lower = k_str.lower()
+            if k_str in PROTO_KEYS or k_lower in PROTO_KEYS:
+                continue
             if k_lower in SENSITIVE_STATE_KEYS or k_lower.startswith(("secret_", "bgd_private")):
                 continue
-            if isinstance(v, dict):
-                filtered[k] = _filter_sensitive_state(v)
-            elif isinstance(v, list):
-                filtered[k] = [
-                    _filter_sensitive_state(item) if isinstance(item, (dict, list)) else item
-                    for item in v
-                ]
+            if isinstance(v, (dict, list)):
+                filtered[k] = _filter_sensitive_state(v, depth + 1)
             else:
                 filtered[k] = v
         return filtered
     elif isinstance(data, list):
         return [
-            _filter_sensitive_state(item) if isinstance(item, (dict, list)) else item
+            _filter_sensitive_state(item, depth + 1) if isinstance(item, (dict, list)) else item
             for item in data
         ]
     return data
+
+
+def _sanitize_state_for_cloud_deploy(raw_state):
+    """
+    Cô lập 100% dữ liệu trên LIVE_STATE_FILE (data/pg_home_live_state.json dùng cho GitHub Pages / Cloud Deploy):
+    Chỉ giữ Văn Phòng & Xưởng SX, cắt bỏ hoàn toàn CCSC 12 tháng, lợi nhuận BGĐ, lương BLĐ CP-03, tài khoản ADMIN và profit phụ kiện.
+    (Bản đầy đủ của Bố vẫn lưu nguyên vẹn trong APP_STATE_FILE, app_state_live.json và SQLite WAL).
+    """
+    if not isinstance(raw_state, dict):
+        return {}
+    filtered = _filter_sensitive_state(raw_state)
+    clean = dict(filtered) if isinstance(filtered, dict) else {}
+    clean["ccscMonths"] = []
+    for k in (
+        "ccscT8T9",
+        "salaryT8",
+        "salaryT9",
+        "directorVault",
+        "ccsc_director_vault",
+        "director_ccsc_vault",
+        "bankAccounts",
+        "directorPin",
+    ):
+        clean.pop(k, None)
+    if isinstance(clean.get("expenses"), list):
+        clean["expenses"] = [
+            item
+            for item in clean["expenses"]
+            if isinstance(item, dict)
+            and item.get("id") != "CP-03"
+            and "Ban Lãnh Đạo" not in str(item.get("name", ""))
+            and "Ban Lãnh Đạo" not in str(item.get("category", ""))
+        ]
+    if isinstance(clean.get("users"), list):
+        clean["users"] = [
+            u
+            for u in clean["users"]
+            if isinstance(u, dict)
+            and u.get("username") != "giamdoc"
+            and u.get("role") != "ADMIN"
+        ]
+    if isinstance(clean.get("accessories"), list):
+        sanitized_acc = []
+        for acc in clean["accessories"]:
+            if isinstance(acc, dict):
+                acc_copy = dict(acc)
+                acc_copy.pop("profit", None)
+                sanitized_acc.append(acc_copy)
+            else:
+                sanitized_acc.append(acc)
+        clean["accessories"] = sanitized_acc
+    return clean
+
+
+_ZALO_MONITOR_LOCK = threading.Lock()
+_ZALO_MONITOR_MODULE = None
+_ZALO_MONITOR_MTIME = 0.0
+
+
+def _get_fresh_zalo_monitor():
+    """
+    Module Cache & Hot Reload helper an toàn đa luồng.
+    Tự động kiểm tra os.path.getmtime(monitor_path). Khi file trên đĩa thay đổi,
+    tự động gọi importlib.reload(zalo_monitor) để pythonw.exe chạy ngầm dài ngày luôn
+    chạy code quét Zalo mới nhất tức thì mà không kẹt bytecode cũ.
+    """
+    global _ZALO_MONITOR_MODULE, _ZALO_MONITOR_MTIME
+    with _ZALO_MONITOR_LOCK:
+        monitor_path = os.path.join(ROOT_DIR, "monitor_all_phu_gia_groups.py")
+        current_mtime = os.path.getmtime(monitor_path) if os.path.exists(monitor_path) else 0.0
+
+        if _ZALO_MONITOR_MODULE is None:
+            if ROOT_DIR not in sys.path:
+                sys.path.insert(0, ROOT_DIR)
+            import monitor_all_phu_gia_groups as zm
+            _ZALO_MONITOR_MODULE = zm
+            _ZALO_MONITOR_MTIME = current_mtime
+        elif current_mtime > _ZALO_MONITOR_MTIME:
+            try:
+                _ZALO_MONITOR_MODULE = importlib.reload(_ZALO_MONITOR_MODULE)
+                _ZALO_MONITOR_MTIME = current_mtime
+                _safe_log(f"[ZALO MONITOR RELOAD] Đã reload monitor_all_phu_gia_groups.py (mtime={current_mtime})")
+            except Exception as e:
+                _safe_log(f"[WARN] Reload monitor_all_phu_gia_groups thất bại: {e}")
+        return _ZALO_MONITOR_MODULE
+
+
+def _load_current_server_state():
+    """
+    Đọc app_state hiện tại từ candidate files hoặc SQLite WAL (data/pg_home_state_wal.db).
+    """
+    state_data = None
+    candidate_files = [
+        os.path.join(DATA_DIR, "app_state_live.json"),
+        APP_STATE_FILE,
+        LIVE_STATE_FILE,
+        os.path.join(DATA_DIR, "app_state_live.json.bak"),
+        APP_STATE_FILE + ".bak",
+        LIVE_STATE_FILE + ".bak"
+    ]
+    for cf in candidate_files:
+        if os.path.exists(cf):
+            try:
+                loaded = _read_json_cached(cf, None)
+                if loaded and isinstance(loaded, dict) and len(loaded) > 0:
+                    state_data = dict(loaded)
+                    break
+            except Exception:
+                pass
+
+    if not state_data and os.path.exists(WAL_DB_FILE):
+        try:
+            with contextlib.closing(sqlite3.connect(WAL_DB_FILE, timeout=15.0)) as conn:
+                cursor = conn.cursor()
+                cursor.execute("PRAGMA busy_timeout=15000;")
+                try:
+                    cursor.execute("SELECT value FROM kv_store WHERE key = 'app_state' OR key = 'live_state' ORDER BY updated_at DESC LIMIT 1")
+                    row = cursor.fetchone()
+                    if row and row[0]:
+                        parsed_val = json.loads(row[0])
+                        if parsed_val and isinstance(parsed_val, dict) and len(parsed_val) > 0:
+                            state_data = parsed_val
+                except Exception:
+                    pass
+                if not state_data:
+                    try:
+                        cursor.execute("SELECT state_json FROM app_state WHERE id = 1 LIMIT 1")
+                        row = cursor.fetchone()
+                        if row and row[0]:
+                            parsed_val = json.loads(row[0])
+                            if parsed_val and isinstance(parsed_val, dict) and len(parsed_val) > 0:
+                                state_data = parsed_val
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+
+    if not state_data and os.path.exists(BACKUP_DIR):
+        try:
+            backups = sorted([f for f in os.listdir(BACKUP_DIR) if f.startswith("state_") and f.endswith(".json")])
+            if backups:
+                latest_bak = os.path.join(BACKUP_DIR, backups[-1])
+                data = _read_json_cached(latest_bak, None)
+                if data and isinstance(data, dict) and len(data) > 0:
+                    state_data = dict(data)
+        except Exception:
+            pass
+
+    return state_data if isinstance(state_data, dict) else {}
+
+
+def _save_current_server_state(state_data, action="ZALO_ATTENDANCE_SYNC"):
+    """
+    Ghi bền vững app_state vào các file JSON (app_state.json, pg_home_live_state.json, app_state_live.json)
+    và đồng bộ SQLite WAL Mirror.
+    """
+    with _STATE_LOCK:
+        if os.path.exists(LIVE_STATE_FILE):
+            try:
+                shutil.copy2(LIVE_STATE_FILE, LIVE_STATE_FILE + ".bak")
+                shutil.copy2(LIVE_STATE_FILE, os.path.join(DATA_DIR, "app_state_live.json.bak"))
+            except Exception:
+                pass
+        if os.path.exists(APP_STATE_FILE):
+            try:
+                shutil.copy2(APP_STATE_FILE, APP_STATE_FILE + ".bak")
+            except Exception:
+                pass
+
+        _atomic_write_json(APP_STATE_FILE, state_data)
+        _atomic_write_json(LIVE_STATE_FILE, _sanitize_state_for_cloud_deploy(state_data))
+        _atomic_write_json(os.path.join(DATA_DIR, "app_state_live.json"), state_data)
+
+        _sync_to_sqlite_wal(action, state_data)
+
+
+def _sync_zalo_payload_into_server_state(att_payload):
+    """
+    Đồng bộ dữ liệu chấm công từ Zalo payload vào state["timesheets"]["11"] của server:
+    - Xưởng 7 người: hc, ot (độ dài 30 ngày), hc_tot, ot_tot.
+    - Văn phòng 2 người: days (độ dài 30 ngày), totalHC.
+    - current_day = int(att_payload.get("current_day") or datetime.now().day).
+    - Xóa sạch các ô ngày tương lai > current_day (gán "").
+    - Đặc biệt: Lê Văn Thoan x_4_11 nếu hc_tot == 0 thì xóa sạch 30 ô "".
+    - Gắn cờ state["attSchemaVersion"] = "attSchemaV3_20261116".
+    - Lưu bền vững qua _save_current_server_state (ghi app_state.json, pg_home_live_state.json, WAL).
+    """
+    if not isinstance(att_payload, dict):
+        return None
+
+    current_day = 10
+    try:
+        raw_cd = att_payload.get("current_day")
+        if raw_cd is not None:
+            current_day = int(raw_cd)
+        else:
+            current_day = datetime.now().day
+    except Exception:
+        current_day = datetime.now().day
+    current_day = max(1, min(30, current_day))
+
+    state = _load_current_server_state()
+    if not isinstance(state, dict):
+        state = {}
+
+    timesheets = state.setdefault("timesheets", {})
+    if not isinstance(timesheets, dict):
+        timesheets = {}
+        state["timesheets"] = timesheets
+
+    ts11 = timesheets.setdefault("11", {})
+    if not isinstance(ts11, dict):
+        ts11 = {}
+        timesheets["11"] = ts11
+
+    ts11["month"] = 11
+
+    # 1. Đồng bộ XƯỞNG (7 người)
+    att_xuong = att_payload.get("xuong")
+    if isinstance(att_xuong, list):
+        target_xuong = ts11.setdefault("xuong", [])
+        if not isinstance(target_xuong, list):
+            target_xuong = []
+            ts11["xuong"] = target_xuong
+
+        for ax in att_xuong:
+            if not isinstance(ax, dict):
+                continue
+            ax_id = ax.get("id")
+            if not ax_id:
+                continue
+
+            target_w = next((w for w in target_xuong if isinstance(w, dict) and w.get("id") == ax_id), None)
+            if not target_w:
+                target_w = {
+                    "id": ax_id,
+                    "code": ax.get("code", ""),
+                    "name": ax.get("name", ""),
+                    "role": ax.get("role", ""),
+                    "dept": "Xưởng"
+                }
+                target_xuong.append(target_w)
+
+            hc_list = [""] * 30
+            ot_list = [""] * 30
+
+            ax_hc = ax.get("hc", {})
+            ax_ot = ax.get("ot", {})
+
+            for d in range(1, current_day + 1):
+                d_str = str(d)
+                # Xử lý HC
+                val_hc = ""
+                if isinstance(ax_hc, dict):
+                    val_hc = ax_hc.get(d_str, ax_hc.get(d, ""))
+                elif isinstance(ax_hc, list) and d - 1 < len(ax_hc):
+                    val_hc = ax_hc[d - 1]
+
+                if val_hc in (1, 1.0, "1", "1.0"):
+                    hc_list[d - 1] = 1
+                elif val_hc in (0.5, "0.5"):
+                    hc_list[d - 1] = 0.5
+                else:
+                    hc_list[d - 1] = ""
+
+                # Xử lý OT
+                val_ot = ""
+                if isinstance(ax_ot, dict):
+                    val_ot = ax_ot.get(d_str, ax_ot.get(d, ""))
+                elif isinstance(ax_ot, list) and d - 1 < len(ax_ot):
+                    val_ot = ax_ot[d - 1]
+
+                if val_ot not in ("", None):
+                    try:
+                        n = float(val_ot)
+                        if n > 0:
+                            ot_list[d - 1] = int(n) if n.is_integer() else n
+                        else:
+                            ot_list[d - 1] = ""
+                    except (ValueError, TypeError):
+                        ot_list[d - 1] = ""
+                else:
+                    ot_list[d - 1] = ""
+
+            for d in range(current_day + 1, 31):
+                hc_list[d - 1] = ""
+                ot_list[d - 1] = ""
+
+            hc_tot = round(sum(1.0 if v == 1 else (0.5 if v == 0.5 else 0.0) for v in hc_list[:current_day]), 1)
+            ot_tot = round(sum(float(v) for v in ot_list[:current_day] if isinstance(v, (int, float))), 1)
+
+            # Riêng Lê Văn Thoan (x_4_11) nếu hc_tot == 0 thì xóa sạch 30 ô ""
+            if ax_id == "x_4_11" and hc_tot == 0:
+                hc_list = [""] * 30
+                ot_list = [""] * 30
+                hc_tot = 0
+                ot_tot = 0
+
+            target_w["hc"] = hc_list
+            target_w["ot"] = ot_list
+            target_w["hc_tot"] = int(hc_tot) if float(hc_tot).is_integer() else hc_tot
+            target_w["ot_tot"] = int(ot_tot) if float(ot_tot).is_integer() else ot_tot
+
+    # 2. Đồng bộ VĂN PHÒNG (2 người)
+    att_vp = att_payload.get("vp")
+    if isinstance(att_vp, list):
+        target_vp = ts11.setdefault("vp", [])
+        if not isinstance(target_vp, list):
+            target_vp = []
+            ts11["vp"] = target_vp
+
+        for av in att_vp:
+            if not isinstance(av, dict):
+                continue
+            av_id = av.get("id")
+            if not av_id:
+                continue
+
+            target_v = next((v for v in target_vp if isinstance(v, dict) and v.get("id") == av_id), None)
+            if not target_v:
+                target_v = {
+                    "id": av_id,
+                    "name": av.get("name", ""),
+                    "role": av.get("role", ""),
+                    "dept": "Văn phòng"
+                }
+                target_vp.append(target_v)
+
+            days_list = [""] * 30
+            av_days = av.get("days", {})
+
+            for d in range(1, current_day + 1):
+                d_str = str(d)
+                val_d = ""
+                if isinstance(av_days, dict):
+                    val_d = av_days.get(d_str, av_days.get(d, ""))
+                elif isinstance(av_days, list) and d - 1 < len(av_days):
+                    val_d = av_days[d - 1]
+
+                if val_d in (1, 1.0, "1", "1.0"):
+                    days_list[d - 1] = 1
+                elif val_d in (0.5, "0.5"):
+                    days_list[d - 1] = 0.5
+                else:
+                    days_list[d - 1] = ""
+
+            for d in range(current_day + 1, 31):
+                days_list[d - 1] = ""
+
+            total_hc = round(sum(1.0 if v == 1 else (0.5 if v == 0.5 else 0.0) for v in days_list[:current_day]), 1)
+            target_v["days"] = days_list
+            target_v["totalHC"] = int(total_hc) if float(total_hc).is_integer() else total_hc
+
+    state["attSchemaVersion"] = "attSchemaV3_20261116"
+    state["updatedAt"] = datetime.now().isoformat()
+    ts11["lastSyncedAt"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    ts11["current_day"] = current_day
+
+    _save_current_server_state(state, action="ZALO_LIVE_ATTENDANCE_SYNC")
+    return state
+
+
+def _run_zm_scan_attendance(zm, custom_overrides=None):
+    """
+    Thực thi quét chấm công tươi từ monitor module.
+    Bảo vệ chống lỗi chữ ký giữa các bản:
+    - Nếu có custom_overrides, lưu bền vững vào đĩa trước.
+    - Thử gọi zm.scan_live_zalo_attendance(custom_overrides=custom_overrides).
+    - Nếu TypeError, gọi zm.scan_live_zalo_attendance({}, [], scan_time).
+    - Fallback: gọi zm.execute_scan(trigger_source="ATTENDANCE_REALTIME_SYNC").
+    """
+    if custom_overrides and hasattr(zm, "ZALO_LIVE_ATTENDANCE_FILE"):
+        try:
+            att_fp = getattr(zm, "ZALO_LIVE_ATTENDANCE_FILE", ZALO_LIVE_ATTENDANCE_FILE)
+            existing = _read_json_cached(att_fp, {})
+            if not isinstance(existing, dict):
+                existing = {}
+            ov = existing.setdefault("custom_overrides", {})
+            if isinstance(ov, dict):
+                ov.update(custom_overrides)
+            _atomic_write_json(att_fp, existing)
+        except Exception as e:
+            _safe_log(f"[WARN] Lỗi ghi custom_overrides: {e}")
+
+    att_payload = None
+    if hasattr(zm, "scan_live_zalo_attendance"):
+        try:
+            att_payload = zm.scan_live_zalo_attendance(custom_overrides=custom_overrides)
+        except TypeError:
+            try:
+                now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                att_payload = zm.scan_live_zalo_attendance({}, [], now_str)
+            except Exception as e:
+                _safe_log(f"[WARN] zm.scan_live_zalo_attendance error: {e}")
+        except Exception as e:
+            _safe_log(f"[WARN] zm.scan_live_zalo_attendance error: {e}")
+
+    if not att_payload and hasattr(zm, "execute_scan"):
+        try:
+            zm.execute_scan(trigger_source="ATTENDANCE_REALTIME_SYNC")
+            _ZALO_JSON_CACHE.pop(ZALO_LIVE_ATTENDANCE_FILE, None)
+            att_payload = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, None)
+        except Exception as e:
+            _safe_log(f"[WARN] zm.execute_scan error: {e}")
+
+    if not att_payload:
+        _ZALO_JSON_CACHE.pop(ZALO_LIVE_ATTENDANCE_FILE, None)
+        att_payload = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
+
+    return att_payload
 
 
 class PGHomeRequestHandler(SimpleHTTPRequestHandler):
@@ -454,6 +955,26 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         # Vô hiệu hóa ghi stderr mặc định để chạy ngầm 100% dưới pythonw.exe / WMI Detached mà không bao giờ lỗi Descriptor
         pass
+
+    def handle_one_request(self):
+        try:
+            super().handle_one_request()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            self.close_connection = True
+        except Exception as exc:
+            _safe_log(f"[HTTP HANDLER ERROR] {exc}")
+            self.close_connection = True
+
+    def list_directory(self, path):
+        # Vô hiệu hóa duyệt thư mục để chống lộ cấu trúc tệp tin nội bộ
+        self.send_response(403)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.end_headers()
+        try:
+            self.wfile.write(json.dumps({"status": "forbidden", "message": "Directory listing is disabled."}).encode("utf-8"))
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
+        return None
 
     def _is_loopback(self):
         client_ip = (self.client_address[0] if self.client_address else "")
@@ -478,21 +999,30 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
         return "GUEST_STAFF"
 
     def _read_body_bounded(self, max_bytes: int = MAX_POST_BODY_BYTES):
-        length = int(self.headers.get("Content-Length", "0") or "0")
+        try:
+            length = int(self.headers.get("Content-Length", "0") or "0")
+        except ValueError:
+            length = 0
         if length < 0:
             return b""
         if length > max_bytes:
             raise ValueError(f"PAYLOAD_TOO_LARGE:{length}")
-        return self.rfile.read(length) if length > 0 else b""
+        try:
+            return self.rfile.read(length) if length > 0 else b""
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, OSError):
+            return b""
 
     def _get_allowed_cors_origin(self):
-        origin = (self.headers.get("Origin") or "").strip()
+        raw_origin = (self.headers.get("Origin") or "").strip()
+        origin = raw_origin.splitlines()[0].strip() if raw_origin else ""
         if not origin:
             return "http://127.0.0.1:8080"
         ol = origin.lower()
         if (
             ol.startswith("http://localhost:")
+            or ol.startswith("https://localhost:")
             or ol.startswith("http://127.0.0.1:")
+            or ol.startswith("https://127.0.0.1:")
             or ol == "https://nghiagurunv-prog.github.io"
             or ol.endswith(".vercel.app")
         ):
@@ -531,13 +1061,28 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         clean_path = unquote(path.split("?", 1)[0].split("#", 1)[0])
-        if clean_path.startswith("/data/"):
-            rel = clean_path[len("/data/"):]
+        clean_lower = clean_path.lower().replace("\\", "/")
+        base_name = os.path.basename(clean_lower)
+
+        # Chặn tuyệt đối tải mã nguồn Python, bytecode, file cấu hình ẩn và cache
+        if (
+            base_name.endswith((".py", ".pyc", ".pyo", ".pyd"))
+            or base_name.startswith(".")
+            or "/__pycache__" in clean_lower
+            or clean_lower.endswith("/__pycache__")
+            or ".." in clean_lower.split("/")
+        ):
+            return os.path.join(WEB_DIR, "blocked_path")
+
+        if clean_lower == "/data" or clean_lower.startswith("/data/"):
+            rel = clean_path[len("/data/"):] if clean_lower.startswith("/data/") else ""
             rel = os.path.normpath(rel).lstrip("\\/")
             rel_lower = rel.lower().replace("\\", "/")
             base_lower = os.path.basename(rel_lower)
             if (
-                ".." in rel
+                not rel
+                or rel == "."
+                or ".." in rel
                 or rel_lower.startswith("backups/")
                 or rel_lower == "backups"
                 or base_lower in BLOCKED_DATA_FILES
@@ -546,36 +1091,36 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             ):
                 return os.path.join(WEB_DIR, "blocked_path")
             return os.path.join(DATA_DIR, rel)
-        if clean_path.startswith("/chung_tu/"):
-            rel = clean_path[len("/chung_tu/"):]
+        if clean_lower == "/chung_tu" or clean_lower.startswith("/chung_tu/"):
+            rel = clean_path[len("/chung_tu/"):] if clean_lower.startswith("/chung_tu/") else ""
             rel = os.path.normpath(rel).lstrip("\\/")
-            if ".." in rel:
+            if not rel or rel == "." or ".." in rel:
                 return os.path.join(WEB_DIR, "blocked_path")
             return os.path.join(CHUNG_TU_DIR, rel)
-        if clean_path.startswith("/web_app/"):
-            rel = clean_path[len("/web_app/"):]
+        if clean_lower == "/web_app" or clean_lower.startswith("/web_app/"):
+            rel = clean_path[len("/web_app/"):] if clean_lower.startswith("/web_app/") else ""
             rel = os.path.normpath(rel).lstrip("\\/")
-            if ".." in rel or rel.lower().endswith("server.py"):
+            if not rel or rel == "." or ".." in rel or rel.lower().endswith((".py", ".pyc", ".pyo", ".pyd")):
                 return os.path.join(WEB_DIR, "blocked_path")
             return os.path.join(WEB_DIR, rel)
-        if clean_path.startswith("/local_admin_vault/"):
+        if clean_lower == "/local_admin_vault" or clean_lower.startswith("/local_admin_vault/"):
             if not self._is_loopback():
                 return os.path.join(WEB_DIR, "blocked_path")
-            rel = clean_path[len("/local_admin_vault/"):]
+            rel = clean_path[len("/local_admin_vault/"):] if clean_lower.startswith("/local_admin_vault/") else ""
             rel = os.path.normpath(rel).lstrip("\\/")
-            if ".." in rel:
+            if not rel or rel == "." or ".." in rel:
                 return os.path.join(WEB_DIR, "blocked_path")
             local_vault_dir = os.path.join(os.path.dirname(DATA_DIR), "local_admin_vault")
             vault_candidate = os.path.join(local_vault_dir, rel)
             if os.path.exists(vault_candidate):
                 return vault_candidate
             return os.path.join(WEB_DIR, rel)
-        if clean_path.startswith("/modules/") and self._is_loopback():
-            referer = self.headers.get("Referer", "")
+        if clean_lower.startswith("/modules/") and self._is_loopback():
+            referer = self.headers.get("Referer", "") if hasattr(self, "headers") and self.headers else ""
             is_deploy_referer = any(k in referer for k in ("/deploy", "/vp-xuong", "/web_app/", "edition=deploy"))
             if not is_deploy_referer:
                 rel = os.path.normpath(clean_path[len("/modules/"):]).lstrip("\\/")
-                if ".." not in rel:
+                if rel and rel != "." and ".." not in rel:
                     local_vault_mods = os.path.join(os.path.dirname(DATA_DIR), "local_admin_vault", "modules", rel)
                     if os.path.exists(local_vault_mods):
                         return local_vault_mods
@@ -583,15 +1128,27 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         clean_path = unquote(self.path.split("?", 1)[0])
+        clean_lower = clean_path.lower().replace("\\", "/")
         local_vault_dir = os.path.join(os.path.dirname(DATA_DIR), "local_admin_vault")
 
+        # Chặn truy cập trực tiếp mã nguồn server và file thực thi
+        if clean_lower in ("/server.py", "/web_app/server.py") or clean_lower.endswith((".py", ".pyc", ".pyo", ".pyd")):
+            self.send_response(403)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"status": "forbidden", "message": "Direct source code access is forbidden."}).encode("utf-8"))
+            return
+
         # Chốt chặn bảo mật tài nguyên nhạy cảm /data/* (trả về 403 thay vì 404 hay lộ file)
-        if clean_path.startswith("/data/"):
-            rel = os.path.normpath(clean_path[len("/data/"):]).lstrip("\\/")
+        if clean_lower == "/data" or clean_lower.startswith("/data/"):
+            rel = os.path.normpath(clean_path[len("/data/"):]) if clean_lower.startswith("/data/") else ""
+            rel = rel.lstrip("\\/")
             rel_lower = rel.lower().replace("\\", "/")
             base_lower = os.path.basename(rel_lower)
             if (
-                ".." in rel
+                not rel
+                or rel == "."
+                or ".." in rel
                 or rel_lower.startswith("backups/")
                 or rel_lower == "backups"
                 or base_lower in BLOCKED_DATA_FILES
@@ -624,8 +1181,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         parts = [p.strip('"') for p in line.split('","')]
                         if parts and any(k in parts[0].lower() for k in ("mkt",)):
                             mkt_procs.append({"name": parts[0], "pid": parts[1] if len(parts) > 1 else ""})
-            except Exception:
-                pass
+            except Exception as _mkt_err:
+                _safe_log(f"[WARN] mkt tasklist probe error: {_mkt_err}")
             payload = {
                 "status": "ok",
                 "threads_run": 1,
@@ -643,18 +1200,21 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             return
 
         # --- PHỤC VỤ BẢN NỘI BỘ MÁY TÍNH GIÁM ĐỐC & CCSC (CHỈ 127.0.0.1 / ::1) ---
-        if clean_path in (
-            "/api/local-ccsc-vault",
-            "/local_admin_vault/ccsc_director_vault.json",
-            "/ccsc_director_vault.json",
-            "/local-admin-assets/director_app_full.js",
-            "/director_app_full.js",
-            "/local_admin_vault/director_app_full.js",
-            "/admin",
-            "/ccsc",
-            "/director",
-            "/local_admin_vault/director_ccsc_full.html",
-        ) or clean_path.startswith("/local_admin_vault/"):
+        if (
+            clean_lower in (
+                "/api/local-ccsc-vault",
+                "/local_admin_vault/ccsc_director_vault.json",
+                "/ccsc_director_vault.json",
+                "/local-admin-assets/director_app_full.js",
+                "/director_app_full.js",
+                "/local_admin_vault/director_app_full.js",
+                "/admin",
+                "/ccsc",
+                "/director",
+                "/local_admin_vault/director_ccsc_full.html",
+            )
+            or clean_lower.startswith("/local_admin_vault/")
+        ):
             if not self._is_loopback():
                 self.send_response(403)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -726,7 +1286,7 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     self.wfile.write(df.read())
                 return
 
-        if clean_path in ("/api/load-state", "/api/live-state"):
+        if clean_path in ("/api/load-state", "/api/live-state", "/api/state"):
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
@@ -756,8 +1316,9 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             # Tự động thử đọc từ bảng kv_store hoặc app_state trong SQLite WAL nếu file bị lỗi hoặc rỗng
             if not state_data and os.path.exists(WAL_DB_FILE):
                 try:
-                    with sqlite3.connect(WAL_DB_FILE, timeout=3.0) as conn:
+                    with sqlite3.connect(WAL_DB_FILE, timeout=15.0) as conn:
                         cursor = conn.cursor()
+                        cursor.execute("PRAGMA busy_timeout=15000;")
                         try:
                             cursor.execute("SELECT value FROM kv_store WHERE key = 'app_state' OR key = 'live_state' ORDER BY updated_at DESC LIMIT 1")
                             row = cursor.fetchone()
@@ -831,7 +1392,9 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             monitor_state = _read_json_cached(ZALO_STATE_FILE, {"groups": {}, "engine": "Stealth_v4.0_Delta_Ultra"})
             inbox = _read_json_cached(ZALO_INBOX_FILE, [])
             telemetry = _read_json_cached(ZALO_TELEMETRY_FILE, [])
-            pending_count = sum(1 for x in inbox if x.get("review_status") == "PENDING_DIRECTOR_REVIEW")
+            if not isinstance(inbox, list):
+                inbox = []
+            pending_count = sum(1 for x in inbox if isinstance(x, dict) and x.get("review_status") == "PENDING_DIRECTOR_REVIEW")
             cursor_count = _get_cursor_count()
             v6_summary = _get_zalo_v6_engine_summary()
             resp = {
@@ -855,16 +1418,59 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
         if clean_path == "/api/zalo-live-attendance":
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
             self.end_headers()
-            att_data = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, None)
-            if not att_data or not isinstance(att_data, dict) or not att_data.get("xuong"):
+
+            zm = _get_fresh_zalo_monitor()
+            now_day = datetime.now().day
+            need_refresh = False
+
+            if not os.path.exists(ZALO_LIVE_ATTENDANCE_FILE):
+                need_refresh = True
+            else:
                 try:
-                    import monitor_all_phu_gia_groups as zalo_monitor
-                    zalo_monitor.execute_scan(trigger_source="ATTENDANCE_ON_DEMAND")
-                    att_data = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
+                    file_age = time.time() - os.path.getmtime(ZALO_LIVE_ATTENDANCE_FILE)
+                    if file_age > 15.0:
+                        need_refresh = True
+                except Exception:
+                    need_refresh = True
+
+            att_data = None
+            if not need_refresh:
+                att_data = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, None)
+                if not att_data or not isinstance(att_data, dict) or not att_data.get("xuong"):
+                    need_refresh = True
+                elif att_data.get("current_day") != now_day:
+                    need_refresh = True
+
+            if need_refresh:
+                try:
+                    att_data = _run_zm_scan_attendance(zm)
                 except Exception as exc:
-                    att_data = {"status": "error", "message": str(exc)}
+                    _safe_log(f"[WARN] zalo live attendance scan error: {exc}")
+                    if not att_data:
+                        att_data = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {"status": "error", "message": str(exc)})
+
+            if not att_data:
+                att_data = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
+
             self.wfile.write(json.dumps(att_data, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if clean_path in ("/api/zalo-sync-attendance", "/api/zalo-sync"):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.end_headers()
+            try:
+                zm = _get_fresh_zalo_monitor()
+                existing = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
+                merged_overrides = existing.get("custom_overrides", {}) if isinstance(existing, dict) else {}
+                att_payload = _run_zm_scan_attendance(zm, custom_overrides=merged_overrides)
+                _sync_zalo_payload_into_server_state(att_payload)
+                self.wfile.write(json.dumps(att_payload, ensure_ascii=False).encode("utf-8"))
+            except Exception as exc:
+                self.wfile.write(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False).encode("utf-8"))
             return
 
         if clean_path == "/api/zalo-v6-intel":
@@ -962,8 +1568,11 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     "benchmark": crdt_bench.get("benchmark_metrics", {}),
                     "brand": "PG HOME LUXURY - Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh"
                 }, ensure_ascii=False)
-                self.wfile.write(f"event: crdt_sync\ndata: {event_payload}\n\n".encode("utf-8"))
-                self.wfile.flush()
+                try:
+                    self.wfile.write(f"event: crdt_sync\ndata: {event_payload}\n\n".encode("utf-8"))
+                    self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                    self.close_connection = True
                 return
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -1052,17 +1661,19 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             content_len = int(self.headers.get("Content-Length", "0") or "0")
         except ValueError:
             content_len = 0
-        if content_len > MAX_POST_BODY_BYTES:
+        if content_len < 0 or content_len > MAX_POST_BODY_BYTES:
             self.send_response(413)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
-            self.wfile.write(json.dumps({"status": "payload_too_large", "max_bytes": MAX_POST_BODY_BYTES}).encode("utf-8"))
+            self.wfile.write(json.dumps({"status": "payload_too_large", "max_bytes": MAX_POST_BODY_BYTES, "message": "Payload quá lớn hoặc Content-Length không hợp lệ."}).encode("utf-8"))
             return
 
         if clean_path == "/api/verify-director-pin":
             try:
                 raw_body = self._read_body_bounded()
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
                 pin_val = str(payload.get("pin") or payload.get("director_pin") or self.headers.get("X-Director-PIN") or "")
                 if not _verify_pin_value(pin_val):
                     self.send_response(403)
@@ -1084,9 +1695,10 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_path == "/api/auth-sign-session":
             try:
-                length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(length) if length > 0 else b""
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                raw_body = self._read_body_bounded()
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
                 u_name = str(payload.get("username") or "giamdoc")
                 u_role = str(payload.get("role") or ("ADMIN" if self._is_loopback() else "STAFF")).upper()
                 if u_role == "ADMIN" and not self._is_loopback():
@@ -1109,7 +1721,7 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({"status": "error", "message": str(exc)}).encode("utf-8"))
             return
 
-        if clean_path == "/api/save-state":
+        if clean_path in ("/api/save-state", "/api/state"):
             try:
                 if req_role in ("PENDING", "LOCKED", "REJECTED", "GUEST_STAFF") or not req_role:
                     self.send_response(403)
@@ -1119,10 +1731,11 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     return
 
                 raw_body = self._read_body_bounded()
-                parsed = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                parsed = _safe_json_loads(raw_body, {})
+                parsed = _sanitize_proto_keys(parsed)
                 state_data = parsed.get("state") if (isinstance(parsed, dict) and isinstance(parsed.get("state"), dict)) else parsed
 
-                if not state_data or (isinstance(state_data, dict) and len(state_data) == 0):
+                if not isinstance(state_data, dict) or len(state_data) == 0:
                     self.send_response(400)
                     self.send_header("Content-Type", "application/json; charset=utf-8")
                     self.end_headers()
@@ -1172,12 +1785,12 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                             pass
 
                     _atomic_write_json(APP_STATE_FILE, state_data)
-                    _atomic_write_json(LIVE_STATE_FILE, state_data)
+                    _atomic_write_json(LIVE_STATE_FILE, _sanitize_state_for_cloud_deploy(state_data))
                     _atomic_write_json(os.path.join(DATA_DIR, "app_state_live.json"), state_data)
 
                     today_str = datetime.now().strftime("%Y-%m-%d")
                     backup_path = os.path.join(BACKUP_DIR, f"state_{today_str}.json")
-                    shutil.copy2(LIVE_STATE_FILE, backup_path)
+                    shutil.copy2(APP_STATE_FILE, backup_path)
 
                     all_backups = sorted(
                         [f for f in os.listdir(BACKUP_DIR) if f.startswith("state_") and f.endswith(".json")]
@@ -1223,18 +1836,20 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     return
 
                 raw_body = self._read_body_bounded()
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                payload = _safe_json_loads(raw_body, {})
+                payload = _sanitize_proto_keys(payload)
+                if not isinstance(payload, dict):
+                    payload = {}
 
                 patches = {}
                 updated_at = None
 
-                if isinstance(payload, dict):
-                    if "patches" in payload and isinstance(payload["patches"], dict):
-                        patches = payload["patches"]
-                        updated_at = payload.get("updatedAt")
-                    else:
-                        patches = dict(payload)
-                        updated_at = patches.pop("updatedAt", None)
+                if "patches" in payload and isinstance(payload["patches"], dict):
+                    patches = payload["patches"]
+                    updated_at = payload.get("updatedAt")
+                else:
+                    patches = dict(payload)
+                    updated_at = patches.pop("updatedAt", None)
 
                 # Chốt chặn #28: Đóng băng kỳ kế toán lịch sử T1-T10/2026 (Period Freeze Lock - SHA-256 PIN check)
                 target_period = str(payload.get("period") or patches.get("activeMonth") or "")
@@ -1268,7 +1883,7 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     protected_keys = set() if req_role == "ADMIN" else ROLE_PROTECTED_KEYS.get(req_role, DEFAULT_PROTECTED_KEYS)
                     # 2. Cập nhật đúng các key trong patches (tuân thủ Field-Level ACL)
                     for k, v in patches.items():
-                        if k in protected_keys or k in ("__proto__", "constructor", "prototype"):
+                        if k in protected_keys or k in PROTO_KEYS or str(k).lower() in PROTO_KEYS:
                             continue
                         current_state[k] = v
 
@@ -1298,7 +1913,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
                     # 3. Ghi nguyên tử vào data/app_state.json và làm mới RAM cache
                     _atomic_write_json(APP_STATE_FILE, current_state)
-                    _atomic_write_json(LIVE_STATE_FILE, current_state)
+                    _atomic_write_json(LIVE_STATE_FILE, _sanitize_state_for_cloud_deploy(current_state))
+                    _atomic_write_json(os.path.join(DATA_DIR, "app_state_live.json"), current_state)
 
                     # 4. Tự động đồng bộ và ghi log vào SQLite WAL Mirror
                     _sync_to_sqlite_wal("PATCH_STATE", current_state, patches=patches)
@@ -1324,15 +1940,20 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_path == "/api/zalo-trigger-scan":
             try:
-                import monitor_all_phu_gia_groups as zalo_monitor
+                zalo_monitor = _get_fresh_zalo_monitor()
                 scan_res = zalo_monitor.execute_scan(trigger_source="MANUAL_INSTANT_SCAN")
                 monitor_state = _read_json_cached(ZALO_STATE_FILE, {})
                 inbox = _read_json_cached(ZALO_INBOX_FILE, [])
+                if not isinstance(inbox, list):
+                    inbox = []
                 telemetry = _read_json_cached(ZALO_TELEMETRY_FILE, [])
-                pending_count = sum(1 for x in inbox if x.get("review_status") == "PENDING_DIRECTOR_REVIEW")
+                if not isinstance(telemetry, list):
+                    telemetry = []
+                pending_count = sum(1 for x in inbox if isinstance(x, dict) and x.get("review_status") == "PENDING_DIRECTOR_REVIEW")
 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
                 self.end_headers()
                 self.wfile.write(
                     json.dumps(
@@ -1350,22 +1971,28 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             except Exception as exc:
                 self.send_response(500)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
                 self.end_headers()
                 self.wfile.write(json.dumps({"status": "error", "message": str(exc)}).encode("utf-8"))
             return
 
-        if clean_path == "/api/zalo-sync-attendance":
+        if clean_path in ("/api/zalo-sync-attendance", "/api/zalo-sync"):
             try:
-                length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(length) if length > 0 else b""
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                raw_body = self._read_body_bounded()
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
 
-                import monitor_all_phu_gia_groups as zalo_monitor
+                zm = _get_fresh_zalo_monitor()
+                existing = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
+                if not isinstance(existing, dict):
+                    existing = {}
+                ov = existing.setdefault("custom_overrides", {})
+                if not isinstance(ov, dict):
+                    ov = {}
+                    existing["custom_overrides"] = ov
+
                 if payload.get("override_staff_id"):
-                    existing = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
-                    if not isinstance(existing, dict):
-                        existing = {}
-                    ov = existing.setdefault("custom_overrides", {})
                     sid = str(payload["override_staff_id"])
                     ov.setdefault(sid, {})
                     if "hc" in payload and isinstance(payload["hc"], dict):
@@ -1374,28 +2001,31 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         ov[sid].setdefault("ot", {}).update({k: v for k, v in payload["ot"].items() if str(k).isdigit() and 1 <= int(k) <= 31})
                     if "days" in payload and isinstance(payload["days"], dict):
                         ov[sid].setdefault("days", {}).update({k: v for k, v in payload["days"].items() if str(k).isdigit() and 1 <= int(k) <= 31})
-                    zalo_monitor.save_json(ZALO_LIVE_ATTENDANCE_FILE, existing)
+                    _atomic_write_json(ZALO_LIVE_ATTENDANCE_FILE, existing)
 
-                zalo_monitor.execute_scan(trigger_source="ATTENDANCE_REALTIME_SYNC")
-                _ZALO_JSON_CACHE.pop(ZALO_LIVE_ATTENDANCE_FILE, None)
-                att_data = _read_json_cached(ZALO_LIVE_ATTENDANCE_FILE, {})
+                merged_overrides = dict(ov)
+                att_payload = _run_zm_scan_attendance(zm, custom_overrides=merged_overrides)
+                _sync_zalo_payload_into_server_state(att_payload)
 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
                 self.end_headers()
-                self.wfile.write(json.dumps(att_data, ensure_ascii=False).encode("utf-8"))
+                self.wfile.write(json.dumps(att_payload, ensure_ascii=False).encode("utf-8"))
             except Exception as exc:
                 self.send_response(500)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
                 self.end_headers()
                 self.wfile.write(json.dumps({"status": "error", "message": str(exc)}).encode("utf-8"))
             return
 
         if clean_path == "/api/zalo-approve-item":
             try:
-                length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(length)
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                raw_body = self._read_body_bounded()
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
                 director_pin = str(payload.get("director_pin") or payload.get("pin") or self.headers.get("X-Director-PIN") or "")
                 if req_role != "ADMIN" and not _verify_pin_value(director_pin):
                     self.send_response(403)
@@ -1418,9 +2048,11 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
                 with _STATE_LOCK:
                     inbox = _read_json_cached(ZALO_INBOX_FILE, [])
+                    if not isinstance(inbox, list):
+                        inbox = []
                     matched_item = None
                     for item in inbox:
-                        if item.get("id") == item_id:
+                        if isinstance(item, dict) and item.get("id") == item_id:
                             item["review_status"] = new_status
                             item["approved_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                             item["approved_by"] = "Giám Đốc Nguyễn Viết Nghĩa"
@@ -1438,7 +2070,7 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         detail=f"Duyệt chứng từ Zalo [{matched_item.get('id')}] nhóm {matched_item.get('group_name')} (SHA-256: {matched_item.get('sha256')})",
                     )
 
-                pending_count = sum(1 for x in inbox if x.get("review_status") == "PENDING_DIRECTOR_REVIEW")
+                pending_count = sum(1 for x in inbox if isinstance(x, dict) and x.get("review_status") == "PENDING_DIRECTOR_REVIEW")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.end_headers()
@@ -1462,13 +2094,14 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_path in ("/api/audit-log", "/api/save-audit-log"):
             try:
-                length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(length)
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                raw_body = self._read_body_bounded()
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
                 entry = _append_hash_chained_audit(
-                    user=payload.get("user") or payload.get("actor") or "Giám Đốc",
-                    action=payload.get("action") or "SYSTEM_EVENT",
-                    detail=payload.get("detail") or payload.get("target") or "",
+                    user=str(payload.get("user") or payload.get("actor") or "Giám Đốc"),
+                    action=str(payload.get("action") or "SYSTEM_EVENT"),
+                    detail=str(payload.get("detail") or payload.get("target") or ""),
                     extra={k: v for k, v in payload.items() if k not in ("user", "action", "detail")},
                 )
                 self.send_response(200)
@@ -1484,11 +2117,15 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_path == "/api/ask":
             try:
-                length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(length)
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
-                query_str = payload.get("query") or payload.get("q") or "Tổng hợp công nợ Lam Giang, Quốc Tâm, ALD"
-                top_k = int(payload.get("top_k", 5))
+                raw_body = self._read_body_bounded()
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
+                query_str = str(payload.get("query") or payload.get("q") or "Tổng hợp công nợ Lam Giang, Quốc Tâm, ALD")
+                try:
+                    top_k = max(1, min(50, int(payload.get("top_k", 5))))
+                except (ValueError, TypeError):
+                    top_k = 5
                 sys.path.insert(0, ROOT_DIR)
                 from tools import zalo_hybrid_rag_engine
                 res = zalo_hybrid_rag_engine.api_ask_handler(query_str, top_k=top_k)
@@ -1505,9 +2142,10 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_path in ("/api/crdt-push", "/api/crdt-patch"):
             try:
-                length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(length)
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                raw_body = self._read_body_bounded()
+                payload = _safe_json_loads(raw_body, {})
+                if not isinstance(payload, dict):
+                    payload = {}
                 sys.path.insert(0, ROOT_DIR)
                 from tools import crdt_sse_sync_broker
                 broker = crdt_sse_sync_broker.get_default_broker()

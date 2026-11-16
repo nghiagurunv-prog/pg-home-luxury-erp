@@ -640,7 +640,7 @@
 
           <!-- BANNER NGUYÊN LÝ KỶ LUẬT THÉP -->
           <div class="pg-w48-banner-info">
-            <strong>Kỷ Luật Bắt Trọn Chùm Ảnh Hóa Đơn:</strong> Khi nhân viên hoặc NCC gửi 5 - 15 ảnh hóa đơn/UNC cùng 1 giây trên Zalo, con trỏ thời gian truyền thống thường bị nuốt mất các ảnh sau. Cơ chế <code>Delta-Cursor</code> sinh khóa định danh tổ hợp <code>filename|size|mtime</code> và <code>timestamp_sender_group_type</code>, lưu trữ trực tiếp vào <code>zalo_seen_cursor.json</code> để đảm bảo <strong>100% không trùng lặp và không bỏ sót bất kỳ hóa đơn nào</strong>.
+            <strong>Kỷ Luật Bắt Trọn Chùm Ảnh Hóa Đơn:</strong> Khi nhân viên hoặc NCC gửi 5 - 15 ảnh hóa đơn/UNC cùng 1 giây trên Zalo, con trỏ thời gian truyền thống thường bị nuốt mất các ảnh sau. Cơ chế <code>Delta-Cursor</code> sinh khóa định danh kết hợp <code>filename|size|mtime</code> và <code>timestamp_sender_group_type</code>, lưu trữ trực tiếp vào <code>zalo_seen_cursor.json</code> để đảm bảo <strong>100% không trùng lặp và không bỏ sót bất kỳ hóa đơn nào</strong>.
           </div>
 
           <!-- KPI STATS -->

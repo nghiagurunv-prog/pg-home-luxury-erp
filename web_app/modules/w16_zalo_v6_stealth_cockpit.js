@@ -532,7 +532,7 @@
             </div>
             <div class="w16-brand-subtitle">
               <strong>Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng</strong> (MST: 042203002931) | Đại diện: Nguyễn Trọng Nghĩa - Giám Đốc Điều Hành: Nguyễn Viết Nghĩa<br/>
-              Tổ hợp Văn phòng & Nhà máy Sản xuất: <strong>Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh</strong> | Hotline: <strong>0986.722.324</strong>
+              Xưởng sản xuất Nội thất Phú Gia: <strong>Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh</strong> | Hotline: <strong>0986.722.324</strong>
             </div>
           </div>
           <div style="text-align: right;">

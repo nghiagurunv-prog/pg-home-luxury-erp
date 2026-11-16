@@ -7,40 +7,41 @@
  * ĐỊA CHỈ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * ============================================================================
  * MASTER JAVASCRIPT BUNDLE: pg_w50_master.bundle.js
- * BUILD TIMESTAMP: 2026-11-14 20:59:15
- * TOTAL MODULES: 49 JS Modules (W01–W40, W43–W50)
- * TOTAL SOURCE BYTES: 2,097,314 bytes
+ * EDITION: CLOUD STAFF DEPLOY (49 MODULES - ZERO CCSC SECRETS)
+ * BUILD TIMESTAMP: 2026-11-16 10:51:10
+ * TOTAL MODULES: 49 JS Modules
+ * TOTAL SOURCE BYTES: 2,090,982 bytes
  * TARGET: Production Web Application Hub & Offline Runtime
  * ============================================================================
  * BUILD MANIFEST (SHA-256 INTEGRITY MATRIX):
- * [01] w05_attendance_t10_matrix.js         |   47,924 B | SHA256: efbceacffe896b48ef08003d77b0a916fb673ed771232164addff3bc388babfd
+ * [01] w05_attendance_t10_matrix.js         |   49,455 B | SHA256: 7ae134f97cf2e7a0771fe8fb544cb700be50fecb995303b89e9c58c545d51766
  * [02] w06_project_bac_phat_tracker.js      |   28,341 B | SHA256: c245e3a7a1ebe4d088652f0457025da67d5f075471f833ec912fa4769e67811e
  * [03] w07_project_anh_nam_cnc_norm.js      |   65,427 B | SHA256: 8276b1e85fc174dc7caf91562c4e164b59de6be33058ff6d8aba0742de2e3611
  * [04] w08_pricing_3tiers_validator.js      |   29,228 B | SHA256: 0830d15b0f8c272a2357a4c36501abec9f6a7d9e9f547224186c143c13eed158
  * [05] w09_intersection_deduction_tool.js   |   43,658 B | SHA256: 1426a4d717257b49a4402588a7b2732d3c195655778657e79e5a845fc430ad6f
- * [06] w10_supplier_board_3ncc.js           |   82,411 B | SHA256: b2e2353a7567d00edb801defdbb5f7edfd130b73447c5174cd0de0d84eb13910
+ * [06] w10_supplier_board_3ncc.js           |   80,479 B | SHA256: ba4fa128e6c32735cd420802a0ff50739724996be484c6d480193338af73dd3b
  * [07] w11_supplier_fitting_glass_stone.js  |   64,762 B | SHA256: 7308408257c758ed42f197b48a386b0f0fcffe4a31b13591e0af53d5c75b3ccf
- * [08] w12_three_layer_cashflow_guard.js    |   41,098 B | SHA256: 7d9850d2d11d5f914c54e8d469b5147c1e5444ef024cf3ec703c21c694d12654
+ * [08] w12_three_layer_cashflow_guard.js    |   41,246 B | SHA256: d341764931f2deccd1a938dc803fa5d853defe67f3b7522c038380a59364b0b0
  * [09] w13_red_stamp_po_approval.js         |   36,738 B | SHA256: 65e92df153c4ba1f9fe6a43e79b68b2d4a556c3fcced050dc7dfeddeb84200a6
  * [10] w14_rbac_4_portals_guard.js          |   50,250 B | SHA256: 7c67ba648c0d60e7bc9f5ad9856398655204c5fc38b2d3380b640d74e3e23038
- * [11] w15_legal_brand_enforcer.js          |   12,890 B | SHA256: 6550e60322e137095400f6603487bd389f3855263cb5ea8a14a0a5e4b965a74e
- * [12] w16_zalo_v6_stealth_cockpit.js       |   41,775 B | SHA256: 791db345ace06166d85005c44b00acad18dfc7f2968b55f559a498fc79af465e
+ * [11] w15_legal_brand_enforcer.js          |   13,378 B | SHA256: 6ebe3ee65a401089f3e4092f59c4d0949fd1b03a84185e890bf30f50ce0409a3
+ * [12] w16_zalo_v6_stealth_cockpit.js       |   40,826 B | SHA256: 302cdbe669ae188d720b4e2048670e1464935b420a419459399fd792fece83cf
  * [13] w17_zalo_175_groups_explorer.js      |   40,182 B | SHA256: 58bb131a31d7a1712782142cd771d00b2ec9d95856cdc6d9b668e139893a2464
  * [14] w18_filenoise_xor_status.js          |    4,773 B | SHA256: 35c5938bfff2f8fbe143b97b5f75e17f06dbe273972c3c222f11923d8a56b4e2
- * [15] w19_zalo_staging_approval_queue.js   |   54,029 B | SHA256: 9affd87743db7fdbc92ccdd076b5478afe840b6c7a54c144fec02544e0f4f7d0
+ * [15] w19_zalo_staging_approval_queue.js   |   52,509 B | SHA256: 3cbb6a60fcf850d19e7e592094151b206ea553bd4aeb00dde261c03fed4d38ac
  * [16] w20_contracts_docx_vault.js          |    5,474 B | SHA256: fd2bcaabb18a199492ff56c1d5cc2b09a1b444867bc499abf94c5ef5ce656b22
- * [17] w21_quotations_excel_vault.js        |   61,157 B | SHA256: 5fbea292dc040d7005f548384359af43fa5d1ec21d06d3ab26c9f1c43758e33d
+ * [17] w21_quotations_excel_vault.js        |   59,591 B | SHA256: 2b8548577e9179e4d5067ac8f92e9718b8f93a58399ff8c2cddd73f7520d8747
  * [18] w22_technical_drawings_pdf_vault.js  |    3,771 B | SHA256: d47a24c5f4f7f50c468cbda408c1f22a6cd3661b2907eff16c584bad89f4925b
- * [19] w23_po_zalo_2026_analytics.js        |   53,506 B | SHA256: ba9711ce5e640d24e1d5a47bb610fe1174530f1ccb23937eb4ccfc028fb2b724
+ * [19] w23_po_zalo_2026_analytics.js        |   52,301 B | SHA256: f5580075e4ce394513da9781f0e0f447470c61817a994287ced7ad0b699ef023
  * [20] w24_material_catalog_search.js       |   34,720 B | SHA256: 4ed42c6b3ca06f79c257dc82a86d885ed2cf1b3d4b133eb543d92194f8cfb143
- * [21] w25_lam_giang_debt_reconciler.js     |   34,973 B | SHA256: 75b8c0192a0727cec34dbc6662be23ac9c8188d71fa1d60851d1a5d6a8968b31
+ * [21] w25_lam_giang_debt_reconciler.js     |   34,282 B | SHA256: 14702010b860d24f1db87e7e28a30af5dd2481e0a67c031e894e85fa37a9d1de
  * [22] w26_print_a4_quotation_engine.js     |   47,939 B | SHA256: 14f25064012f2b26af49e5b8995894a71203d63bcd1f768e3fd68cd80408d45a
  * [23] w27_csv_excel_export_helper.js       |   28,387 B | SHA256: 3e3baf321fb202f52168d1307ab053bbf9e53aa0249ecf2d5e2c3538856fbdbf
  * [24] w28_offline_sync_outbox.js           |   16,187 B | SHA256: 999cdd1f2412ef3f5982567ccaf3d996e96a2bcd6978f682f40b90b8b8086cb2
  * [25] w29_command_palette_ctrl_k.js        |   52,915 B | SHA256: fb960c32bfd89e52311a2c8acd931feb44113fcbd0f120ed80fae3da00001b41
  * [26] w30_realtime_health_badge.js         |   23,711 B | SHA256: ef9a2b6bcc11b46b1d3963906a3483a7cfdd691dd6c223ff80757e35f0b56bb1
  * [27] w31_solid_wood_separator.js          |   37,054 B | SHA256: 50380f11f8dcc548f809c4668022db02bd1f67319c883b054e959997ec698ae8
- * [28] w32_cnc_8categories_reference.js     |   24,253 B | SHA256: 444cb20a43ff0b86a2cef8931512c2a206cf008a71ab5bf6074a30b5d322c422
+ * [28] w32_cnc_8categories_reference.js     |   23,811 B | SHA256: ea7cd4e3be6e20249bb5dd5897cb4808f147d08fcecffa13e34b0618552bad31
  * [29] w33_verified_entities_inspector.js   |  102,860 B | SHA256: 5408a8b90bc45cca8612c68183b866fb96aca883f0824df07cbb89e6749c1ab5
  * [30] w34_telemetry_performance_chart.js   |   34,116 B | SHA256: f52eb550c203f892602871923a769fad185bc55f1810c8c48fa343b8a19ac349
  * [31] w35_zero_trust_audit_viewer.js       |   33,228 B | SHA256: 1525c934fc520d184ef36830a52d272ddffda2125a561baaa84cdd10dd0dfb6a
@@ -52,26 +53,28 @@
  * [37] w44_data_integrity_guard.js          |   29,758 B | SHA256: fcb01fbc8438c4b1caab17ad685fcb8d2f1924226eac06605072f4e1583785ba
  * [38] w46_mkt_safety_monitor_widget.js     |   16,643 B | SHA256: 83e651c84f4f1c1d2e8a626517a8e9364ddeae70b47bf93ab2595513e9314947
  * [39] w47_audit_trail_timeline.js          |   36,359 B | SHA256: 2901bfcbe512670e47075ed3884e926385599eff0b275e6603e711aef9016b63
- * [40] w48_delta_cursor_inspector.js        |   43,641 B | SHA256: 1be93ecf43dc7f8cb280d7491b6159a171dfc93f899597787e9f82bf9fdc8341
+ * [40] w48_delta_cursor_inspector.js        |   43,642 B | SHA256: d261b0fadd051abf4b1c04f380c9724b6532d7744446aa646025bc9263ca4f41
  * [41] w49_cloud_backup_snapshot.js         |   23,800 B | SHA256: 2dad1298a4b62ed858be4fbe8ce0ddc333d1407b68fa064d6ef1a9b82046f5d5
- * [42] w51_luxury_3d_showroom.js            |   68,505 B | SHA256: 164857a9673eb7bf46cc85a301194b1b806bc86a51637e25537ffdd09cd29fb8
- * [43] w52_cad_bom_instant_quote.js         |  100,869 B | SHA256: 51140155267690c0b7401f394e2576bf1bf0cd33d120b0a4eaa3dde751b012fd
- * [44] w53_zalo_hybrid_rag_copilot.js       |   72,273 B | SHA256: f15cbe2764204eef349b6596d5b59f986724be120ef07f9b841a5270b9809f59
- * [45] w54_einvoice_3way_audit.js           |  120,707 B | SHA256: eb479979f344eb5df8e676186b3e1d304e377c749ca3068bcd4a7cfaa62c5776
- * [46] w55_workshop_oee_dashboard.js        |   58,441 B | SHA256: 26be6b0d3ddee03ead30d901dc567ec867b44f3ea2e0a8b669102f3dab81c64e
- * [47] w56_realtime_crdt_client.js          |   86,787 B | SHA256: 254b633b2f24dd3f38161bc8ceba32e3c67d7c587d67493e4d089e6870d6511f
- * [48] w57_cnc_nesting_qr_offcut.js         |   80,191 B | SHA256: 8d9d035a4cc65c402f05fd4c2d90deda262cd04cbfe94116d35413b0af201f05
- * [49] w50_master_hub_loader.js             |   30,008 B | SHA256: 8087ba50cf2e5ab19d1d991a93c241e4064654b1ae328bfafb399c988f2db92e
+ * [42] w51_luxury_3d_showroom.js            |   68,462 B | SHA256: 2e753564da17b5effe3949f6a404d4568fdaa5bd411b8629c235ee3113b26c3c
+ * [43] w52_cad_bom_instant_quote.js         |  100,839 B | SHA256: 3558b3058086975d70021b36e40e5674c041be3a73fa2cdffd3182a5bce458af
+ * [44] w53_zalo_hybrid_rag_copilot.js       |   72,228 B | SHA256: 824f5765415cfba532d07ff778ff7610682dbafdaca835120f6bc44ba3cb3c9a
+ * [45] w54_einvoice_3way_audit.js           |  121,368 B | SHA256: 173824809cfc168a2008816f0d9575f04e0d66826e2e6010737f0f29cccba0b0
+ * [46] w55_workshop_oee_dashboard.js        |   58,413 B | SHA256: 19ace56e3ba781b5b57ac8efaea730562424aa93a0e65b97ff8361a60c97e731
+ * [47] w56_realtime_crdt_client.js          |   86,735 B | SHA256: 39e0b86535339bd6e9880808547d282b3484d030b834574510ee6c38f4a622d9
+ * [48] w57_cnc_nesting_qr_offcut.js         |   80,111 B | SHA256: 07817d8e8f50cd23e21651041c4c7d38ee8290a6d8273204f7cc166277a7b0d9
+ * [49] w50_master_hub_loader.js             |   29,430 B | SHA256: 46925635430e6d077e5b3de794e15ac1db7314dc1c4c5da2bfd75e52eb92aa19
  * ============================================================================
  */
 
 // Global bundle namespace initialization & safety gate
 if (typeof window !== 'undefined') {
+    window.__PG_IS_LOCAL_DIRECTOR_PC__ = false;
     window.__PG_W50_BUNDLE_INFO__ = Object.freeze({
         name: 'pg_w50_master.bundle.js',
-        buildDate: '2026-11-14 20:59:15',
+        edition: 'CLOUD_STAFF_DEPLOY',
+        buildDate: '2026-11-16 10:51:10',
         moduleCount: 49,
-        totalSourceBytes: 2097314,
+        totalSourceBytes: 2090982,
         brand: 'HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG',
         mst: '042203002931',
         hotline: '0986.722.324',
@@ -81,7 +84,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 01/49] w05_attendance_t10_matrix.js
-// SOURCE SIZE: 47,924 bytes | SHA-256: efbceacffe896b48ef08003d77b0a916fb673ed771232164addff3bc388babfd
+// SOURCE SIZE: 49,455 bytes | SHA-256: 7ae134f97cf2e7a0771fe8fb544cb700be50fecb995303b89e9c58c545d51766
 // ============================================================================
 /**
  * HỆ THỐNG QUẢN TRỊ NỘI BỘ PG HOME LUXURY
@@ -242,16 +245,16 @@ if (typeof window !== 'undefined') {
         totals: { cong_hc: 99.0, gio_ot: 160.0, thuc_linh: 54686250, quy_khoan: 0 }
       },
       T11: {
-        title: "Tháng 11/2026 (Lũy kế 01/11 - 10/11/2026)",
+        title: "Tháng 11/2026 (Lũy kế 01/11 - 16/11/2026)",
         days_in_month: 30,
         workers: [
-          { name: "Hà Viết Hòa", cong_hc: 9.0, gio_ot: 22.0, don_gia_hc: 530000, don_gia_ot: 99375, tam_ung: 0, luong_hc: 4770000, luong_ot: 2186250, thuc_linh: 6956250, quy_nong_cot: 180000 },
-          { name: "Lương Thể Hào", cong_hc: 10.0, gio_ot: 24.0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 4500000, luong_ot: 2025000, thuc_linh: 6525000, quy_nong_cot: 200000 },
-          { name: "Trần Văn Anh", cong_hc: 9.0, gio_ot: 19.0, don_gia_hc: 400000, don_gia_ot: 75000, tam_ung: 0, luong_hc: 3600000, luong_ot: 1425000, thuc_linh: 5025000, quy_nong_cot: 0 },
-          { name: "Lê Văn Thoan", cong_hc: 8.0, gio_ot: 12.0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 3600000, luong_ot: 1012500, thuc_linh: 4612500, quy_nong_cot: 0 },
-          { name: "Tuấn Anh", cong_hc: 7.5, gio_ot: 8.0, don_gia_hc: 300000, don_gia_ot: 56250, tam_ung: 0, luong_hc: 2250000, luong_ot: 450000, thuc_linh: 2700000, quy_nong_cot: 0 }
+          { name: "Hà Viết Hòa", cong_hc: 13.0, gio_ot: 32.0, don_gia_hc: 530000, don_gia_ot: 99375, tam_ung: 0, luong_hc: 6890000, luong_ot: 3180000, thuc_linh: 10070000, quy_nong_cot: 260000 },
+          { name: "Lương Thể Hào", cong_hc: 15.0, gio_ot: 36.0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 6750000, luong_ot: 3037500, thuc_linh: 9787500, quy_nong_cot: 300000 },
+          { name: "Trần Văn Anh", cong_hc: 14.0, gio_ot: 30.5, don_gia_hc: 400000, don_gia_ot: 75000, tam_ung: 0, luong_hc: 5600000, luong_ot: 2287500, thuc_linh: 7887500, quy_nong_cot: 0 },
+          { name: "Tuấn Anh", cong_hc: 11.5, gio_ot: 12.5, don_gia_hc: 300000, don_gia_ot: 56250, tam_ung: 0, luong_hc: 3450000, luong_ot: 703125, thuc_linh: 4153125, quy_nong_cot: 0 },
+          { name: "Lê Văn Thoan", cong_hc: 0, gio_ot: 0, don_gia_hc: 450000, don_gia_ot: 84375, tam_ung: 0, luong_hc: 0, luong_ot: 0, thuc_linh: 0, quy_nong_cot: 0, note: "Đã nghỉ từ 16/10/2026" }
         ],
-        totals: { cong_hc: 43.5, gio_ot: 85.0, thuc_linh: 25818750, quy_khoan: 0 }
+        totals: { cong_hc: 53.5, gio_ot: 111.0, thuc_linh: 31898125, quy_khoan: 0 }
       }
     }
   };
@@ -755,7 +758,7 @@ if (typeof window !== 'undefined') {
             </h2>
             <div class="pg-w05-sub">
               <strong>HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG</strong> (MST/ĐKKD: 042203002931)<br>
-              Tổ hợp Văn phòng & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
+              Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
             </div>
           </div>
           <div style="text-align: right; font-size: 12px; color: #94a3b8;">
@@ -825,7 +828,7 @@ if (typeof window !== 'undefined') {
       <div class="pg-w05-filter-bar">
         <div class="pg-w05-filter-group">
           <span class="pg-w05-filter-label">Kỳ Chấm Công:</span>
-          <button class="pg-w05-btn-pill ${state.selectedMonth === 'T11' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T11')">⚡ Tháng 11/2026 (Lũy kế 10/11)</button>
+          <button class="pg-w05-btn-pill ${state.selectedMonth === 'T11' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T11')">⚡ Tháng 11/2026 (Lũy kế 16/11)</button>
           <button class="pg-w05-btn-pill ${state.selectedMonth === 'T10' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T10')">Tháng 10/2026 (Chi Tiết)</button>
           <button class="pg-w05-btn-pill ${state.selectedMonth === 'T09' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T09')">Tháng 09/2026</button>
           <button class="pg-w05-btn-pill ${state.selectedMonth === 'T08' ? 'active' : ''}" onclick="window.PG_Modules_W05.setMonth('T08')">Tháng 08/2026</button>
@@ -1030,8 +1033,79 @@ if (typeof window !== 'undefined') {
     return html;
   }
 
-  // Render Bảng tháng Lịch sử (T8 hoặc T9)
+  // Đồng bộ động dữ liệu Tháng 11 từ appState.timesheets["11"]
+  function syncLiveT11FromAppState() {
+    if (typeof window === 'undefined' || !window.appState || !window.appState.timesheets) {
+      return;
+    }
+    var t11 = window.appState.timesheets["11"] || window.appState.timesheets[11];
+    if (!t11 || !Array.isArray(t11.xuong)) {
+      return;
+    }
+
+    var t11Target = RAW_PAYROLL_DATA.history_months.T11;
+    if (!t11Target || !Array.isArray(t11Target.workers)) {
+      return;
+    }
+
+    var totalHc = 0;
+    var totalOt = 0;
+    var totalThucLinh = 0;
+
+    t11Target.workers.forEach(function (w) {
+      if (w.name && w.name.indexOf('Thoan') !== -1) {
+        w.cong_hc = 0;
+        w.gio_ot = 0;
+        w.luong_hc = 0;
+        w.luong_ot = 0;
+        w.tam_ung = 0;
+        w.thuc_linh = 0;
+        w.quy_nong_cot = 0;
+        w.note = "Đã nghỉ từ 16/10/2026";
+        return;
+      }
+
+      var found = t11.xuong.find(function (xw) {
+        var n = (xw.name || '').toLowerCase();
+        var wn = (w.name || '').toLowerCase();
+        if (wn.indexOf('hòa') !== -1 || wn.indexOf('hoa') !== -1) return xw.id === 'x_2_11' || n.indexOf('hòa') !== -1 || n.indexOf('hoa') !== -1;
+        if (wn.indexOf('hào') !== -1 || wn.indexOf('hao') !== -1) return xw.id === 'x_6_11' || n.indexOf('hào') !== -1 || n.indexOf('hao') !== -1;
+        if (wn.indexOf('văn anh') !== -1) return xw.id === 'x_7_11' || n.indexOf('văn anh') !== -1;
+        if (wn.indexOf('tuấn anh') !== -1) return xw.id === 'x_8_11' || n.indexOf('tuấn anh') !== -1;
+        return false;
+      });
+
+      if (found && found.hc_tot !== undefined) {
+        var hc = parseFloat(found.hc_tot) || 0;
+        var ot = parseFloat(found.ot_tot) || 0;
+        w.cong_hc = hc;
+        w.gio_ot = ot;
+        w.luong_hc = hc * (w.don_gia_hc || 0);
+        w.luong_ot = ot * (w.don_gia_ot || 0);
+        w.thuc_linh = w.luong_hc + w.luong_ot - (w.tam_ung || 0);
+        if (w.name.indexOf('Hòa') !== -1 || w.name.indexOf('Hào') !== -1) {
+          w.quy_nong_cot = hc * 20000;
+        } else {
+          w.quy_nong_cot = 0;
+        }
+      }
+
+      totalHc += (w.cong_hc || 0);
+      totalOt += (w.gio_ot || 0);
+      totalThucLinh += (w.thuc_linh || 0);
+    });
+
+    t11Target.totals.cong_hc = totalHc;
+    t11Target.totals.gio_ot = totalOt;
+    t11Target.totals.thuc_linh = totalThucLinh;
+    t11Target.title = "Tháng 11/2026 (Live Zalo Đồng Bộ)";
+  }
+
+  // Render Bảng tháng Lịch sử (T8, T9 hoặc T11)
   function renderHistoryMonth(monthKey) {
+    if (monthKey === 'T11') {
+      syncLiveT11FromAppState();
+    }
     const data = RAW_PAYROLL_DATA.history_months[monthKey];
     if (!data) return '<div>Không có dữ liệu</div>';
 
@@ -1056,7 +1130,7 @@ if (typeof window !== 'undefined') {
           <tbody>
             ${data.workers.map(w => `
               <tr>
-                <td style="text-align: left; font-weight: 600;">${w.name}</td>
+                <td style="text-align: left; font-weight: 600;">${w.name} ${w.note ? `<span style="font-size:11px;color:#94a3b8;font-weight:normal;">(${w.note})</span>` : ''}</td>
                 <td>${formatVND(w.don_gia_hc)}</td>
                 <td>${formatVND(w.don_gia_ot)}</td>
                 <td style="font-weight: 700; color: #38bdf8;">${w.cong_hc.toFixed(1)}</td>
@@ -1240,6 +1314,7 @@ if (typeof window !== 'undefined') {
       state.showZaloEvidence = !state.showZaloEvidence;
       render();
     },
+    syncLiveT11FromAppState: syncLiveT11FromAppState,
     exportCSV: exportCSV,
     getData: function () {
       return {
@@ -4301,7 +4376,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 06/49] w10_supplier_board_3ncc.js
-// SOURCE SIZE: 82,411 bytes | SHA-256: b2e2353a7567d00edb801defdbb5f7edfd130b73447c5174cd0de0d84eb13910
+// SOURCE SIZE: 80,479 bytes | SHA-256: ba4fa128e6c32735cd420802a0ff50739724996be484c6d480193338af73dd3b
 // ============================================================================
 /**
  * ============================================================================================
@@ -4312,7 +4387,7 @@ if (typeof window !== 'undefined') {
  * TUÂN THỦ:
  *  - Kỷ luật thép & Quy chuẩn đối soát dòng tiền 3 lớp chéo (Hóa đơn thật + Nhóm Zalo + UNC ngân hàng)
  *  - Thông tin pháp lý chuẩn: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931)
- *  - Hotline: 0986.722.324 | Tổ hợp VP & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ *  - Hotline: 0986.722.324 | Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * ============================================================================================
  */
 
@@ -5515,7 +5590,7 @@ if (typeof window !== 'undefined') {
       <div class="pg-w10-footer">
         <div class="pg-w10-footer-info">
           <strong>HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG</strong> • MST: 042203002931<br>
-          Tổ hợp Văn phòng & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • Hotline: 0986.722.324
+          Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • Hotline: 0986.722.324
         </div>
         <div class="pg-w10-footer-actions">
           <button type="button" class="pg-btn-sm" id="w10-btn-export">📥 Xuất Dữ Liệu Đối Soát (JSON)</button>
@@ -7409,7 +7484,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 08/49] w12_three_layer_cashflow_guard.js
-// SOURCE SIZE: 41,098 bytes | SHA-256: 7d9850d2d11d5f914c54e8d469b5147c1e5444ef024cf3ec703c21c694d12654
+// SOURCE SIZE: 41,246 bytes | SHA-256: d341764931f2deccd1a938dc803fa5d853defe67f3b7522c038380a59364b0b0
 // ============================================================================
 /**
  * ============================================================================
@@ -8171,7 +8246,15 @@ if (typeof window !== 'undefined') {
    */
   function importFromLedgerJson(ledgerJson) {
     if (!ledgerJson) return false;
-    var data = typeof ledgerJson === 'string' ? JSON.parse(ledgerJson) : ledgerJson;
+    var data = ledgerJson;
+    if (typeof ledgerJson === 'string') {
+      try {
+        data = JSON.parse(ledgerJson);
+      } catch (e) {
+        return false;
+      }
+    }
+    if (!data || typeof data !== 'object') return false;
     
     if (data.top_20_chung_tu_anh_moi_nhat_thang_11_2026) {
       var top20 = data.top_20_chung_tu_anh_moi_nhat_thang_11_2026;
@@ -10215,7 +10298,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 11/49] w15_legal_brand_enforcer.js
-// SOURCE SIZE: 12,890 bytes | SHA-256: 6550e60322e137095400f6603487bd389f3855263cb5ea8a14a0a5e4b965a74e
+// SOURCE SIZE: 13,378 bytes | SHA-256: 6ebe3ee65a401089f3e4092f59c4d0949fd1b03a84185e890bf30f50ce0409a3
 // ============================================================================
 /**
  * =========================================================================================
@@ -10249,7 +10332,9 @@ if (typeof window !== 'undefined') {
         LEGAL_REPRESENTATIVE: "Nguyễn Trọng Nghĩa",
         REGISTERED_ADDRESS: "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
         TRADE_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-        FACTORY_FACILITY_TITLE: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+        WORKSHOP_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
+        OFFICE_ADDRESS: "35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh",
+        FACTORY_FACILITY_TITLE: "Xưởng sản xuất Nội thất Phú Gia",
         HOTLINE: "0986.722.324",
         HOTLINE_NUMERIC: "0986722324",
         EMAIL_OFFICIAL: "noithatphugiahatinh@gmail.com"
@@ -10262,6 +10347,12 @@ if (typeof window !== 'undefined') {
 
     // 2. DANH MỤC CÁC MẪU DỮ LIỆU SAI LỆCH / VI PHẠM CẦN TRIỆT TIÊU
     const VIOLATIONS_CONFIG = [
+        // Danh xưng cấm "Tổ hợp" (Bố chốt 13/11/2026 - CẤM dùng danh xưng "Tổ hợp")
+        {
+            name: "Danh xưng cấm Tổ hợp",
+            regex: /Tổ\s*hợp\s*(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất)/gi,
+            replacement: LEGAL_STANDARD.FACTORY_FACILITY_TITLE
+        },
         // Địa chỉ sai, địa chỉ cũ, địa chỉ bịa đặt
         {
             name: "Địa chỉ cũ Ngô Đức Kế",
@@ -10543,10 +10634,9 @@ if (typeof window !== 'undefined') {
     };
 }));
 
-
 // ============================================================================
 // [MODULE 12/49] w16_zalo_v6_stealth_cockpit.js
-// SOURCE SIZE: 41,775 bytes | SHA-256: 791db345ace06166d85005c44b00acad18dfc7f2968b55f559a498fc79af465e
+// SOURCE SIZE: 40,826 bytes | SHA-256: 302cdbe669ae188d720b4e2048670e1464935b420a419459399fd792fece83cf
 // ============================================================================
 /**
  * MODULE W16: ZALO V6.0 STEALTH READER & FINANCIAL COCKPIT
@@ -11082,7 +11172,7 @@ if (typeof window !== 'undefined') {
             </div>
             <div class="w16-brand-subtitle">
               <strong>Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng</strong> (MST: 042203002931) | Đại diện: Nguyễn Trọng Nghĩa - Giám Đốc Điều Hành: Nguyễn Viết Nghĩa<br/>
-              Tổ hợp Văn phòng & Nhà máy Sản xuất: <strong>Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh</strong> | Hotline: <strong>0986.722.324</strong>
+              Xưởng sản xuất Nội thất Phú Gia: <strong>Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh</strong> | Hotline: <strong>0986.722.324</strong>
             </div>
           </div>
           <div style="text-align: right;">
@@ -12667,14 +12757,14 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 15/49] w19_zalo_staging_approval_queue.js
-// SOURCE SIZE: 54,029 bytes | SHA-256: 9affd87743db7fdbc92ccdd076b5478afe840b6c7a54c144fec02544e0f4f7d0
+// SOURCE SIZE: 52,509 bytes | SHA-256: 3cbb6a60fcf850d19e7e592094151b206ea553bd4aeb00dde261c03fed4d38ac
 // ============================================================================
 /**
  * =========================================================================================
  * MODULE W19: HÀNG ĐỢI DUYỆT NHANH HỘP THƯ CHỜ ZALO (ZALO STAGING APPROVAL QUEUE)
  * PG HOME LUXURY - HỘ KINH DOANH PHÚ GIA (MST: 042203002931)
  * -----------------------------------------------------------------------------------------
- * Bản quyền: Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia
+ * Bản quyền: Xưởng sản xuất Nội thất Phú Gia
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
  * 
  * NGUYÊN TẮC QUẢN TRỊ & LUẬT SẮT GIÁM ĐỐC:
@@ -13610,7 +13700,7 @@ if (typeof window !== 'undefined') {
           </div>
           <div class="pg-w19-brand-meta">
             <strong>HỘ KINH DOANH PHÚ GIA</strong> (MST: 042203002931)<br>
-            Hotline: 0986.722.324 | Tổ hợp Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh
+            Hotline: 0986.722.324 | Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh
           </div>
         </div>
 
@@ -14323,7 +14413,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 17/49] w21_quotations_excel_vault.js
-// SOURCE SIZE: 61,157 bytes | SHA-256: 5fbea292dc040d7005f548384359af43fa5d1ec21d06d3ab26c9f1c43758e33d
+// SOURCE SIZE: 59,591 bytes | SHA-256: 2b8548577e9179e4d5067ac8f92e9718b8f93a58399ff8c2cddd73f7520d8747
 // ============================================================================
 /**
  * ==============================================================================
@@ -15363,7 +15453,7 @@ if (typeof window !== 'undefined') {
                 📊 KHO DỰ TOÁN & BÁO GIÁ EXCEL ZALO (MODULE W21)
               </h2>
               <div class="w21-subtitle">
-                Đơn vị: ${this.metadata.legal_name} • MST: ${this.metadata.legal_mst} • Tổ hợp: ${this.metadata.office_address}
+                Đơn vị: ${this.metadata.legal_name} • MST: ${this.metadata.legal_mst} • Xưởng: ${this.metadata.office_address}
               </div>
             </div>
             <div>
@@ -15973,7 +16063,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 19/49] w23_po_zalo_2026_analytics.js
-// SOURCE SIZE: 53,506 bytes | SHA-256: ba9711ce5e640d24e1d5a47bb610fe1174530f1ccb23937eb4ccfc028fb2b724
+// SOURCE SIZE: 52,301 bytes | SHA-256: f5580075e4ce394513da9781f0e0f447470c61817a994287ced7ad0b699ef023
 // ============================================================================
 /**
  * ====================================================================================================
@@ -16016,7 +16106,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Đã cọc 40% (1.110.720 đ) / Tổng đơn 2.776.800 đ",
         "debt_amount": "Đã cọc 40% (1.110.720 đ) / Tổng đơn 2.776.800 đ",
         "order_codes": ["DH_KINH_VIET_NHAT_VSG_30_10"],
@@ -16043,7 +16133,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Đơn giá 1.700.000 đ/m2 cửa gỗ, cọc theo chuyến xe",
         "debt_amount": "Đơn giá 1.700.000 đ/m2 cửa gỗ, cọc theo chuyến xe",
         "order_codes": ["DH_GO_THIT_CUONG_HN_2026"],
@@ -16070,7 +16160,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ: 147.492.250 đ (Đã trừ 16.838M Dung CK 02/11 & Đơn 496k Vũ CK dứt điểm 04/11)",
         "debt_amount": "DƯ NỢ: 147.492.250 đ (Đã trừ 16.838M Dung CK 02/11 & Đơn 496k Vũ CK dứt điểm 04/11)",
         "order_codes": ["UNC_VIETINBANK_16.838M", "DH29930"],
@@ -16097,7 +16187,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ: 26.170.000 đ (Sổ nợ trang 296: Đã trả 15M ngày 02/11 + HĐ Led 170k ngày 04/11 + HĐ Sập/Ray 80k ngày 05/11)",
         "debt_amount": "DƯ NỢ: 26.170.000 đ (Sổ nợ trang 296: Đã trả 15M ngày 02/11 + HĐ Led 170k ngày 04/11 + HĐ Sập/Ray 80k ngày 05/11)",
         "order_codes": ["HD_RAY_SAP_05_11", "SO_NO_T296", "HD_LED_04_11"],
@@ -16124,7 +16214,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Cọc 30-50% đơn hàng đá, thanh toán dứt điểm khi giao tấm",
         "debt_amount": "Cọc 30-50% đơn hàng đá, thanh toán dứt điểm khi giao tấm",
         "order_codes": ["DH_CERAMIC_HOANGHA_CALACATTA"],
@@ -16151,7 +16241,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ HIỆN TẠI: 82.065.300 đ (Đã trừ 1 tấm trả 750.000 đ)",
         "debt_amount": "DƯ NỢ HIỆN TẠI: 82.065.300 đ (Đã trừ 1 tấm trả 750.000 đ)",
         "order_codes": ["DON00216", "DON_TRA_HANG_23_10", "DON00274"],
@@ -16178,7 +16268,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "Thanh toán theo từng lô ván xuất xưởng",
         "debt_amount": "Thanh toán theo từng lô ván xuất xưởng",
         "order_codes": ["DH_MELAMINE_CUONG_THINH"],
@@ -16205,7 +16295,7 @@ if (typeof window !== 'undefined') {
       "entities": {
         "customer_name": "PG Home Luxury / Ban Giám Đốc",
         "phone": "0911006880 (Vũ Xưởng)",
-        "address": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
+        "address": "Xưởng sản xuất Nội thất Phú Gia - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh",
         "supplier_bank": "DƯ NỢ: 0 đ (Đã tất toán dứt điểm 13.200.000 đ: 15/02 trả 10M + 14/05 trả 3.2M)",
         "debt_amount": "0 đ (Đã tất toán đủ 13.200.000 đ ngày 14/05/2026)",
         "order_codes": ["DH_GO_THIT_DUCANH"],
@@ -17738,7 +17828,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 21/49] w25_lam_giang_debt_reconciler.js
-// SOURCE SIZE: 34,973 bytes | SHA-256: 75b8c0192a0727cec34dbc6662be23ac9c8188d71fa1d60851d1a5d6a8968b31
+// SOURCE SIZE: 34,282 bytes | SHA-256: 14702010b860d24f1db87e7e28a30af5dd2481e0a67c031e894e85fa37a9d1de
 // ============================================================================
 /**
  * =========================================================================================
@@ -18230,7 +18320,7 @@ if (typeof window !== 'undefined') {
               Đơn vị: <strong style="color: #cbd5e1;">${BRAND_INFO.buyerName}</strong> | MST/HKD: <strong style="color: #38bdf8;">${BRAND_INFO.buyerTaxCode}</strong>
             </div>
             <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
-              Tổ hợp VP & Nhà máy: ${BRAND_INFO.buyerAddress} | Hotline: <strong style="color: #4ade80;">${BRAND_INFO.buyerHotline}</strong>
+              Xưởng sản xuất: ${BRAND_INFO.buyerAddress} | Hotline: <strong style="color: #4ade80;">${BRAND_INFO.buyerHotline}</strong>
             </div>
           </div>
           <div style="text-align: right; background: #1e293b; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155;">
@@ -23504,7 +23594,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 28/49] w32_cnc_8categories_reference.js
-// SOURCE SIZE: 24,253 bytes | SHA-256: 444cb20a43ff0b86a2cef8931512c2a206cf008a71ab5bf6074a30b5d322c422
+// SOURCE SIZE: 23,811 bytes | SHA-256: ea7cd4e3be6e20249bb5dd5897cb4808f147d08fcecffa13e34b0618552bad31
 // ============================================================================
 /**
  * ==============================================================================================
@@ -23514,7 +23604,7 @@ if (typeof window !== 'undefined') {
  * Chuẩn hóa vĩnh viễn theo chỉ đạo của Giám Đốc Nguyễn Viết Nghĩa (Từ công trình thực tế Nhà Anh Nam 06/11/2026).
  * Quy cách khổ ván chuẩn: 1220mm x 2440mm = 2.9768 m2 / tấm.
  * Đơn vị pháp lý: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931).
- * Tổ hợp VP & Xưởng: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.
+ * Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.
  * ==============================================================================================
  */
 
@@ -31485,7 +31575,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 40/49] w48_delta_cursor_inspector.js
-// SOURCE SIZE: 43,641 bytes | SHA-256: 1be93ecf43dc7f8cb280d7491b6159a171dfc93f899597787e9f82bf9fdc8341
+// SOURCE SIZE: 43,642 bytes | SHA-256: d261b0fadd051abf4b1c04f380c9724b6532d7744446aa646025bc9263ca4f41
 // ============================================================================
 /**
  * ======================================================================================
@@ -32129,7 +32219,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
           <!-- BANNER NGUYÊN LÝ KỶ LUẬT THÉP -->
           <div class="pg-w48-banner-info">
-            <strong>Kỷ Luật Bắt Trọn Chùm Ảnh Hóa Đơn:</strong> Khi nhân viên hoặc NCC gửi 5 - 15 ảnh hóa đơn/UNC cùng 1 giây trên Zalo, con trỏ thời gian truyền thống thường bị nuốt mất các ảnh sau. Cơ chế <code>Delta-Cursor</code> sinh khóa định danh tổ hợp <code>filename|size|mtime</code> và <code>timestamp_sender_group_type</code>, lưu trữ trực tiếp vào <code>zalo_seen_cursor.json</code> để đảm bảo <strong>100% không trùng lặp và không bỏ sót bất kỳ hóa đơn nào</strong>.
+            <strong>Kỷ Luật Bắt Trọn Chùm Ảnh Hóa Đơn:</strong> Khi nhân viên hoặc NCC gửi 5 - 15 ảnh hóa đơn/UNC cùng 1 giây trên Zalo, con trỏ thời gian truyền thống thường bị nuốt mất các ảnh sau. Cơ chế <code>Delta-Cursor</code> sinh khóa định danh kết hợp <code>filename|size|mtime</code> và <code>timestamp_sender_group_type</code>, lưu trữ trực tiếp vào <code>zalo_seen_cursor.json</code> để đảm bảo <strong>100% không trùng lặp và không bỏ sót bất kỳ hóa đơn nào</strong>.
           </div>
 
           <!-- KPI STATS -->
@@ -33154,7 +33244,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 42/49] w51_luxury_3d_showroom.js
-// SOURCE SIZE: 68,505 bytes | SHA-256: 164857a9673eb7bf46cc85a301194b1b806bc86a51637e25537ffdd09cd29fb8
+// SOURCE SIZE: 68,462 bytes | SHA-256: 2e753564da17b5effe3949f6a404d4568fdaa5bd411b8629c235ee3113b26c3c
 // ============================================================================
 /**
  * ============================================================================
@@ -33169,12 +33259,12 @@ if (GetForegroundWindow() === hZaloWnd) {
  * - Mã số ĐKKD/HKD & MST: 042203002931
  * - Đại diện pháp luật: Nguyễn Trọng Nghĩa
  * - Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * - Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia:
+ * - Xưởng sản xuất Nội thất Phú Gia:
  *   Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Hotline chuẩn duy nhất: 0986.722.324
  * 
  * TUÂN THỦ HIẾN PHÁP KỶ LUẬT THÉP:
- * 1. Chuẩn thương hiệu & pháp lý: 100% đúng tên, MST, hotline, địa chỉ Tổ hợp Văn phòng & Nhà máy.
+ * 1. Chuẩn thương hiệu & pháp lý: 100% đúng tên, MST, hotline, địa chỉ Xưởng sản xuất Nội thất Phú Gia.
  *    Tuân thủ nghiêm ngặt Hiến pháp Kỷ luật Thép Phú Gia.
  * 2. Kỷ luật tàng hình (Stealth Protocol): Không cướp focus, không pop-up gián đoạn công việc.
  * 3. Kỷ luật chống báo cáo láo (Zero-Trust Audit): Tính toán định mức & chi phí thực tế.
@@ -33210,7 +33300,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     businessLicense: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
     registeredOffice: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
-    factoryComplex: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    factoryComplex: 'Xưởng sản xuất Nội thất Phú Gia',
     tradingAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324',
     website: 'https://pghome.vn'
@@ -34709,7 +34799,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 43/49] w52_cad_bom_instant_quote.js
-// SOURCE SIZE: 100,869 bytes | SHA-256: 51140155267690c0b7401f394e2576bf1bf0cd33d120b0a4eaa3dde751b012fd
+// SOURCE SIZE: 100,839 bytes | SHA-256: 3558b3058086975d70021b36e40e5674c041be3a73fa2cdffd3182a5bce458af
 // ============================================================================
 /**
  * =================================================================================================
@@ -34722,7 +34812,7 @@ if (GetForegroundWindow() === hZaloWnd) {
  * - Thương hiệu thương mại: PG HOME LUXURY
  * - Mã số ĐKKD/MST: 042203002931 (Đăng ký lần đầu: 13/01/2025 - Đại diện: Nguyễn Trọng Nghĩa)
  * - Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * - Tổ hợp Văn phòng & Nhà máy Sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ * - Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Hotline chuẩn: 0986.722.324
  * - Giám đốc Điều hành: Nguyễn Viết Nghĩa
  * =================================================================================================
@@ -34769,7 +34859,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     DIRECTOR: 'Nguyễn Viết Nghĩa',
     REGISTERED_ADDRESS: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
     TRADE_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
-    FACTORY_TITLE: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    FACTORY_TITLE: 'Xưởng sản xuất Nội thất Phú Gia',
     HOTLINE: '0986.722.324',
     HOTLINE_NUMERIC: '0986722324',
     EMAIL: 'noithatphugiahatinh@gmail.com',
@@ -36503,7 +36593,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 44/49] w53_zalo_hybrid_rag_copilot.js
-// SOURCE SIZE: 72,273 bytes | SHA-256: f15cbe2764204eef349b6596d5b59f986724be120ef07f9b841a5270b9809f59
+// SOURCE SIZE: 72,228 bytes | SHA-256: 824f5765415cfba532d07ff778ff7610682dbafdaca835120f6bc44ba3cb3c9a
 // ============================================================================
 /**
  * ============================================================================
@@ -36762,7 +36852,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         vat_lieu: 'Thùng tủ WPB chống nước Picomat / Melamine Vanachai Thái Lan / Plywood A1',
         canh_tu: 'Gỗ Óc Chó tự nhiên Bắc Mỹ / Acrylic bóng gương không line Livas',
         phu_kien: 'Ray trượt giảm chấn, bản lề inox 304 NCC Quốc Tâm / Hafele',
-        thuong_hieu: 'PG Home Luxury - Tổ hợp VP & Nhà máy Ngõ 49 Trương Quốc Dụng'
+        thuong_hieu: 'PG Home Luxury - Xưởng sản xuất Ngõ 49 Trương Quốc Dụng'
       },
       content: 'Biểu mẫu dự toán tủ bếp và nội thất gỗ Óc Chó chuẩn Phú Gia: Thùng tủ dưới dùng WPB chống thấm tuyệt đối (1.45 tấm/md), thùng trên dùng MDF chống ẩm (1.04 tấm/md). Cánh tủ gỗ Óc Chó tự nhiên hoàn thiện sơn PU Inchem Đức Lĩnh hoặc cánh Acrylic Livas.',
       keywords: 'bao gia tu bep go oc cho go thit wpb vanachai thai lan picomat livas quoc tam mau du toan noi that phu gia'
@@ -36803,7 +36893,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/HOP_DONG_LAO_DONG_XUONG_DONG_BHXH_TOI_THIEU.docx',
       entities: {
         don_vi: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
-        dia_chi_lam_viec: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng',
+        dia_chi_lam_viec: 'Xưởng sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng',
         quy_dinh: 'Bảo vệ quyền lợi BHXH tối thiểu cho anh em thợ và nhân viên văn phòng'
       },
       content: 'Mẫu hợp đồng lao động chuẩn đóng BHXH tối thiểu theo quy định nhà nước. Áp dụng cho thợ xưởng sản xuất và nhân sự điều hành văn phòng Phú Gia. Cam kết minh bạch, giữ vững quỹ nòng cốt thợ xưởng.',
@@ -36828,7 +36918,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         dia_chi_dkkd: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
         to_hop_nha_may: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh'
       },
-      content: 'Hồ sơ pháp lý chuẩn duy nhất: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng. Mã số thuế / ĐKKD: 042203002931. Đại diện: Nguyễn Trọng Nghĩa. Văn phòng & Tổ hợp Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.',
+      content: 'Hồ sơ pháp lý chuẩn duy nhất: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng. Mã số thuế / ĐKKD: 042203002931. Đại diện: Nguyễn Trọng Nghĩa. Văn phòng & Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.',
       keywords: 'giay phep dang ky kinh doanh dkkd mst 042203002931 nguyen trong nghia ngo 49 truong quoc dung thanh sen ha tinh 0986722324'
     },
     {
@@ -36887,7 +36977,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       entities: {
         group_id: 'g7081961912632715916',
         thanh_vien_chinh: 'Hào (Thợ nòng cốt), Hòa (Thợ nòng cốt), Thoan (Thợ phụ)',
-        dia_diem: 'Tổ hợp Nhà máy Sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng'
+        dia_diem: 'Xưởng sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng'
       },
       content: 'Nhóm làm việc hàng ngày của tổ thợ xưởng sản xuất: Báo cáo chấm công điểm danh, nhận bản vẽ gia công cắt dán nẹp, thông báo xuất kho vật tư và quỹ thợ nòng cốt 20k/công tích lũy đến tất niên.',
       keywords: 'nhom zalo to tho xuong san xuat hao hoa thoan quy tho nong cot 20k cham cong diem danh'
@@ -37225,7 +37315,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     } else if (qLower.includes('tu bep') || qLower.includes('oc cho') || qLower.includes('bao gia')) {
       executiveNarrative = `Báo cáo Giám Đốc: Đã tra cứu dữ liệu định mức và báo giá tủ bếp - nội thất gỗ Óc Chó chuẩn Phú Gia. Đơn giá tủ bếp chuẩn thùng WPB chống nước Picomat / MDF Vanachai Thái Lan dao động từ 5.500.000 đ - 9.800.000 đ/md. Đơn hàng tiêu biểu: Dự toán nhà anh Nam đạt 314.797.000 đ (chuẩn hóa tỷ lệ cost vật tư + thợ <= 54%). Toàn bộ hồ sơ bóc tách khớp 100% với file Excel gốc.`;
     } else if (qLower.includes('hop dong') || qLower.includes('thi cong') || qLower.includes('bac phat')) {
-      executiveNarrative = `Báo cáo Giám Đốc: Hợp đồng trọng điểm nhà Bác Phát (Đường 26/03, TP Hà Tĩnh) tổng giá trị 220.000.000 đ đã thu tạm ứng 50% (110.000.000 đ), chuẩn bị thu 50% còn lại (110.000.000 đ) khi hoàn thành lắp đặt và ký biên bản bàn giao. Mọi hợp đồng pháp lý của Phú Gia đều mang mã số thuế HKD 042203002931, địa chỉ Tổ hợp VP & Nhà máy tại Ngõ 49 Trương Quốc Dụng.`;
+      executiveNarrative = `Báo cáo Giám Đốc: Hợp đồng trọng điểm nhà Bác Phát (Đường 26/03, TP Hà Tĩnh) tổng giá trị 220.000.000 đ đã thu tạm ứng 50% (110.000.000 đ), chuẩn bị thu 50% còn lại (110.000.000 đ) khi hoàn thành lắp đặt và ký biên bản bàn giao. Mọi hợp đồng pháp lý của Phú Gia đều mang mã số thuế HKD 042203002931, địa chỉ Xưởng sản xuất tại Ngõ 49 Trương Quốc Dụng.`;
     } else if (qLower.includes('danh ba') || qLower.includes('zalo') || qLower.includes('nhom')) {
       executiveNarrative = `Báo cáo Giám Đốc: Hệ thống giám sát ngầm ghi nhận 175 nhóm Zalo công việc và 157 cuộc trò chuyện. Nhóm cốt lõi "Điều Hành Xưởng & Công Trình Trọng Điểm" (1.477 tệp media) và nhóm "Tổ Thợ Xưởng (Hào, Hòa, Thoan)" hoạt động liên tục. Hotline liên hệ chuẩn duy nhất: 0986.722.324.`;
     } else {
@@ -38268,7 +38358,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 45/49] w54_einvoice_3way_audit.js
-// SOURCE SIZE: 120,707 bytes | SHA-256: eb479979f344eb5df8e676186b3e1d304e377c749ca3068bcd4a7cfaa62c5776
+// SOURCE SIZE: 121,368 bytes | SHA-256: 173824809cfc168a2008816f0d9575f04e0d66826e2e6010737f0f29cccba0b0
 // ============================================================================
 /**
  * ====================================================================================================
@@ -38332,7 +38422,9 @@ if (GetForegroundWindow() === hZaloWnd) {
     LEGAL_REPRESENTATIVE: "Nguyễn Trọng Nghĩa",
     REGISTERED_ADDRESS: "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
     TRADE_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-    FACTORY_FACILITY_TITLE: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    WORKSHOP_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
+    OFFICE_ADDRESS: "35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh",
+    FACTORY_FACILITY_TITLE: "Xưởng sản xuất Nội thất Phú Gia",
     HOTLINE: "0986.722.324",
     HOTLINE_NUMERIC: "0986722324",
     EMAIL: "noithatphugiahatinh@gmail.com"
@@ -38340,6 +38432,13 @@ if (GetForegroundWindow() === hZaloWnd) {
 
   // Bộ quy tắc phát hiện vi phạm pháp lý & thương hiệu
   const LEGAL_VIOLATION_RULES = Object.freeze([
+    {
+      id: 'ERR_PROHIBITED_TO_HOP',
+      severity: 'WARNING',
+      title: 'Danh xưng cấm: "Tổ hợp" (Bố chốt 13/11/2026)',
+      pattern: /Tổ\s*hợp\s*(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất)?/i,
+      message: 'CẢNH BÁO DANH XƯNG (Bố chốt 13/11/2026): CẤM dùng danh xưng "Tổ hợp". Bắt buộc dùng đúng danh xưng: "Xưởng sản xuất Nội thất Phú Gia" (Ngõ 49 Trương Quốc Dụng) và "Văn phòng" (35 Đồng Quế).'
+    },
     {
       id: 'ERR_OLD_ADDRESS_NGO_DUC_KE',
       severity: 'CRITICAL',
@@ -38366,7 +38465,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       severity: 'WARNING',
       title: 'Danh xưng hạ cấp: "xưởng mộc"',
       pattern: /(?:xưởng\s*mộc\s*Phú\s*Gia|xưởng\s*mộc)/i,
-      message: 'CẢNH BÁO DANH XƯNG: Cấm gọi hạ cấp là "xưởng mộc". Bắt buộc dùng đúng danh xưng: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia".'
+      message: 'CẢNH BÁO DANH XƯNG: Cấm gọi hạ cấp là "xưởng mộc". Bắt buộc dùng đúng danh xưng: "Xưởng sản xuất Nội thất Phú Gia".'
     },
     {
       id: 'ERR_FAKE_TAX_CODE_VINH_PHUC',
@@ -38398,7 +38497,7 @@ if (GetForegroundWindow() === hZaloWnd) {
   const DEFAULT_3WAY_MATCH_DATA = {
     meta: {
       report_title: "Báo Cáo Đối Soát Kế Toán 3 Chiều (PO <-> Hóa Đơn e-Invoice <-> UNC Ngân Hàng)",
-      unit_name: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+      unit_name: "Xưởng sản xuất Nội thất Phú Gia",
       entity_legal: LEGAL_STANDARD.ENTITY_NAME,
       brand_trade: LEGAL_STANDARD.OFFICIAL_TRADE_NAME,
       tax_code: LEGAL_STANDARD.TAX_CODE,
@@ -39285,7 +39384,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       if (containsTruongQuocDung && (containsNgo49 || containsNgo53)) {
         checks.push({
           id: 'CHECK_BUYER_ADDR',
-          name: 'Địa chỉ Bên Mua (Tổ hợp VP & Nhà máy)',
+          name: 'Địa chỉ Bên Mua (Xưởng sản xuất)',
           status: 'PASS',
           actual: buyerAddr,
           expected: LEGAL_STANDARD.TRADE_ADDRESS,
@@ -40707,7 +40806,8 @@ if (GetForegroundWindow() === hZaloWnd) {
               <li><strong>Mã Số Thuế / HKD:</strong> <span style="font-family: monospace; color: #059669; font-weight: 700;">${LEGAL_STANDARD.TAX_CODE}</span></li>
               <li><strong>Đại diện pháp luật:</strong> ${LEGAL_STANDARD.LEGAL_REPRESENTATIVE}</li>
               <li><strong>Địa chỉ ĐKKD:</strong> ${LEGAL_STANDARD.REGISTERED_ADDRESS}</li>
-              <li><strong>Tổ hợp VP &amp; Nhà máy:</strong> ${LEGAL_STANDARD.TRADE_ADDRESS}</li>
+              <li><strong>Xưởng sản xuất:</strong> ${LEGAL_STANDARD.TRADE_ADDRESS}</li>
+              <li><strong>Văn phòng:</strong> ${LEGAL_STANDARD.OFFICE_ADDRESS}</li>
               <li><strong>Hotline:</strong> <strong>${LEGAL_STANDARD.HOTLINE}</strong></li>
             </ul>
           </div>
@@ -40718,7 +40818,7 @@ if (GetForegroundWindow() === hZaloWnd) {
               <li><strong>CẤM 35 Ngô Đức Kế:</strong> Đây là địa chỉ cũ! Phú Gia không ở Ngô Đức Kế (chỉ có NCC Phụ Kiện Quốc Tâm ở 56 Ngô Đức Kế).</li>
               <li><strong>CẤM đường Hàm Nghi:</strong> Không có bất kỳ cơ sở nào ở Hàm Nghi.</li>
               <li><strong>CẤM Trương Quốc Dung:</strong> Sai chính tả thiếu dấu Ứ (bắt buộc Trương Quốc Dụng).</li>
-              <li><strong>CẤM "xưởng mộc":</strong> Phải dùng "Tổ hợp Văn phòng &amp; Nhà máy Sản xuất Nội thất Phú Gia".</li>
+              <li><strong>CẤM "xưởng mộc" &amp; CẤM "Tổ hợp":</strong> Phải dùng "Xưởng sản xuất Nội thất Phú Gia".</li>
               <li><strong>CẤM MST giả:</strong> Tuyệt đối cấm MST Vĩnh Phúc 2500732386 hoặc 3002228888.</li>
               <li><strong>CẤM Hotline sai:</strong> 0973.562.789, 0912.345.678, 0988.888.999...</li>
             </ul>
@@ -41187,10 +41287,9 @@ if (GetForegroundWindow() === hZaloWnd) {
   };
 }));
 
-
 // ============================================================================
 // [MODULE 46/49] w55_workshop_oee_dashboard.js
-// SOURCE SIZE: 58,441 bytes | SHA-256: 26be6b0d3ddee03ead30d901dc567ec867b44f3ea2e0a8b669102f3dab81c64e
+// SOURCE SIZE: 58,413 bytes | SHA-256: 19ace56e3ba781b5b57ac8efaea730562424aa93a0e65b97ff8361a60c97e731
 // ============================================================================
 /**
  * MODULE W55: BẢNG ĐIỀU KHIỂN CHẤM CÔNG AI & HIỆU SUẤT OEE MÁY SẢN XUẤT THỜI GIAN THỰC
@@ -41202,11 +41301,11 @@ if (GetForegroundWindow() === hZaloWnd) {
  * Mã số ĐKKD/HKD & MST: 042203002931
  * Đại diện pháp luật: Nguyễn Trọng Nghĩa
  * Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ * Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * Hotline chuẩn duy nhất: 0986.722.324
  *
  * TUÂN THỦ HIẾN PHÁP KỶ LUẬT THÉP:
- * 1. Kỷ luật Thương hiệu & Pháp lý: Chuẩn chỉ 100% địa chỉ, MST, Hotline, đúng danh xưng Tổ hợp Văn phòng & Nhà máy Sản xuất.
+ * 1. Kỷ luật Thương hiệu & Pháp lý: Chuẩn chỉ 100% địa chỉ, MST, Hotline, đúng danh xưng Xưởng sản xuất Nội thất Phú Gia.
  * 2. Kỷ luật Tàng hình (Stealth Protocol): Không pop up, không cướp focus, hoạt động an toàn nền tảng web.
  * 3. Kỷ luật Chống báo cáo láo (Zero-Trust Audit): Tính toán OEE thực tế = A × P × Q từ tham số đo kiểm.
  * 4. Kỷ luật Bảo vệ Hạ tầng: Tối ưu hiệu năng, không rò rỉ bộ nhớ, giao diện Pure SVG/JS không phụ thuộc thư viện ngoài.
@@ -41240,7 +41339,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     taxId: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
     registeredOffice: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
-    factoryComplex: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    factoryComplex: 'Xưởng sản xuất Nội thất Phú Gia',
     tradingAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324'
   };
@@ -41303,7 +41402,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       code: 'CAM-DRILL-03',
       name: 'Máy Khoan Cam CNC 6 Mặt',
       type: 'Khoan định vị liên kết chốt cam tự động',
-      operator: 'Lê Văn Thoan',
+      operator: 'Hoàng Công Vũ',
       status: 'STANDBY',
       plannedMins: 480,
       operatingMins: 395,
@@ -41386,15 +41485,15 @@ if (GetForegroundWindow() === hZaloWnd) {
     },
     {
       id: 'NV04',
-      name: 'Lê Văn Thoan',
-      role: 'Thợ Vận Hành Khoan Cam CNC',
+      name: 'Hoàng Công Vũ',
+      role: 'Kỹ Thuật Khoan Cam CNC & Bóc Tách',
       group: 'Tổ Gia Công Cơ Giới',
       station: 'Máy Khoan Cam CNC 6 Mặt',
       checkInTime: '07:29:12',
       status: 'PRESENT',
       confidence: 98.7,
       standardHours: 8.0,
-      otHours: 0.5,
+      otHours: 0.0,
       terminal: 'Cổng Chính - Ngõ 49 Trương Quốc Dụng',
       avatar: '👷'
     },
@@ -41414,8 +41513,8 @@ if (GetForegroundWindow() === hZaloWnd) {
     },
     {
       id: 'NV06',
-      name: 'Tuấn Anh',
-      role: 'Kỹ Thuật Lắp Ráp & KCS',
+      name: 'Lê Tuấn Anh',
+      role: 'Kỹ Thuật Đóng Gói & Lắp Ráp KCS',
       group: 'Tổ KCS & Đóng Gói',
       station: 'Trạm 6: Lắp Ráp & Nghiệm Thu KCS',
       checkInTime: '07:33:02',
@@ -42303,7 +42402,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 47/49] w56_realtime_crdt_client.js
-// SOURCE SIZE: 86,787 bytes | SHA-256: 254b633b2f24dd3f38161bc8ceba32e3c67d7c587d67493e4d089e6870d6511f
+// SOURCE SIZE: 86,735 bytes | SHA-256: 39e0b86535339bd6e9880808547d282b3484d030b834574510ee6c38f4a622d9
 // ============================================================================
 /**
  * =========================================================================================
@@ -42315,7 +42414,7 @@ if (GetForegroundWindow() === hZaloWnd) {
  * Mã số HKD / MST: 042203002931 | Đại diện: Nguyễn Trọng Nghĩa
  * Hotline duy nhất: 0986.722.324
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
- * Cơ sở sản xuất: Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia
+ * Cơ sở sản xuất: Xưởng sản xuất Nội thất Phú Gia
  * =========================================================================================
  * 
  * MODULE W56: WEB ERP REAL-TIME SSE & FIELD-LEVEL LWW-ELEMENT-SET CRDT CLIENT
@@ -42361,7 +42460,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         REGISTRATION_DATE: "13/01/2025",
         REPRESENTATIVE: "Nguyễn Trọng Nghĩa",
         TRADE_ADDRESS: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-        FACILITY: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+        FACILITY: "Xưởng sản xuất Nội thất Phú Gia",
         HOTLINE: "0986.722.324",
         VERSION: "2.8.0-R08",
         CRDT_BUS_NAME: "pg_erp_crdt_bus",
@@ -44356,7 +44455,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 48/49] w57_cnc_nesting_qr_offcut.js
-// SOURCE SIZE: 80,191 bytes | SHA-256: 8d9d035a4cc65c402f05fd4c2d90deda262cd04cbfe94116d35413b0af201f05
+// SOURCE SIZE: 80,111 bytes | SHA-256: 07817d8e8f50cd23e21651041c4c7d38ee8290a6d8273204f7cc166277a7b0d9
 // ============================================================================
 /**
  * ==============================================================================================
@@ -44367,9 +44466,9 @@ if (GetForegroundWindow() === hZaloWnd) {
  * Thương hiệu: CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY
  * Mã số HKD / MST: 042203002931 (ĐKKD: 13/01/2025 - Đại diện: Nguyễn Trọng Nghĩa)
  * Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
- * Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
+ * Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * Hotline duy nhất: 0986.722.324
- * Danh xưng chuẩn duy nhất: "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia"
+ * Danh xưng chuẩn duy nhất: "Xưởng sản xuất Nội thất Phú Gia"
  * ==============================================================================================
  * TÍNH NĂNG CHÍNH:
  * 1. Sơ đồ cắt ván 2D Interactive trên HTML5 Canvas tỉ lệ chuẩn (1220 x 2440 mm).
@@ -44404,7 +44503,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     HOTLINE: '0986.722.324',
     FACTORY_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     REGISTERED_ADDRESS: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
-    FACILITY_NAME: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia',
+    FACILITY_NAME: 'Xưởng sản xuất Nội thất Phú Gia',
 
     // Thông số ván công nghiệp tiêu chuẩn
     SHEET: {
@@ -46220,7 +46319,7 @@ if (GetForegroundWindow() === hZaloWnd) {
             <div><b>Đơn vị:</b> ${FACTORY_CONFIG.LEGAL_NAME}</div>
             <div><b>Thương hiệu:</b> <span style="color:#38bdf8; font-weight:bold;">${FACTORY_CONFIG.BRAND_NAME}</span> (${FACTORY_CONFIG.COMPANY_TITLE})</div>
             <div><b>Mã số thuế / HKD:</b> ${FACTORY_CONFIG.TAX_ID}</div>
-            <div><b>Tổ hợp sản xuất:</b> ${FACTORY_CONFIG.FACILITY_NAME}</div>
+            <div><b>Xưởng sản xuất:</b> ${FACTORY_CONFIG.FACILITY_NAME}</div>
             <div><b>Địa chỉ giao dịch:</b> ${FACTORY_CONFIG.FACTORY_ADDRESS}</div>
             <div><b>Hotline:</b> <span style="color:#facc15; font-weight:bold;">${FACTORY_CONFIG.HOTLINE}</span></div>
             <div style="margin-top:12px; padding:10px; background:#1e293b; border-radius:6px; border-left:4px solid #38bdf8; font-size:12px;">
@@ -46480,7 +46579,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 49/49] w50_master_hub_loader.js
-// SOURCE SIZE: 30,008 bytes | SHA-256: 8087ba50cf2e5ab19d1d991a93c241e4064654b1ae328bfafb399c988f2db92e
+// SOURCE SIZE: 29,430 bytes | SHA-256: 46925635430e6d077e5b3de794e15ac1db7314dc1c4c5da2bfd75e52eb92aa19
 // ============================================================================
 /**
  * ============================================================================
@@ -46573,7 +46672,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         'W52': { name: 'CAD/DXF/Bazis BOM Instant Quote', group: 'R&D_PHASE2', desc: 'Bóc tách bản vẽ DXF/XML tự động & Báo giá 3 cấp < 15 giây' },
         'W53': { name: 'Zalo Hybrid RAG AI Copilot', group: 'R&D_PHASE2', desc: 'Trợ lý AI tra cứu ngữ nghĩa Hybrid RRF (BM25 + Vector 384d)' },
         'W54': { name: 'e-Invoice XML & 3-Way Match Audit', group: 'R&D_PHASE2', desc: 'Bóc tách Hóa đơn điện tử XML Tổng Cục Thuế & Đối soát 3 chiều' },
-        'W55': { name: 'Workshop AI OEE & Face Attendance', group: 'R&D_PHASE2', desc: 'Chấm công AI Face 512d & Đo hiệu suất OEE 5 máy Tổ hợp Nhà máy' },
+        'W55': { name: 'Workshop AI OEE & Face Attendance', group: 'R&D_PHASE2', desc: 'Chấm công AI Face 512d & Đo hiệu suất OEE 5 máy Xưởng sản xuất' },
         'W56': { name: 'Real-Time CRDT & HLC Sync Engine', group: 'R&D_PHASE2', desc: 'Đồng bộ đa thiết bị tức thời LWW-Element-Set CRDT + SSE' },
         'W57': { name: '2D CNC Guillotine Nesting & QR Offcut', group: 'R&D_PHASE2', desc: 'Tối ưu cắt ván 2D MaxRects-BSSF & Định danh QR phôi ván dư' }
     };

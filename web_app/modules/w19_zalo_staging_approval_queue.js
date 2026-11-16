@@ -3,7 +3,7 @@
  * MODULE W19: HÀNG ĐỢI DUYỆT NHANH HỘP THƯ CHỜ ZALO (ZALO STAGING APPROVAL QUEUE)
  * PG HOME LUXURY - HỘ KINH DOANH PHÚ GIA (MST: 042203002931)
  * -----------------------------------------------------------------------------------------
- * Bản quyền: Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia
+ * Bản quyền: Xưởng sản xuất Nội thất Phú Gia
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
  * 
  * NGUYÊN TẮC QUẢN TRỊ & LUẬT SẮT GIÁM ĐỐC:
@@ -939,7 +939,7 @@
           </div>
           <div class="pg-w19-brand-meta">
             <strong>HỘ KINH DOANH PHÚ GIA</strong> (MST: 042203002931)<br>
-            Hotline: 0986.722.324 | Tổ hợp Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh
+            Hotline: 0986.722.324 | Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh
           </div>
         </div>
 

@@ -3,7 +3,7 @@
 """
 ================================================================================
 CÔNG TY CP PHÚ GIA VIỆT NAM / PG HOME LUXURY
-Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia
+Xưởng sản xuất Nội thất Phú Gia
 Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
 Hotline: 0986.722.324 | MST: 042203002931
 ================================================================================
