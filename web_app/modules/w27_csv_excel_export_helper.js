@@ -167,8 +167,9 @@
       return '""';
     }
     let str = String(val);
-    // Chống CSV Formula Injection (=, +, -, @, \t, \r ở đầu chuỗi không phải số âm hợp lệ)
-    if (/^[=+\-@\t\r]/.test(str) && !/^-[0-9]+(\.[0-9]+)?$/.test(str)) {
+    const trimmed = str.trimStart();
+    // Chống CSV Formula Injection (=, +, -, @, \t, \r, |, % ở đầu chuỗi không phải số âm hợp lệ)
+    if (/^[=+\-@\t\r|%]/.test(trimmed) && !/^-[0-9]+(\.[0-9]+)?$/.test(trimmed)) {
       str = "'" + str;
     }
     if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
@@ -408,7 +409,7 @@
       escapeCSV(""),
       escapeCSV("Quản lý xưởng: Nguyễn Văn Thái"),
       escapeCSV(""),
-      escapeCSV("Giám Đốc phê duyệt: Nguyễn Viết Nghĩa")
+      escapeCSV("Giám Đốc phê duyệt: Nguyễn Trọng Nghĩa")
     ].join(','));
 
     const csvContent = csvLines.join('\r\n');

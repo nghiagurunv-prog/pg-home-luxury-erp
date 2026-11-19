@@ -93,7 +93,33 @@ process.stdout.write(JSON.stringify(failed));
         if rt_res.returncode != 0:
             return False, f"Lỗi thực thi Runtime VM / TDZ / Render: {rt_res.stderr.strip() or rt_res.stdout.strip()}"
 
-    return True, f"Tất cả {len(js_files)} file .js (Local Vault + Deploy + API) đều đạt chuẩn cú pháp (0 SyntaxError) & vượt qua bài kiểm thử thực thi Runtime VM (0 TDZ/TypeError)."
+    # 2. Kiểm tra cú pháp Python AST cho các file script trọng yếu (tools, server, monitor, build, update)
+    import ast
+    py_targets = (
+        glob.glob(os.path.join(ROOT_DIR, "tools", "*.py"))
+        + [os.path.join(ROOT_DIR, "web_app", "server.py")]
+        + glob.glob(os.path.join(ROOT_DIR, "monitor_*.py"))
+        + glob.glob(os.path.join(ROOT_DIR, "build_*.py"))
+        + glob.glob(os.path.join(ROOT_DIR, "update_*.py"))
+    )
+    py_failed = []
+    py_scanned_count = 0
+    for pf in sorted(set(py_targets)):
+        if not os.path.isfile(pf):
+            continue
+        py_scanned_count += 1
+        try:
+            with open(pf, "r", encoding="utf-8", errors="replace") as pff:
+                py_code = pff.read()
+            ast.parse(py_code, filename=pf)
+        except SyntaxError as se:
+            py_failed.append(f"{os.path.basename(pf)} (dòng {se.lineno}): {se.msg}")
+        except Exception as pe:
+            py_failed.append(f"{os.path.basename(pf)}: {pe}")
+    if py_failed:
+        return False, f"Lỗi cú pháp Python tại: {', '.join(py_failed)}"
+
+    return True, f"Tất cả {len(js_files)} file .js và {py_scanned_count} file Python trọng yếu đều đạt chuẩn cú pháp (0 SyntaxError) & vượt qua kiểm thử Runtime VM (0 TDZ/TypeError)."
 
 
 def check_gate_2_two_edition_isolation():
@@ -162,7 +188,10 @@ def check_gate_3_legal_brand():
     with open(index_path, "r", encoding="utf-8") as f:
         index_html = f.read()
 
-    forbidden = ["35 Ngô Đức Kế", "Trương Quốc Dung", "xưởng mộc", "0973.562.789", "0912.345.678", "2500732386"]
+    forbidden = [
+        "35 Ngô Đức Kế", "Trương Quốc Dung", "xưởng mộc", "0973.562.789", "0912.345.678", "2500732386",
+        "Tổ hợp Văn phòng", "Tổ hợp Nhà máy", "Hàm Nghi"
+    ]
     found_forbidden = []
     for word in forbidden:
         if word.lower() in index_html.lower():
@@ -368,14 +397,14 @@ def check_gate_6_local_server():
 
 
 def check_gate_7_permanent_cloud():
-    """Cổng 7: Kiểm tra thực tế đường dẫn Cloud GitHub Pages trả về HTTP 200 OK (Cấm báo PASS khi 404; có TTL cache 15 phút & đối chứng GitHub Raw CDN khi dính Varnish HTTP 429)"""
+    """Cổng 7: Kiểm tra thực tế đường dẫn Cloud GitHub Pages trả về HTTP 200 OK (Cấm báo PASS khi 404; có TTL cache 60s & đối chứng GitHub Raw CDN khi dính Varnish HTTP 429)"""
     now = time.time()
-    # 1. TTL Cache 15 phút để tránh spam làm GitHub Pages khóa IP (HTTP 429)
+    # 1. TTL Cache 60s để tránh spam làm GitHub Pages khóa IP (HTTP 429)
     if os.path.exists(CLOUD_HEALTH_CACHE):
         try:
             with open(CLOUD_HEALTH_CACHE, "rb") as cf:
                 cached = json.loads(cf.read())
-            if now - float(cached.get("ts", 0)) < 900 and int(cached.get("size", 0)) > 50000:
+            if now - float(cached.get("ts", 0)) < 60 and int(cached.get("size", 0)) > 50000:
                 return True, f"Cloud GitHub Pages ({CLOUD_URL}) sống 100% HTTP 200 OK ({cached['size']:,} bytes, TTL cache)."
         except Exception:
             pass
@@ -417,8 +446,9 @@ def check_gate_7_permanent_cloud():
 
 def main():
     t0 = time.time()
+    fast_mode = "--fast" in sys.argv[1:]
     print("=" * 78)
-    print("🛡️  SOP PRE-RESPONSE GATEKEEPER — KIỂM ĐỊNH TỰ ĐỘNG TRƯỚC KHI BÁO CÁO BỐ")
+    print(f"🛡️  SOP PRE-RESPONSE GATEKEEPER ({'FAST LOCAL MODE' if fast_mode else 'FULL FORENSIC MODE'}) — KIỂM ĐỊNH TỰ ĐỘNG")
     print("=" * 78)
 
     gates = [
@@ -428,8 +458,9 @@ def main():
         ("Cổng 4 [Cô Lập In Ấn 100%]", check_gate_4_print_isolation),
         ("Cổng 5 [Chống Hồi Quy & Bảo Toàn Dự Án]", check_gate_5_zero_regression_integrity),
         ("Cổng 6 [Local Server 8080 & 403 Guard]", check_gate_6_local_server),
-        ("Cổng 7 [Cloud Vĩnh Viễn Render]", check_gate_7_permanent_cloud),
     ]
+    if not fast_mode:
+        gates.append(("Cổng 7 [Cloud Vĩnh Viễn Render]", check_gate_7_permanent_cloud))
 
     results = {}
     with ThreadPoolExecutor(max_workers=5) as pool:

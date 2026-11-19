@@ -32,13 +32,13 @@
     companyName: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
     taxCode: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
-    director: 'Nguyễn Viết Nghĩa',
+    director: 'Nguyễn Trọng Nghĩa',
     address: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324'
   });
 
   const ROLES = Object.freeze({
-    ADMIN: 'ADMIN',                     // 1. Giám Đốc (Nguyễn Viết Nghĩa / Nguyễn Trọng Nghĩa)
+    ADMIN: 'ADMIN',                     // 1. Giám Đốc (Nguyễn Trọng Nghĩa / Nguyễn Trọng Nghĩa)
     XUONG_VATTU: 'XUONG_VATTU',         // 2. Kỹ Thuật & Vật Tư Xưởng (Vũ)
     VANPHONG_SALE: 'VANPHONG_SALE',     // 3. Sale Admin & Văn Phòng (Hiệp)
     DU_TOAN_SALE: 'DU_TOAN_SALE'        // 4. Dự Toán Nhà Ở & Khởi Tạo Dự Án Báo Giá (Hiệp & Dũng)
@@ -173,7 +173,7 @@
     {
       id: 'USR-ADMIN-01',
       username: 'giamdoc.nghia',
-      fullName: 'Nguyễn Viết Nghĩa',
+      fullName: 'Nguyễn Trọng Nghĩa',
       email: 'nghia.giamdoc@pghome.vn',
       phone: '0986.722.324',
       role: ROLES.ADMIN,
@@ -413,7 +413,7 @@
     if (u.status === ACCOUNT_STATUS.PENDING) {
       return {
         allowed: false,
-        reason: 'Tài khoản của bạn đang ở trạng thái CHỜ PHÊ DUYỆT (PENDING). Vui lòng đợi Giám Đốc Nguyễn Viết Nghĩa kích hoạt tại tab "Phân Quyền Nhân Sự".',
+        reason: 'Tài khoản của bạn đang ở trạng thái CHỜ PHÊ DUYỆT (PENDING). Vui lòng đợi Giám Đốc Nguyễn Trọng Nghĩa kích hoạt tại tab "Phân Quyền Nhân Sự".',
         isPending: true
       };
     }
@@ -541,7 +541,7 @@
     return {
       success: true,
       user: newUser,
-      message: 'Đăng ký thành công! Tài khoản đang ở trạng thái PENDING và cần Giám Đốc Nguyễn Viết Nghĩa duyệt kích hoạt tại tab "Phân Quyền Nhân Sự".'
+      message: 'Đăng ký thành công! Tài khoản đang ở trạng thái PENDING và cần Giám Đốc Nguyễn Trọng Nghĩa duyệt kích hoạt tại tab "Phân Quyền Nhân Sự".'
     };
   }
 
@@ -554,7 +554,7 @@
       _triggerSecurityAlert('VI PHẠM QUYỀN DUYỆT NHÂN SỰ', 'Tài khoản không phải Giám Đốc ADMIN đang cố phê duyệt nhân sự.', { targetUserId });
       return {
         success: false,
-        error: 'THẨM QUYỀN TỐI CAO: Chỉ có Giám Đốc Nguyễn Viết Nghĩa (ADMIN) mới có quyền duyệt và kích hoạt nhân sự!'
+        error: 'THẨM QUYỀN TỐI CAO: Chỉ có Giám Đốc Nguyễn Trọng Nghĩa (ADMIN) mới có quyền duyệt và kích hoạt nhân sự!'
       };
     }
 
@@ -655,7 +655,7 @@
 
     return {
       allowed: true,
-      message: 'Hợp lệ: Phiếu đề xuất vật tư đã có Dấu Đỏ Điện Tử của Giám Đốc Nguyễn Viết Nghĩa. Được phép gửi NCC.'
+      message: 'Hợp lệ: Phiếu đề xuất vật tư đã có Dấu Đỏ Điện Tử của Giám Đốc Nguyễn Trọng Nghĩa. Được phép gửi NCC.'
     };
   }
 
@@ -784,6 +784,16 @@
   }
 
   function switchUserByRole(role) {
+    const isLocalhost = typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+    const isAdmin = _currentUser && _currentUser.role === 'ADMIN';
+
+    if (!isLocalhost && !isAdmin) {
+      return {
+        success: false,
+        error: 'Chỉ cho phép chuyển đổi vai trò nhanh trên Giám Đốc local (localhost/127.0.0.1) hoặc khi người dùng hiện tại là ADMIN.'
+      };
+    }
+
     _loadUsersFromStorage();
     const user = _users.find(u => u.role === role && u.status === ACCOUNT_STATUS.ACTIVE);
     if (user) {
@@ -819,7 +829,7 @@
           </div>
           <div style="text-align:right;">
             <span style="background:#b91c1c; color:#fff; font-size:11px; font-weight:bold; padding:4px 10px; border-radius:20px; text-transform:uppercase;">
-              Thẩm Quyền Tối Cao: Giám Đốc Nguyễn Viết Nghĩa
+              Thẩm Quyền Tối Cao: Giám Đốc Nguyễn Trọng Nghĩa
             </span>
           </div>
         </div>

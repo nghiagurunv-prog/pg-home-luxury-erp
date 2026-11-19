@@ -25,7 +25,7 @@ import json
 try:
     import pg_fast_io as _pg_fast_io
     json = _pg_fast_io.json
-except Exception:
+except Exception as _err:
     pass
 import os
 import sys
@@ -35,6 +35,7 @@ import uuid
 import queue
 import logging
 import hashlib
+import hmac
 import threading
 from typing import Any, Dict, List, Optional, Tuple, Set
 from dataclasses import dataclass, field, asdict
@@ -48,6 +49,9 @@ logging.basicConfig(
     datefmt="%H:%M:%S"
 )
 logger = logging.getLogger("CRDTSyncBroker")
+
+if not os.getenv("PG_CRDT_TOKEN"):
+    logger.warning("[CRDT-SECURITY] Biến môi trường PG_CRDT_TOKEN chưa được đặt! Endpoint /api/crdt-patch đang mở không yêu cầu Bearer token.")
 
 
 # ==============================================================================
@@ -438,8 +442,34 @@ class CRDTSyncHTTPHandler(BaseHTTPRequestHandler):
         # Ẩn bớt log truy cập mặc định để giữ console sạch sẽ
         pass
 
+    def _get_allowed_cors_origin(self) -> Optional[str]:
+        origin = self.headers.get("Origin", "")
+        if not origin:
+            return None
+        ol = origin.lower().strip()
+        allowed = [
+            "http://127.0.0.1",
+            "http://localhost",
+            "https://127.0.0.1",
+            "https://localhost",
+            "https://nghiagurunv-prog.github.io",
+        ]
+        env_origins = os.getenv("PG_ALLOWED_ORIGINS", "")
+        if env_origins:
+            for eo in env_origins.split(","):
+                eo = eo.strip().lower()
+                if eo:
+                    allowed.append(eo)
+        for base in allowed:
+            if ol == base or ol.startswith(base + ":"):
+                return origin
+        return None
+
     def _set_cors_headers(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
+        matched_origin = self._get_allowed_cors_origin()
+        if matched_origin:
+            self.send_header("Access-Control-Allow-Origin", matched_origin)
+            self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
 
@@ -529,8 +559,38 @@ class CRDTSyncHTTPHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         parsed = urlparse(self.path)
         if parsed.path == "/api/crdt-patch":
+            crdt_token = os.getenv("PG_CRDT_TOKEN", "")
+            if crdt_token:
+                auth_hdr = self.headers.get("Authorization", "")
+                expected_prefix = "Bearer "
+                valid_token = False
+                if auth_hdr.startswith(expected_prefix):
+                    token = auth_hdr[len(expected_prefix):].strip()
+                    if hmac.compare_digest(token.encode("utf-8"), crdt_token.encode("utf-8")):
+                        valid_token = True
+                if not valid_token:
+                    self.send_response(401)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self._set_cors_headers()
+                    self.end_headers()
+                    self.wfile.write(b'{"status":"error","message":"Unauthorized: Invalid CRDT Token"}')
+                    return
+
             try:
-                content_len = int(self.headers.get("Content-Length", 0))
+                try:
+                    content_len = int(self.headers.get("Content-Length", 0))
+                except (ValueError, TypeError):
+                    content_len = 0
+
+                MAX_BODY = 2 * 1024 * 1024
+                if content_len < 0 or content_len > MAX_BODY:
+                    self.send_response(413)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self._set_cors_headers()
+                    self.end_headers()
+                    self.wfile.write(b'{"status":"error","message":"Payload Too Large"}')
+                    return
+
                 body = self.rfile.read(content_len).decode("utf-8")
                 payload = json.loads(body)
 
@@ -662,7 +722,7 @@ def run_crdt_benchmark(output_path: str) -> Dict[str, Any]:
       1. Máy Giám đốc (Nguyễn Trọng Nghĩa)
       2. Máy Kế toán (PG Home Kế toán trưởng)
       3. Máy Kỹ thuật CAD (PG Home Kỹ thuật)
-      4. Tablet Nhà máy (Tổ hợp SX Ngõ 49 Trương Quốc Dụng)
+      4. Tablet Nhà máy (Xưởng sản xuất Nội thất Phú Gia, Ngõ 49 Trương Quốc Dụng)
     """
     logger.info(">>> BẮT ĐẦU BENCHMARK HLC & FIELD-LEVEL LWW CRDT ĐA THIẾT BỊ <<<")
     
@@ -874,9 +934,13 @@ def run_crdt_benchmark(output_path: str) -> Dict[str, Any]:
         "sse_broker_stats": broker.get_stats()
     }
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    temp_path = f"{output_path}.tmp.{os.getpid()}.{uuid.uuid4().hex[:8]}"
+    with open(temp_path, "w", encoding="utf-8") as f:
         json.dump(benchmark_report, f, ensure_ascii=False, indent=2)
+    os.replace(temp_path, output_path)
 
     logger.info("Đã xuất báo cáo benchmark thành công ra: %s", output_path)
     return benchmark_report

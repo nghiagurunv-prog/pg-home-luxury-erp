@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 Công cụ Đối Soát Chứng Từ UNC, Hóa Đơn & Giao Dịch Chị Hương (Kế toán / Vợ Giám Đốc)
-Đơn vị: Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia (PG Home Luxury)
+Đơn vị: Xưởng sản xuất Nội thất Phú Gia (PG Home Luxury)
 Mã Định Danh:
   - Chị Hương (Kế toán): 1193413708528852811
-  - Giám Đốc Nguyễn Viết Nghĩa: 2304805760907141944
+  - Giám Đốc Nguyễn Trọng Nghĩa: 2304805760907141944
 Nguồn dữ liệu:
   - Kho Media Zalo: C:\\Users\\Admin\\AppData\\Roaming\\ZaloData\\media\\2304805760907141944\\ZaloDownloads\\resource\\1193413708528852811
   - Cache OCR: f:\\PG Home - Quản trị\\data\\zalo_unc_ocr_cache.json
@@ -723,7 +723,7 @@ def scan_media_files():
                 dt = datetime.datetime.fromtimestamp(stat.st_mtime)
 
             sender_name = "Chị Hương (Kế toán / Vợ Giám Đốc)" if sender == ID_HUONG else (
-                "Giám Đốc (Nguyễn Viết Nghĩa)" if sender == ID_GIAMDOC else "Khác"
+                "Giám Đốc (Nguyễn Trọng Nghĩa)" if sender == ID_GIAMDOC else "Khác"
             )
 
             record = {

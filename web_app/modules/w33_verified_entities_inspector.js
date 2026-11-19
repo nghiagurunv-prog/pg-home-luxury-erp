@@ -5,7 +5,7 @@
  * -------------------------------------------------------------------------------------------------
  * Bản quyền: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST/ĐKKD: 042203002931)
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
- * Phê duyệt: Giám Đốc Nguyễn Viết Nghĩa
+ * Phê duyệt: Giám Đốc Nguyễn Trọng Nghĩa
  * Kỷ luật thép: Chạy ngầm tàng hình 100%, bảo vệ két sắt, đối soát 3 lớp chéo (Hóa đơn + Zalo + UNC)
  * =================================================================================================
  */
@@ -21,6 +21,16 @@
 }(typeof window !== 'undefined' ? window : this, function () {
     'use strict';
 
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     // ---------------------------------------------------------------------------------------------
     // 1. DỮ LIỆU GỐC & CƠ CHẾ SINH 323 THỰC THỂ TÀI CHÍNH CHUẨN XÁC V6.0
     // ---------------------------------------------------------------------------------------------
@@ -28,7 +38,7 @@
         system_name: "PG Home Luxury Financial & Technical Entity Verification",
         module: "w33_verified_entities_inspector.js (Worker Flash #33)",
         engine_version: "Zalo Stealth V6.0 (Delta-Cursor + LevelDB 0x93 In-Memory)",
-        authorized_by: "Giám Đốc Nguyễn Viết Nghĩa",
+        authorized_by: "Giám Đốc Nguyễn Trọng Nghĩa",
         business_identity: "Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931)",
         headquarters: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
         hotline: "0986.722.324",
@@ -1602,8 +1612,8 @@
                                     <tr>
                                         <td><span class="w33-hash-mono">${item.id}</span></td>
                                         <td>
-                                            <div style="font-weight: 600; color: #f1f5f9;">${item.title}</div>
-                                            <div style="font-size: 11px; color: #94a3b8;">Kênh: ${item.channel}</div>
+                                            <div style="font-weight: 600; color: #f1f5f9;">${escapeHtml(item.title)}</div>
+                                            <div style="font-size: 11px; color: #94a3b8;">Kênh: ${escapeHtml(item.channel)}</div>
                                         </td>
                                         <td><span style="font-size: 12px; color: #cbd5e1;">${item.category_name}</span></td>
                                         <td style="text-align: right; font-weight: 700; color: ${item.amount > 0 ? '#38bdf8' : '#94a3b8'};">
@@ -1613,7 +1623,7 @@
                                             <div>${item.date}</div>
                                             <div style="font-size: 11px; color: #64748b;">${item.time}</div>
                                         </td>
-                                        <td><span style="font-size: 12px;">${item.counterpart}</span></td>
+                                        <td><span style="font-size: 12px;">${escapeHtml(item.counterpart)}</span></td>
                                         <td>
                                             <span class="w33-unc-tag w33-unc-${item.unc_match_level}">
                                                 ${item.unc_match_level}% ${item.unc_match_level === 100 ? '✓ ĐỦ 3 LỚP' : ''}

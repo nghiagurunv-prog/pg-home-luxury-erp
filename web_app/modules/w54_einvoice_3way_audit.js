@@ -1,7 +1,7 @@
 /**
  * ====================================================================================================
  * HỆ THỐNG QUẢN TRỊ NỘI THẤT & XÂY DỰNG PHÚ GIA - PG HOME LUXURY
- * TỔ HỢP VĂN PHÒNG & NHÀ MÁY SẢN XUẤT NỘI THẤT PHÚ GIA
+ * XƯỞNG SẢN XUẤT NỘI THẤT PHÚ GIA
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * Hotline: 0986.722.324 | Mã số HKD / MST: 042203002931
  * ====================================================================================================
@@ -1126,14 +1126,35 @@
     }
 
     // 4. Kiểm tra Chữ ký số (Digital Signature Verification)
-    const hasDigitalSig = /<(?:\\w+:)?(?:DSCKS|Signature|KeyInfo)/i.test(raw);
+    const hasDigitalSig = /<(?:\w+:)?(?:DSCKS|Signature|KeyInfo)/i.test(raw);
+    const hasSignatureValue = /<(?:\w+:)?SignatureValue/i.test(raw);
+    const hasX509Cert = /<(?:\w+:)?X509Certificate/i.test(raw);
+    const hasFullCryptoTags = hasDigitalSig && hasSignatureValue && hasX509Cert;
+
+    let sigStatus = 'WARN';
+    let sigActual = 'Không tìm thấy thẻ DSCKS';
+    let sigDesc = 'Khuyến nghị kiểm tra mã tra cứu TCT.';
+
+    if (hasFullCryptoTags) {
+      sigStatus = 'PASS';
+      sigActual = 'Có chữ ký số (chưa verify mật mã)';
+      sigDesc = 'Phát hiện thẻ DSCKS/Signature, SignatureValue và X509Certificate (chưa verify mật mã phía client).';
+    } else if (hasDigitalSig) {
+      sigStatus = 'WARN';
+      sigActual = 'Có thẻ chữ ký nhưng CHƯA xác thực mật mã (client không verify XML-DSig)';
+      sigDesc = 'Thiếu thẻ SignatureValue hoặc X509Certificate trong cấu trúc XML-DSig.';
+      hasWarning = true;
+    } else {
+      hasWarning = true;
+    }
+
     checks.push({
       id: 'CHECK_DIGITAL_SIGNATURE',
       name: 'Chữ Ký Số Điện Tử (Digital Signature)',
-      status: hasDigitalSig ? 'PASS' : 'WARN',
-      actual: hasDigitalSig ? 'ĐÃ KÝ ĐIỆN TỬ (XML-DSig Verified)' : 'Không tìm thấy thẻ DSCKS',
+      status: sigStatus,
+      actual: sigActual,
       expected: 'Có chữ ký số hợp lệ',
-      desc: hasDigitalSig ? 'Chứng thực tính toàn vẹn của tệp HĐĐT.' : 'Khuyến nghị kiểm tra mã tra cứu TCT.'
+      desc: sigDesc
     });
 
     let overallGate = 'PASSED';

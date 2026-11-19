@@ -8,61 +8,61 @@
  * ============================================================================
  * MASTER JAVASCRIPT BUNDLE: pg_w50_master.bundle.js
  * EDITION: CLOUD STAFF DEPLOY (49 MODULES - ZERO CCSC SECRETS)
- * BUILD TIMESTAMP: 2026-11-16 10:51:10
+ * BUILD TIMESTAMP: 2026-11-20 00:20:50
  * TOTAL MODULES: 49 JS Modules
- * TOTAL SOURCE BYTES: 2,090,982 bytes
+ * TOTAL SOURCE BYTES: 2,099,215 bytes
  * TARGET: Production Web Application Hub & Offline Runtime
  * ============================================================================
  * BUILD MANIFEST (SHA-256 INTEGRITY MATRIX):
- * [01] w05_attendance_t10_matrix.js         |   49,455 B | SHA256: 7ae134f97cf2e7a0771fe8fb544cb700be50fecb995303b89e9c58c545d51766
+ * [01] w05_attendance_t10_matrix.js         |   51,106 B | SHA256: d108d430b8293d13b6a184c669cec7a3ba8e8bd41f4180f7f7602f6d4a0fe940
  * [02] w06_project_bac_phat_tracker.js      |   28,341 B | SHA256: c245e3a7a1ebe4d088652f0457025da67d5f075471f833ec912fa4769e67811e
- * [03] w07_project_anh_nam_cnc_norm.js      |   65,427 B | SHA256: 8276b1e85fc174dc7caf91562c4e164b59de6be33058ff6d8aba0742de2e3611
- * [04] w08_pricing_3tiers_validator.js      |   29,228 B | SHA256: 0830d15b0f8c272a2357a4c36501abec9f6a7d9e9f547224186c143c13eed158
+ * [03] w07_project_anh_nam_cnc_norm.js      |   64,320 B | SHA256: 115d65e2c601b4e01f5dc9d5733cea14cdec57bf6df961cf4a24502cc30f7424
+ * [04] w08_pricing_3tiers_validator.js      |   29,832 B | SHA256: 3af899bae1bcaf6df7356c5ffcaf5dfaca9596a7a233d1dd4ce5eefd0962d7ff
  * [05] w09_intersection_deduction_tool.js   |   43,658 B | SHA256: 1426a4d717257b49a4402588a7b2732d3c195655778657e79e5a845fc430ad6f
- * [06] w10_supplier_board_3ncc.js           |   80,479 B | SHA256: ba4fa128e6c32735cd420802a0ff50739724996be484c6d480193338af73dd3b
- * [07] w11_supplier_fitting_glass_stone.js  |   64,762 B | SHA256: 7308408257c758ed42f197b48a386b0f0fcffe4a31b13591e0af53d5c75b3ccf
- * [08] w12_three_layer_cashflow_guard.js    |   41,246 B | SHA256: d341764931f2deccd1a938dc803fa5d853defe67f3b7522c038380a59364b0b0
- * [09] w13_red_stamp_po_approval.js         |   36,738 B | SHA256: 65e92df153c4ba1f9fe6a43e79b68b2d4a556c3fcced050dc7dfeddeb84200a6
- * [10] w14_rbac_4_portals_guard.js          |   50,250 B | SHA256: 7c67ba648c0d60e7bc9f5ad9856398655204c5fc38b2d3380b640d74e3e23038
- * [11] w15_legal_brand_enforcer.js          |   13,378 B | SHA256: 6ebe3ee65a401089f3e4092f59c4d0949fd1b03a84185e890bf30f50ce0409a3
- * [12] w16_zalo_v6_stealth_cockpit.js       |   40,826 B | SHA256: 302cdbe669ae188d720b4e2048670e1464935b420a419459399fd792fece83cf
- * [13] w17_zalo_175_groups_explorer.js      |   40,182 B | SHA256: 58bb131a31d7a1712782142cd771d00b2ec9d95856cdc6d9b668e139893a2464
+ * [06] w10_supplier_board_3ncc.js           |   82,393 B | SHA256: 2b0dcdd65cade9b5bf4c03d76e08c491e231a64b9ec8f0263cc6c45cbe7b9ab0
+ * [07] w11_supplier_fitting_glass_stone.js  |   63,584 B | SHA256: 86e672a2e99d6d92250daac9d290d613674672cdd90aa14efb991796f98706c1
+ * [08] w12_three_layer_cashflow_guard.js    |   41,247 B | SHA256: f9c4d756479df33f5e29fbbc3fc824343a11c998a7f0c43258a2e8dcfee61267
+ * [09] w13_red_stamp_po_approval.js         |   37,601 B | SHA256: 1a2f70435247b79909d3bf8f89aeae583f5ed3a12a9d67f336ee03fa6fa1eca7
+ * [10] w14_rbac_4_portals_guard.js          |   49,578 B | SHA256: 2f25ca6f15e091b03cfca3374238c925ffeb21143246d535685c7f8cdd9a5cf7
+ * [11] w15_legal_brand_enforcer.js          |   13,747 B | SHA256: 9b835383966eb8a107348dc85a522a1556789732d522bde5a2c618ad1e72d7b8
+ * [12] w16_zalo_v6_stealth_cockpit.js       |   40,831 B | SHA256: f2abbe957402fa30f22bf5f6ba4050b87e0e94ea025f1e4fb72b7a5ed1629566
+ * [13] w17_zalo_175_groups_explorer.js      |   40,525 B | SHA256: 085b2b8eb47ba0785f6ceca6ebbb9aba8fdb710e8e4289526f8a4a3407786f0a
  * [14] w18_filenoise_xor_status.js          |    4,773 B | SHA256: 35c5938bfff2f8fbe143b97b5f75e17f06dbe273972c3c222f11923d8a56b4e2
- * [15] w19_zalo_staging_approval_queue.js   |   52,509 B | SHA256: 3cbb6a60fcf850d19e7e592094151b206ea553bd4aeb00dde261c03fed4d38ac
+ * [15] w19_zalo_staging_approval_queue.js   |   52,510 B | SHA256: bfccb14578079a591c89f872f2004a22cebf69ee96dfbef55bdfc8beaf3cc7c1
  * [16] w20_contracts_docx_vault.js          |    5,474 B | SHA256: fd2bcaabb18a199492ff56c1d5cc2b09a1b444867bc499abf94c5ef5ce656b22
- * [17] w21_quotations_excel_vault.js        |   59,591 B | SHA256: 2b8548577e9179e4d5067ac8f92e9718b8f93a58399ff8c2cddd73f7520d8747
+ * [17] w21_quotations_excel_vault.js        |   59,600 B | SHA256: ca8c202e8e434f6cb84dff71b852734f4d6207939f873dc7eec98b9bb1632048
  * [18] w22_technical_drawings_pdf_vault.js  |    3,771 B | SHA256: d47a24c5f4f7f50c468cbda408c1f22a6cd3661b2907eff16c584bad89f4925b
- * [19] w23_po_zalo_2026_analytics.js        |   52,301 B | SHA256: f5580075e4ce394513da9781f0e0f447470c61817a994287ced7ad0b699ef023
- * [20] w24_material_catalog_search.js       |   34,720 B | SHA256: 4ed42c6b3ca06f79c257dc82a86d885ed2cf1b3d4b133eb543d92194f8cfb143
- * [21] w25_lam_giang_debt_reconciler.js     |   34,282 B | SHA256: 14702010b860d24f1db87e7e28a30af5dd2481e0a67c031e894e85fa37a9d1de
- * [22] w26_print_a4_quotation_engine.js     |   47,939 B | SHA256: 14f25064012f2b26af49e5b8995894a71203d63bcd1f768e3fd68cd80408d45a
- * [23] w27_csv_excel_export_helper.js       |   28,387 B | SHA256: 3e3baf321fb202f52168d1307ab053bbf9e53aa0249ecf2d5e2c3538856fbdbf
- * [24] w28_offline_sync_outbox.js           |   16,187 B | SHA256: 999cdd1f2412ef3f5982567ccaf3d996e96a2bcd6978f682f40b90b8b8086cb2
- * [25] w29_command_palette_ctrl_k.js        |   52,915 B | SHA256: fb960c32bfd89e52311a2c8acd931feb44113fcbd0f120ed80fae3da00001b41
- * [26] w30_realtime_health_badge.js         |   23,711 B | SHA256: ef9a2b6bcc11b46b1d3963906a3483a7cfdd691dd6c223ff80757e35f0b56bb1
- * [27] w31_solid_wood_separator.js          |   37,054 B | SHA256: 50380f11f8dcc548f809c4668022db02bd1f67319c883b054e959997ec698ae8
- * [28] w32_cnc_8categories_reference.js     |   23,811 B | SHA256: ea7cd4e3be6e20249bb5dd5897cb4808f147d08fcecffa13e34b0618552bad31
- * [29] w33_verified_entities_inspector.js   |  102,860 B | SHA256: 5408a8b90bc45cca8612c68183b866fb96aca883f0824df07cbb89e6749c1ab5
+ * [19] w23_po_zalo_2026_analytics.js        |   52,302 B | SHA256: 765521ab5118568b916acdd217c60dc2b42bde3c8006458730f8d6bb13c4b420
+ * [20] w24_material_catalog_search.js       |   33,968 B | SHA256: e8b5eebbdb1183c3b383eedbf6d7e18d62b28bd86153623b21b597e22a6d422f
+ * [21] w25_lam_giang_debt_reconciler.js     |   34,969 B | SHA256: 4d5b668ac9252d8d96c171fb089e1d55ff497baee4f17e880aada7983ea42917
+ * [22] w26_print_a4_quotation_engine.js     |   46,659 B | SHA256: 1d9a2624c505ff26f80d7b7ce137de222e7f827a4133a2a3569b36cda8913de4
+ * [23] w27_csv_excel_export_helper.js       |   27,766 B | SHA256: ea45e730e7f665493256e89ea72030ac0f23870de735882ac979055851b11b4f
+ * [24] w28_offline_sync_outbox.js           |   17,564 B | SHA256: efc737efb7bd952665adccb495b0edf2a7075f8a92f9e42ff68745fad6b6c0e8
+ * [25] w29_command_palette_ctrl_k.js        |   53,252 B | SHA256: c32e8cf25381556a6f95d9c18c94e57ded5379ec4975b5abd696f5dd8124d0ea
+ * [26] w30_realtime_health_badge.js         |   24,427 B | SHA256: cca14f6f0ba29c7326c115d828900abe55a2afc959ff15da2e3c9201ad0f377a
+ * [27] w31_solid_wood_separator.js          |   37,056 B | SHA256: 89c07e7376ee600e57a31e3ca0bc3fc0ee3048e51446ab7c35052b09410a1a70
+ * [28] w32_cnc_8categories_reference.js     |   23,812 B | SHA256: 8a410b6660e651517c9717864e2827c989340d47bed19e30fed1b5ec59b4cc77
+ * [29] w33_verified_entities_inspector.js   |  101,244 B | SHA256: b528c9313f118be59189f609078498b3504c0027eb088abc39e9899bb3aca29b
  * [30] w34_telemetry_performance_chart.js   |   34,116 B | SHA256: f52eb550c203f892602871923a769fad185bc55f1810c8c48fa343b8a19ac349
  * [31] w35_zero_trust_audit_viewer.js       |   33,228 B | SHA256: 1525c934fc520d184ef36830a52d272ddffda2125a561baaa84cdd10dd0dfb6a
- * [32] w36_customer_receivables_aging.js    |   24,299 B | SHA256: 176c41f62997119892e52bab262a9c9d75c6d3973182fdec88f5605f5ccea415
+ * [32] w36_customer_receivables_aging.js    |   24,778 B | SHA256: 61d0bf0ce53dddac47759b8e9066b3502477c5c7550da7725da67ec2bfaff08c
  * [33] w37_workshop_productivity_kpi.js     |    3,890 B | SHA256: 6c9e6c29f1fed35bb5f763873046ce0e65e47be0b63954139a80dbe5d6c4ac44
  * [34] w39_debt_60min_sla_timer.js          |   35,454 B | SHA256: 98fb14d99be91d88f69ba58b0155994471929dc0b72256d46612fee5c0b1d9c6
- * [35] w40_leveldb_keyword_highlighter.js   |   16,119 B | SHA256: 8c69f958803aa853c400b7d6f46857a1a5602cab8dbe657ee5650ddcbb5a0c68
- * [36] w43_keyboard_shortcuts_manager.js    |   11,833 B | SHA256: 1d50cd4f0a6ccc34edf492e9540c6c3c2a395a1e3b72828f770ef7a36f10de5c
- * [37] w44_data_integrity_guard.js          |   29,758 B | SHA256: fcb01fbc8438c4b1caab17ad685fcb8d2f1924226eac06605072f4e1583785ba
+ * [35] w40_leveldb_keyword_highlighter.js   |   16,617 B | SHA256: 91c09490ec31153c3da560d4d86d3854e7bc66f316ca938829981fd2db93bd44
+ * [36] w43_keyboard_shortcuts_manager.js    |   12,171 B | SHA256: da4bac67235f6155f31b4a09d49fa8577f7b8034a3a65fb678ddef233ee9e0ac
+ * [37] w44_data_integrity_guard.js          |   31,073 B | SHA256: 3d4f8151abdd36b1febe21b3ef251cddd21652e21018212b5da9b72bb596de3e
  * [38] w46_mkt_safety_monitor_widget.js     |   16,643 B | SHA256: 83e651c84f4f1c1d2e8a626517a8e9364ddeae70b47bf93ab2595513e9314947
- * [39] w47_audit_trail_timeline.js          |   36,359 B | SHA256: 2901bfcbe512670e47075ed3884e926385599eff0b275e6603e711aef9016b63
+ * [39] w47_audit_trail_timeline.js          |   36,362 B | SHA256: 5c50a6da1557bd4f588a243ba7aedd87b98fcba031472020b322f0f4ef08d864
  * [40] w48_delta_cursor_inspector.js        |   43,642 B | SHA256: d261b0fadd051abf4b1c04f380c9724b6532d7744446aa646025bc9263ca4f41
- * [41] w49_cloud_backup_snapshot.js         |   23,800 B | SHA256: 2dad1298a4b62ed858be4fbe8ce0ddc333d1407b68fa064d6ef1a9b82046f5d5
- * [42] w51_luxury_3d_showroom.js            |   68,462 B | SHA256: 2e753564da17b5effe3949f6a404d4568fdaa5bd411b8629c235ee3113b26c3c
- * [43] w52_cad_bom_instant_quote.js         |  100,839 B | SHA256: 3558b3058086975d70021b36e40e5674c041be3a73fa2cdffd3182a5bce458af
- * [44] w53_zalo_hybrid_rag_copilot.js       |   72,228 B | SHA256: 824f5765415cfba532d07ff778ff7610682dbafdaca835120f6bc44ba3cb3c9a
- * [45] w54_einvoice_3way_audit.js           |  121,368 B | SHA256: 173824809cfc168a2008816f0d9575f04e0d66826e2e6010737f0f29cccba0b0
- * [46] w55_workshop_oee_dashboard.js        |   58,413 B | SHA256: 19ace56e3ba781b5b57ac8efaea730562424aa93a0e65b97ff8361a60c97e731
- * [47] w56_realtime_crdt_client.js          |   86,735 B | SHA256: 39e0b86535339bd6e9880808547d282b3484d030b834574510ee6c38f4a622d9
+ * [41] w49_cloud_backup_snapshot.js         |   24,375 B | SHA256: 4d7e110c39e1c7db076e1314269b71bdb9e66ed6c7f2dbba727f1a29328e04a1
+ * [42] w51_luxury_3d_showroom.js            |   68,843 B | SHA256: d5e016896a351c27d56023dfec676e714703df42897d3e972c9826547990b98e
+ * [43] w52_cad_bom_instant_quote.js         |  100,841 B | SHA256: fe78d70201af30cc07700419c7bd824399d3158441614a94c2a6196dd0716214
+ * [44] w53_zalo_hybrid_rag_copilot.js       |   73,004 B | SHA256: 6561691ff263459e19cc89ee989b26e7953fce9d8da7def6b0927dd7fb9a69ff
+ * [45] w54_einvoice_3way_audit.js           |  122,070 B | SHA256: bffcc94cdeb4af77eea2f208fb04a33cb5a431a0ab9912186bb0852358810e85
+ * [46] w55_workshop_oee_dashboard.js        |   58,980 B | SHA256: f1cbf59dd21928b142f53ba96c7d72deaceb416357f258b002422bc8f1bb2906
+ * [47] w56_realtime_crdt_client.js          |   87,098 B | SHA256: 57ca4ff9073452d67c828425df59f3f16c4ad3827629e22785f1764546aabf25
  * [48] w57_cnc_nesting_qr_offcut.js         |   80,111 B | SHA256: 07817d8e8f50cd23e21651041c4c7d38ee8290a6d8273204f7cc166277a7b0d9
- * [49] w50_master_hub_loader.js             |   29,430 B | SHA256: 46925635430e6d077e5b3de794e15ac1db7314dc1c4c5da2bfd75e52eb92aa19
+ * [49] w50_master_hub_loader.js             |   30,009 B | SHA256: 748af8369ad73e291b9d585cc1379f21c8e2cc4533b2c8287e37e6c45e7fc576
  * ============================================================================
  */
 
@@ -72,9 +72,9 @@ if (typeof window !== 'undefined') {
     window.__PG_W50_BUNDLE_INFO__ = Object.freeze({
         name: 'pg_w50_master.bundle.js',
         edition: 'CLOUD_STAFF_DEPLOY',
-        buildDate: '2026-11-16 10:51:10',
+        buildDate: '2026-11-20 00:20:50',
         moduleCount: 49,
-        totalSourceBytes: 2090982,
+        totalSourceBytes: 2099215,
         brand: 'HỘ KINH DOANH PHÚ GIA - NỘI THẤT & XÂY DỰNG',
         mst: '042203002931',
         hotline: '0986.722.324',
@@ -84,7 +84,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 01/49] w05_attendance_t10_matrix.js
-// SOURCE SIZE: 49,455 bytes | SHA-256: 7ae134f97cf2e7a0771fe8fb544cb700be50fecb995303b89e9c58c545d51766
+// SOURCE SIZE: 51,106 bytes | SHA-256: d108d430b8293d13b6a184c669cec7a3ba8e8bd41f4180f7f7602f6d4a0fe940
 // ============================================================================
 /**
  * HỆ THỐNG QUẢN TRỊ NỘI BỘ PG HOME LUXURY
@@ -1270,13 +1270,24 @@ if (typeof window !== 'undefined') {
     `;
   }
 
+  // Khử độc Formula Injection cho ô văn bản CSV
+  function sanitizeCSVCell(val) {
+    if (val === null || val === undefined) return '""';
+    let str = String(val);
+    const trimmed = str.trimStart();
+    if (/^[=+\-@\t\r|%]/.test(trimmed) && !/^-[0-9]+(\.[0-9]+)?$/.test(trimmed)) {
+      str = "'" + str;
+    }
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+
   // Chức năng xuất file CSV
   function exportCSV() {
     let csv = '\uFEFF'; // BOM UTF-8
     csv += 'Họ và tên,Vai trò,Đơn giá HC,Đơn giá OT,Công HC T10,Giờ OT T10,Lương HC,Lương OT,Tạm ứng,Quỹ 20k Giữ Lại,Thực lĩnh T10\n';
 
     RAW_PAYROLL_DATA.workers_t10.forEach(w => {
-      csv += `"${w.name}","${w.role}",${w.don_gia_hc},${w.don_gia_ot},${w.cong_hc},${w.gio_ot},${w.luong_hc},${w.luong_ot},${w.tam_ung},${w.quy_nong_cot},${w.thuc_linh}\n`;
+      csv += `${sanitizeCSVCell(w.name)},${sanitizeCSVCell(w.role)},${w.don_gia_hc},${w.don_gia_ot},${w.cong_hc},${w.gio_ot},${w.luong_hc},${w.luong_ot},${w.tam_ung},${w.quy_nong_cot},${w.thuc_linh}\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1802,12 +1813,12 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 03/49] w07_project_anh_nam_cnc_norm.js
-// SOURCE SIZE: 65,427 bytes | SHA-256: 8276b1e85fc174dc7caf91562c4e164b59de6be33058ff6d8aba0742de2e3611
+// SOURCE SIZE: 64,320 bytes | SHA-256: 115d65e2c601b4e01f5dc9d5733cea14cdec57bf6df961cf4a24502cc30f7424
 // ============================================================================
 /**
  * MODULE W07: BỘ MÁY TÍNH ĐỊNH MỨC TẤM CẮT CNC THỰC CHIẾN & KIỂM TOÁN DỰ ÁN NHÀ ANH NAM
  * 
- * Bản quyền: Ban Giám Đốc PG Home Luxury (Giám Đốc Nguyễn Viết Nghĩa)
+ * Bản quyền: Ban Giám Đốc PG Home Luxury (Giám Đốc Nguyễn Trọng Nghĩa)
  * Chuẩn hóa từ: Sổ Tay 03 - Mục 24.1 & Mục 24.2 (Audit Công trình Anh Nam ngày 06/11/2026)
  * Khổ ván chuẩn: 1220 x 2440 mm = 2.9768 m²/tấm
  * Mã đơn vị pháp lý: HKD 042203002931 - Ngõ 49 Trương Quốc Dụng, TP. Hà Tĩnh
@@ -2133,7 +2144,7 @@ if (typeof window !== 'undefined') {
     metadata: {
       project_title: 'Dự Án Nhà Anh Nam - Kiểm Toán Báo Giá 3 Cấp & Định Mức CNC',
       date: '06/11/2026',
-      authority: 'Giám Đốc Nguyễn Viết Nghĩa'
+      authority: 'Giám Đốc Nguyễn Trọng Nghĩa'
     },
     totals: {
       mdf_17mm: 75.87,
@@ -2494,7 +2505,7 @@ if (typeof window !== 'undefined') {
               <h2 style="margin: 0; font-size: 22px; font-weight: 800; color: #38bdf8;">ĐỊNH MỨC TẤM CẮT CNC THỰC CHIẾN & KIỂM TOÁN NHÀ ANH NAM</h2>
             </div>
             <p style="margin: 6px 0 0 0; color: #94a3b8; font-size: 13px;">
-              Quy chuẩn Mục 24 Sổ Tay 03 | Khổ ván chuẩn: <strong>1220×2440 mm = 2.9768 m²/tấm</strong> | Bản quyền Giám Đốc Nguyễn Viết Nghĩa
+              Quy chuẩn Mục 24 Sổ Tay 03 | Khổ ván chuẩn: <strong>1220×2440 mm = 2.9768 m²/tấm</strong> | Bản quyền Giám Đốc Nguyễn Trọng Nghĩa
             </p>
           </div>
           <div style="text-align: right; background: #1e293b; padding: 8px 14px; border-radius: 8px; border: 1px solid #475569;">
@@ -2918,7 +2929,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 04/49] w08_pricing_3tiers_validator.js
-// SOURCE SIZE: 29,228 bytes | SHA-256: 0830d15b0f8c272a2357a4c36501abec9f6a7d9e9f547224186c143c13eed158
+// SOURCE SIZE: 29,832 bytes | SHA-256: 3af899bae1bcaf6df7356c5ffcaf5dfaca9596a7a233d1dd4ce5eefd0962d7ff
 // ============================================================================
 /**
  * ============================================================================
@@ -4376,7 +4387,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 06/49] w10_supplier_board_3ncc.js
-// SOURCE SIZE: 80,479 bytes | SHA-256: ba4fa128e6c32735cd420802a0ff50739724996be484c6d480193338af73dd3b
+// SOURCE SIZE: 82,393 bytes | SHA-256: 2b0dcdd65cade9b5bf4c03d76e08c491e231a64b9ec8f0263cc6c45cbe7b9ab0
 // ============================================================================
 /**
  * ============================================================================================
@@ -4608,7 +4619,7 @@ if (typeof window !== 'undefined') {
       chi_tiet: {
         thung_hau: 1.14,
         canh: 0.31,
-        hau_6mm: 0.28
+        hau_6mm: 0.0
       },
       mo_ta: "Trừ chân nhựa 100mm + đá 20mm. Nóc rỗng đi 2 thanh xà 80mm. Khoang chậu rửa và bếp từ không có đợt ngang.",
       cong_thuc_chuan: "Md x 1.45 tấm/md (Ví dụ nhà anh Nam: 3.77 md x 1.45 = 5.47 ~ 5.5 tấm. CẤM BÁO 2.70 tấm/md!)"
@@ -6297,7 +6308,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 07/49] w11_supplier_fitting_glass_stone.js
-// SOURCE SIZE: 64,762 bytes | SHA-256: 7308408257c758ed42f197b48a386b0f0fcffe4a31b13591e0af53d5c75b3ccf
+// SOURCE SIZE: 63,584 bytes | SHA-256: 86e672a2e99d6d92250daac9d290d613674672cdd90aa14efb991796f98706c1
 // ============================================================================
 /**
  * ==============================================================================================
@@ -6599,7 +6610,7 @@ if (typeof window !== 'undefined') {
         category: "Gia công sơn PU hoàn thiện bề mặt vách nan gỗ thịt và hệ vách hoa văn CNC",
         current_debt: 2000000,
         debt_breakdown: "Bộ vách CNC 4m + tiền sơn hoàn thiện hệ vách",
-        audit_status: "CHỜ GIÁM ĐỐC NGUYỄN VIẾT NGHĨA KÝ DUYỆT CHI",
+        audit_status: "CHỜ GIÁM ĐỐC NGUYỄN TRỌNG NGHĨA KÝ DUYỆT CHI",
         action_required: "Trình Giám Đốc duyệt chuyển khoản 2.000.000 đ cho Đức Lĩnh theo thông báo công nợ."
       }
     ]
@@ -6873,7 +6884,7 @@ if (typeof window !== 'undefined') {
             
             <!-- Alert bar -->
             <div style="margin-top: 16px; background: rgba(239,68,68,0.2); border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 4px; font-size: 12.5px; color: #fecaca;">
-              <strong>LUẬT SẮT GIÁM ĐỐC NGUYỄN VIẾT NGHĨA:</strong> Cấm tuyệt đối lấy tỷ lệ khoán 40% vật tư & 15% thợ xưởng áp lên Phụ kiện (Quốc Tâm, Hafele), Cánh Acrylic noline gia công, Kính ốp bếp, Đá bàn bếp và Gỗ thịt. Phải bóc tách hoàn toàn khỏi <code>woodVal</code> trước khi tính CCSC!
+              <strong>LUẬT SẮT GIÁM ĐỐC NGUYỄN TRỌNG NGHĨA:</strong> Cấm tuyệt đối lấy tỷ lệ khoán 40% vật tư & 15% thợ xưởng áp lên Phụ kiện (Quốc Tâm, Hafele), Cánh Acrylic noline gia công, Kính ốp bếp, Đá bàn bếp và Gỗ thịt. Phải bóc tách hoàn toàn khỏi <code>woodVal</code> trước khi tính CCSC!
             </div>
           </div>
 
@@ -7372,7 +7383,7 @@ if (typeof window !== 'undefined') {
             <!-- CÁCH TÍNH CHUẨN PG HOME -->
             <div style="background: #ffffff; border: 2px solid #22c55e; border-radius: 6px; padding: 14px;">
               <div style="font-size: 12px; font-weight: 800; color: #15803d; text-transform: uppercase; margin-bottom: 6px;">
-                ✅ CHUẨN PG HOME (GIÁM ĐỐC NGUYỄN VIẾT NGHĨA)
+                ✅ CHUẨN PG HOME (GIÁM ĐỐC NGUYỄN TRỌNG NGHĨA)
               </div>
               <div style="font-size: 12.5px; color: #334155; margin-bottom: 8px;">
                 Giá trị Gỗ Thuần (woodVal): <strong>${Utils.formatVND(res.pureWoodVal)}</strong> (${Utils.formatPercent(res.percentages.pureWoodRatio)})<br/>
@@ -7484,7 +7495,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 08/49] w12_three_layer_cashflow_guard.js
-// SOURCE SIZE: 41,246 bytes | SHA-256: d341764931f2deccd1a938dc803fa5d853defe67f3b7522c038380a59364b0b0
+// SOURCE SIZE: 41,247 bytes | SHA-256: f9c4d756479df33f5e29fbbc3fc824343a11c998a7f0c43258a2e8dcfee61267
 // ============================================================================
 /**
  * ============================================================================
@@ -7712,7 +7723,7 @@ if (typeof window !== 'undefined') {
         ten_tep: '1794021318608_2304805760907141944_1193413708528852811_f4c7d99b14e803a445196012069ef016.jxl',
         sha256: '096ebcc14fb86d82a381b257933eb4aeb1c6f569eaf364c5b03ae1e9b6ba9b68',
         kich_thuoc_bytes: 395825,
-        nguoi_gui: 'Giám Đốc (Nguyễn Viết Nghĩa)'
+        nguoi_gui: 'Giám Đốc (Nguyễn Trọng Nghĩa)'
       },
       layer2_zalo_ncc: {
         co_xac_nhan: true,
@@ -8450,13 +8461,13 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 09/49] w13_red_stamp_po_approval.js
-// SOURCE SIZE: 36,738 bytes | SHA-256: 65e92df153c4ba1f9fe6a43e79b68b2d4a556c3fcced050dc7dfeddeb84200a6
+// SOURCE SIZE: 37,601 bytes | SHA-256: 1a2f70435247b79909d3bf8f89aeae583f5ed3a12a9d67f336ee03fa6fa1eca7
 // ============================================================================
 /**
  * Module W13: Red Stamp PO Approval Engine (Dấu Đỏ Điện Tử Duyệt Đơn Vật Tư & Khóa Trần Lũy Kế 40%)
  * PG HOME LUXURY - CÔNG TY CP PHÚ GIA VIỆT NAM
  * 
- * PHÂN HỆ: KỸ THUẬT & VẬT TƯ XƯỞNG (VŨ) <-> GIÁM ĐỐC (ADMIN NGUYỄN VIẾT NGHĨA)
+ * PHÂN HỆ: KỸ THUẬT & VẬT TƯ XƯỞNG (VŨ) <-> GIÁM ĐỐC (ADMIN NGUYỄN TRỌNG NGHĨA)
  * 
  * NGUYÊN TẮC LUẬT SẮT:
  * 1. Kỹ thuật Vũ chỉ được xuất đơn gửi Nhà cung cấp (An Cường, Hafele, Lam Giang, Quốc Tâm...)
@@ -8471,7 +8482,7 @@ if (typeof window !== 'undefined') {
  * - MST / ĐKKD: 042203002931
  * - Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Văn phòng: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh
- * - Hotline duy nhất: 0986.722.324 | Giám Đốc: Nguyễn Viết Nghĩa
+ * - Hotline duy nhất: 0986.722.324 | Giám Đốc: Nguyễn Trọng Nghĩa
  */
 
 (function (root, factory) {
@@ -8498,7 +8509,7 @@ if (typeof window !== 'undefined') {
         hotline: '0986.722.324',
         workshopAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
         officeAddress: '35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh',
-        director: 'Nguyễn Viết Nghĩa',
+        director: 'Nguyễn Trọng Nghĩa',
         workshopLead: 'Vũ'
     };
 
@@ -8707,7 +8718,7 @@ if (typeof window !== 'undefined') {
      * CÔNG TY CP PHÚ GIA VIỆT NAM - GIÁM ĐỐC ĐÃ DUYỆT (MST: 042203002931)
      * Kèm mã băm 16 ký tự và khung mã xác thực điện tử chống làm giả
      * @param {string} poCode Mã PO đề xuất
-     * @param {string} approvedBy Tên người duyệt (Mặc định: Giám Đốc Nguyễn Viết Nghĩa)
+     * @param {string} approvedBy Tên người duyệt (Mặc định: Giám Đốc Nguyễn Trọng Nghĩa)
      * @param {string|number|Date} timestamp Thời điểm duyệt
      * @param {Object} [options] Tùy chọn mở rộng
      */
@@ -8837,6 +8848,23 @@ if (typeof window !== 'undefined') {
      * Tự động kiểm tra trần 40% lũy kế, tạo con dấu đỏ và mã băm chống giả mạo
      */
     function approvePO(poId, approverName, woodValOverride) {
+        // Kiểm tra quyền duyệt PO phía client (Chỉ ADMIN / Giám Đốc mới được duyệt)
+        var userRole = null;
+        if (typeof window !== 'undefined') {
+            if (window.PG_Modules_W14 && typeof window.PG_Modules_W14.getCurrentUser === 'function') {
+                var u = window.PG_Modules_W14.getCurrentUser();
+                if (u && u.role) userRole = u.role;
+            } else if (window.currentUser && window.currentUser.role) {
+                userRole = window.currentUser.role;
+            }
+        }
+        if (userRole !== 'ADMIN') {
+            return {
+                success: false,
+                message: 'Từ chối: Thao tác duyệt và đóng dấu đỏ PO chỉ dành riêng cho quyền ADMIN (Giám Đốc). Quyền hiện tại: ' + (userRole || 'Chưa xác định')
+            };
+        }
+
         var pos = loadPOList();
         var poIndex = pos.findIndex(function (p) { return p.id === poId || p.poCode === poId; });
         if (poIndex === -1) {
@@ -9159,7 +9187,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 10/49] w14_rbac_4_portals_guard.js
-// SOURCE SIZE: 50,250 bytes | SHA-256: 7c67ba648c0d60e7bc9f5ad9856398655204c5fc38b2d3380b640d74e3e23038
+// SOURCE SIZE: 49,578 bytes | SHA-256: 2f25ca6f15e091b03cfca3374238c925ffeb21143246d535685c7f8cdd9a5cf7
 // ============================================================================
 /**
  * =================================================================================================
@@ -9195,13 +9223,13 @@ if (typeof window !== 'undefined') {
     companyName: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
     taxCode: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
-    director: 'Nguyễn Viết Nghĩa',
+    director: 'Nguyễn Trọng Nghĩa',
     address: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324'
   });
 
   const ROLES = Object.freeze({
-    ADMIN: 'ADMIN',                     // 1. Giám Đốc (Nguyễn Viết Nghĩa / Nguyễn Trọng Nghĩa)
+    ADMIN: 'ADMIN',                     // 1. Giám Đốc (Nguyễn Trọng Nghĩa / Nguyễn Trọng Nghĩa)
     XUONG_VATTU: 'XUONG_VATTU',         // 2. Kỹ Thuật & Vật Tư Xưởng (Vũ)
     VANPHONG_SALE: 'VANPHONG_SALE',     // 3. Sale Admin & Văn Phòng (Hiệp)
     DU_TOAN_SALE: 'DU_TOAN_SALE'        // 4. Dự Toán Nhà Ở & Khởi Tạo Dự Án Báo Giá (Hiệp & Dũng)
@@ -9336,7 +9364,7 @@ if (typeof window !== 'undefined') {
     {
       id: 'USR-ADMIN-01',
       username: 'giamdoc.nghia',
-      fullName: 'Nguyễn Viết Nghĩa',
+      fullName: 'Nguyễn Trọng Nghĩa',
       email: 'nghia.giamdoc@pghome.vn',
       phone: '0986.722.324',
       role: ROLES.ADMIN,
@@ -9576,7 +9604,7 @@ if (typeof window !== 'undefined') {
     if (u.status === ACCOUNT_STATUS.PENDING) {
       return {
         allowed: false,
-        reason: 'Tài khoản của bạn đang ở trạng thái CHỜ PHÊ DUYỆT (PENDING). Vui lòng đợi Giám Đốc Nguyễn Viết Nghĩa kích hoạt tại tab "Phân Quyền Nhân Sự".',
+        reason: 'Tài khoản của bạn đang ở trạng thái CHỜ PHÊ DUYỆT (PENDING). Vui lòng đợi Giám Đốc Nguyễn Trọng Nghĩa kích hoạt tại tab "Phân Quyền Nhân Sự".',
         isPending: true
       };
     }
@@ -9704,7 +9732,7 @@ if (typeof window !== 'undefined') {
     return {
       success: true,
       user: newUser,
-      message: 'Đăng ký thành công! Tài khoản đang ở trạng thái PENDING và cần Giám Đốc Nguyễn Viết Nghĩa duyệt kích hoạt tại tab "Phân Quyền Nhân Sự".'
+      message: 'Đăng ký thành công! Tài khoản đang ở trạng thái PENDING và cần Giám Đốc Nguyễn Trọng Nghĩa duyệt kích hoạt tại tab "Phân Quyền Nhân Sự".'
     };
   }
 
@@ -9717,7 +9745,7 @@ if (typeof window !== 'undefined') {
       _triggerSecurityAlert('VI PHẠM QUYỀN DUYỆT NHÂN SỰ', 'Tài khoản không phải Giám Đốc ADMIN đang cố phê duyệt nhân sự.', { targetUserId });
       return {
         success: false,
-        error: 'THẨM QUYỀN TỐI CAO: Chỉ có Giám Đốc Nguyễn Viết Nghĩa (ADMIN) mới có quyền duyệt và kích hoạt nhân sự!'
+        error: 'THẨM QUYỀN TỐI CAO: Chỉ có Giám Đốc Nguyễn Trọng Nghĩa (ADMIN) mới có quyền duyệt và kích hoạt nhân sự!'
       };
     }
 
@@ -9818,7 +9846,7 @@ if (typeof window !== 'undefined') {
 
     return {
       allowed: true,
-      message: 'Hợp lệ: Phiếu đề xuất vật tư đã có Dấu Đỏ Điện Tử của Giám Đốc Nguyễn Viết Nghĩa. Được phép gửi NCC.'
+      message: 'Hợp lệ: Phiếu đề xuất vật tư đã có Dấu Đỏ Điện Tử của Giám Đốc Nguyễn Trọng Nghĩa. Được phép gửi NCC.'
     };
   }
 
@@ -9947,6 +9975,16 @@ if (typeof window !== 'undefined') {
   }
 
   function switchUserByRole(role) {
+    const isLocalhost = typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+    const isAdmin = _currentUser && _currentUser.role === 'ADMIN';
+
+    if (!isLocalhost && !isAdmin) {
+      return {
+        success: false,
+        error: 'Chỉ cho phép chuyển đổi vai trò nhanh trên Giám Đốc local (localhost/127.0.0.1) hoặc khi người dùng hiện tại là ADMIN.'
+      };
+    }
+
     _loadUsersFromStorage();
     const user = _users.find(u => u.role === role && u.status === ACCOUNT_STATUS.ACTIVE);
     if (user) {
@@ -9982,7 +10020,7 @@ if (typeof window !== 'undefined') {
           </div>
           <div style="text-align:right;">
             <span style="background:#b91c1c; color:#fff; font-size:11px; font-weight:bold; padding:4px 10px; border-radius:20px; text-transform:uppercase;">
-              Thẩm Quyền Tối Cao: Giám Đốc Nguyễn Viết Nghĩa
+              Thẩm Quyền Tối Cao: Giám Đốc Nguyễn Trọng Nghĩa
             </span>
           </div>
         </div>
@@ -10298,7 +10336,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 11/49] w15_legal_brand_enforcer.js
-// SOURCE SIZE: 13,378 bytes | SHA-256: 6ebe3ee65a401089f3e4092f59c4d0949fd1b03a84185e890bf30f50ce0409a3
+// SOURCE SIZE: 13,747 bytes | SHA-256: 9b835383966eb8a107348dc85a522a1556789732d522bde5a2c618ad1e72d7b8
 // ============================================================================
 /**
  * =========================================================================================
@@ -10350,14 +10388,14 @@ if (typeof window !== 'undefined') {
         // Danh xưng cấm "Tổ hợp" (Bố chốt 13/11/2026 - CẤM dùng danh xưng "Tổ hợp")
         {
             name: "Danh xưng cấm Tổ hợp",
-            regex: /Tổ\s*hợp\s*(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất)/gi,
+            regex: /Tổ\s*hợp\s*(?:(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất|xưởng)|Phú\s*Gia(?:\s*Home)?)/gi,
             replacement: LEGAL_STANDARD.FACTORY_FACILITY_TITLE
         },
         // Địa chỉ sai, địa chỉ cũ, địa chỉ bịa đặt
         {
             name: "Địa chỉ cũ Ngô Đức Kế",
             regex: /(?:Số\s*)?35\s*(?:đường\s*)?Ngô\s*Đức\s*Kế(?:[,\s\w\.\-]+Hà\s*Tĩnh)?/gi,
-            replacement: LEGAL_STANDARD.TRADE_ADDRESS
+            replacement: LEGAL_STANDARD.OFFICE_ADDRESS
         },
         {
             name: "Địa chỉ bịa đặt đường Hàm Nghi",
@@ -10636,7 +10674,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 12/49] w16_zalo_v6_stealth_cockpit.js
-// SOURCE SIZE: 40,826 bytes | SHA-256: 302cdbe669ae188d720b4e2048670e1464935b420a419459399fd792fece83cf
+// SOURCE SIZE: 40,831 bytes | SHA-256: f2abbe957402fa30f22bf5f6ba4050b87e0e94ea025f1e4fb72b7a5ed1629566
 // ============================================================================
 /**
  * MODULE W16: ZALO V6.0 STEALTH READER & FINANCIAL COCKPIT
@@ -10644,7 +10682,7 @@ if (typeof window !== 'undefined') {
  * 
  * Đơn vị: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931)
  * Văn phòng & Nhà máy: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
- * Hotline: 0986.722.324 | Giám Đốc: Nguyễn Viết Nghĩa
+ * Hotline: 0986.722.324 | Giám Đốc: Nguyễn Trọng Nghĩa
  * 
  * Tuân thủ tuyệt đối: GEMINI.MD & SỔ TAY LUẬT SẮT 01 - 02 - 03 (Mục 24 & Mục 25)
  */
@@ -10712,7 +10750,7 @@ if (typeof window !== 'undefined') {
       con_phai_thu_dot_2: 110000000,
       con_phai_thu_dot_2_str: '110.000.000 đ (50% Tất toán khi bàn giao)',
       trang_thai: 'Chuẩn bị thu tất toán 110M khi bàn giao & ký biên bản nghiệm thu',
-      quan_ly: 'Giám Đốc Nguyễn Viết Nghĩa & Kế toán Thu Hương'
+      quan_ly: 'Giám Đốc Nguyễn Trọng Nghĩa & Kế toán Thu Hương'
     },
     standard_pricing_and_cnc: {
       ngay_chuan_hoa: '06/11/2026',
@@ -10794,7 +10832,7 @@ if (typeof window !== 'undefined') {
         code: 'DH_GUONG_BI_DANTALUX_600x1600',
         supplier: 'Vũ Cường - Gương Bỉ Dantalux',
         desc: 'Gương decor viền nhôm gương Bỉ nhập khẩu 600x1600 lắp cánh tủ decor (1.100.000 đ)',
-        receiver: 'Giám Đốc Nguyễn Viết Nghĩa & Kỹ thuật Vũ',
+        receiver: 'Giám Đốc Nguyễn Trọng Nghĩa & Kỹ thuật Vũ',
         payment: 'Đã duyệt đơn giá, thanh toán theo tiến độ',
         status: 'Đã chốt bản vẽ thiết kế thi công',
         role_check: 'Khớp 100% bản vẽ chi tiết công trình'
@@ -11171,7 +11209,7 @@ if (typeof window !== 'undefined') {
               </span>
             </div>
             <div class="w16-brand-subtitle">
-              <strong>Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng</strong> (MST: 042203002931) | Đại diện: Nguyễn Trọng Nghĩa - Giám Đốc Điều Hành: Nguyễn Viết Nghĩa<br/>
+              <strong>Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng</strong> (MST: 042203002931) | Đại diện: Nguyễn Trọng Nghĩa - Giám Đốc Điều Hành: Nguyễn Trọng Nghĩa<br/>
               Xưởng sản xuất Nội thất Phú Gia: <strong>Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh</strong> | Hotline: <strong>0986.722.324</strong>
             </div>
           </div>
@@ -11389,7 +11427,7 @@ if (typeof window !== 'undefined') {
             <div class="w16-hero-title" style="color: #ec4899;">🛠️ QUY TẮC PHÂN HỆ XƯỞNG VẬT TƯ (VŨ - XUONG_VATTU)</div>
             <div class="w16-hero-desc">
               <strong>Luật Sắt Kỷ Luật Thép:</strong> Vũ chỉ được phép lập phiếu đề xuất vật tư theo bóc tách kỹ thuật công trình. 
-              Vũ <strong>CHỈ ĐƯỢC PHÉP</strong> gửi đơn cho Nhà Cung Cấp khi phiếu đã được <strong>GIÁM ĐỐC NGUYỄN VIẾT NGHĨA PHÊ DUYỆT & ĐÓNG DẤU ĐỎ ĐIỆN TỬ</strong>. 
+              Vũ <strong>CHỈ ĐƯỢC PHÉP</strong> gửi đơn cho Nhà Cung Cấp khi phiếu đã được <strong>GIÁM ĐỐC NGUYỄN TRỌNG NGHĨA PHÊ DUYỆT & ĐÓNG DẤU ĐỎ ĐIỆN TỬ</strong>. 
               Chưa có dấu duyệt đỏ thì tuyệt đối cấm nhập hàng hoặc xuất tiền.
             </div>
           </div>
@@ -11587,7 +11625,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 13/49] w17_zalo_175_groups_explorer.js
-// SOURCE SIZE: 40,182 bytes | SHA-256: 58bb131a31d7a1712782142cd771d00b2ec9d95856cdc6d9b668e139893a2464
+// SOURCE SIZE: 40,525 bytes | SHA-256: 085b2b8eb47ba0785f6ceca6ebbb9aba8fdb710e8e4289526f8a4a3407786f0a
 // ============================================================================
 /**
  * ====================================================================================================
@@ -11619,6 +11657,16 @@ if (typeof window !== 'undefined') {
   }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   // ==========================================
   // 1. CẤU HÌNH & ĐỊNH NGHĨA PHÂN LOẠI 4 NHÓM
@@ -12189,8 +12237,8 @@ if (typeof window !== 'undefined') {
         res.results.forEach(g => {
           const cat = g.categoryInfo;
           const topSendersHtml = g.senders.slice(0, 3).map(s => `
-            <span class="pg-w17-sender-tag" title="${s.zName || s.name} (${s.file_count} files)">
-              👤 ${s.aliasName || s.name || s.zName}: <strong>${s.file_count}</strong>
+            <span class="pg-w17-sender-tag" title="${escapeHtml(s.zName || s.name)} (${s.file_count} files)">
+              👤 ${escapeHtml(s.aliasName || s.name || s.zName)}: <strong>${s.file_count}</strong>
             </span>
           `).join('');
 
@@ -12205,14 +12253,14 @@ if (typeof window !== 'undefined') {
                 </span>
               </div>
 
-              <div class="pg-w17-card-name" title="${g.name}">
-                ${g.name}
+              <div class="pg-w17-card-name" title="${escapeHtml(g.name)}">
+                ${escapeHtml(g.name)}
               </div>
 
               <div class="pg-w17-card-id-row">
                 <span class="pg-w17-id-label">ID:</span>
-                <code class="pg-w17-id-code">${g.id}</code>
-                <button class="pg-w17-copy-btn" data-copy="${g.id}" title="Sao chép Group ID">📋</button>
+                <code class="pg-w17-id-code">${escapeHtml(g.id)}</code>
+                <button class="pg-w17-copy-btn" data-copy="${escapeHtml(g.id)}" title="Sao chép Group ID">📋</button>
               </div>
 
               <div class="pg-w17-card-stats">
@@ -12757,7 +12805,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 15/49] w19_zalo_staging_approval_queue.js
-// SOURCE SIZE: 52,509 bytes | SHA-256: 3cbb6a60fcf850d19e7e592094151b206ea553bd4aeb00dde261c03fed4d38ac
+// SOURCE SIZE: 52,510 bytes | SHA-256: bfccb14578079a591c89f872f2004a22cebf69ee96dfbef55bdfc8beaf3cc7c1
 // ============================================================================
 /**
  * =========================================================================================
@@ -13550,7 +13598,7 @@ if (typeof window !== 'undefined') {
       project_hint: updatePayload.project_hint || item.project_hint || '',
       category: updatePayload.category || item.category,
       note: updatePayload.note || (action === 'APPROVE' ? 'Giám Đốc phê duyệt đóng dấu đỏ' : 'Giám Đốc từ chối chứng từ'),
-      reviewer: 'Giám Đốc Nguyễn Viết Nghĩa',
+      reviewer: 'Giám Đốc Nguyễn Trọng Nghĩa',
       timestamp: new Date().toISOString()
     };
 
@@ -14413,7 +14461,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 17/49] w21_quotations_excel_vault.js
-// SOURCE SIZE: 59,591 bytes | SHA-256: 2b8548577e9179e4d5067ac8f92e9718b8f93a58399ff8c2cddd73f7520d8747
+// SOURCE SIZE: 59,600 bytes | SHA-256: ca8c202e8e434f6cb84dff71b852734f4d6207939f873dc7eec98b9bb1632048
 // ============================================================================
 /**
  * ==============================================================================
@@ -14526,7 +14574,7 @@ if (typeof window !== 'undefined') {
       customer: "Anh Nam",
       project: "Biệt thự nhà anh Nam (Chuẩn hóa Mục 24 GEMINI.md)",
       total_amount: 314797000.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "MDF An Cường",
       thai_lan_alt: 284360000.0,
       rooms: ["Phòng khách", "Phòng bếp", "WC T1", "Ngủ Master", "Ngủ con gái", "Ngủ con trai", "Phòng thờ", "Giặt là", "Phụ kiện bếp", "Đèn LED"],
@@ -14574,7 +14622,7 @@ if (typeof window !== 'undefined') {
       customer: "Anh Thạch",
       project: "Biệt thự trọn gói Nhà ở tư nhân",
       total_amount: 686969050.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "An Cường cao cấp + Cánh kính",
       thai_lan_alt: 625000000.0,
       rooms: ["Đại sảnh", "Phòng khách", "Bếp & Đảo bếp", "3 Phòng ngủ", "Phòng giải trí", "Phòng thờ"],
@@ -14606,7 +14654,7 @@ if (typeof window !== 'undefined') {
       customer: "BS Duẫn",
       project: "Nhà phố tư nhân cao cấp",
       total_amount: 353452030.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "MDF Chống Ẩm An Cường",
       thai_lan_alt: 318000000.0,
       rooms: ["Phòng khám tầng 1", "Phòng khách", "Phòng bếp", "2 Phòng ngủ tầng 2"],
@@ -14622,7 +14670,7 @@ if (typeof window !== 'undefined') {
       customer: "Bác Phát (Đường 26/03)",
       project: "Nhà ở tư nhân TP. Hà Tĩnh",
       total_amount: 270470150.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "MDF Melamine An Cường",
       thai_lan_alt: 242000000.0,
       rooms: ["Khách", "Bếp", "Ngủ Master", "Ngủ con"],
@@ -14654,7 +14702,7 @@ if (typeof window !== 'undefined') {
       customer: "A Quế - Hộ Độ",
       project: "Nhà ở tư nhân Hộ Độ",
       total_amount: 189105050.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "Thái Lan Van Chống Ẩm",
       thai_lan_alt: null,
       rooms: ["Phòng khách", "Bếp chữ L", "Phòng ngủ"],
@@ -14702,7 +14750,7 @@ if (typeof window !== 'undefined') {
       customer: "Dì Lệ",
       project: "Nhà ở tư nhân TP. Hà Tĩnh",
       total_amount: 231769500.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "MDF An Cường",
       thai_lan_alt: null,
       rooms: ["Khách", "Bếp", "3 Phòng ngủ"],
@@ -14782,7 +14830,7 @@ if (typeof window !== 'undefined') {
       customer: "Chị Chiến",
       project: "Nhà ở tư nhân Thạch Đài",
       total_amount: 109635500.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "MDF Melamine",
       thai_lan_alt: null,
       rooms: ["Khách", "Bếp", "Tủ áo"],
@@ -14814,7 +14862,7 @@ if (typeof window !== 'undefined') {
       customer: "Dì Lệ (Giai đoạn phụ)",
       project: "Nhà ở tư nhân",
       total_amount: 79746500.0,
-      sender: "Nguyễn Viết Nghĩa (Giám Đốc)",
+      sender: "Nguyễn Trọng Nghĩa (Giám Đốc)",
       material_tier: "MDF An Cường",
       thai_lan_alt: null,
       rooms: ["Hệ tủ áo bổ sung", "Kệ tivi"],
@@ -15957,7 +16005,7 @@ if (typeof window !== 'undefined') {
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid #1e293b; padding-top: 14px;">
-          <button class="w21-btn w21-btn-gold" onclick="alert('ĐÃ ĐÓNG DẤU ĐỎ ĐIỆN TỬ: Giám Đốc Nguyễn Viết Nghĩa Phê Duyệt Báo Giá!')">
+          <button class="w21-btn w21-btn-gold" onclick="alert('ĐÃ ĐÓNG DẤU ĐỎ ĐIỆN TỬ: Giám Đốc Nguyễn Trọng Nghĩa Phê Duyệt Báo Giá!')">
             ✍️ Phê Duyệt & Đóng Dấu Đỏ
           </button>
           <button class="w21-btn" onclick="window.PG_Modules_W21.closeModal()">
@@ -16063,7 +16111,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 19/49] w23_po_zalo_2026_analytics.js
-// SOURCE SIZE: 52,301 bytes | SHA-256: f5580075e4ce394513da9781f0e0f447470c61817a994287ced7ad0b699ef023
+// SOURCE SIZE: 52,302 bytes | SHA-256: 765521ab5118568b916acdd217c60dc2b42bde3c8006458730f8d6bb13c4b420
 // ============================================================================
 /**
  * ====================================================================================================
@@ -16077,7 +16125,7 @@ if (typeof window !== 'undefined') {
  * Tuân thủ Kỷ luật Thép:
  *   - Mục 24: Định mức tấm CNC & Kiểm soát chi phí tổng (Vật tư + Thợ) <= 54%
  *   - Đối soát dòng tiền 3 lớp: Ảnh hóa đơn + Xác nhận Zalo + UNC ngân hàng
- *   - Dấu đỏ điện tử: Phê duyệt 100% bởi Giám Đốc Nguyễn Viết Nghĩa trước khi xuất đơn
+ *   - Dấu đỏ điện tử: Phê duyệt 100% bởi Giám Đốc Nguyễn Trọng Nghĩa trước khi xuất đơn
  * ====================================================================================================
  */
 
@@ -17066,7 +17114,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 20/49] w24_material_catalog_search.js
-// SOURCE SIZE: 34,720 bytes | SHA-256: 4ed42c6b3ca06f79c257dc82a86d885ed2cf1b3d4b133eb543d92194f8cfb143
+// SOURCE SIZE: 33,968 bytes | SHA-256: e8b5eebbdb1183c3b383eedbf6d7e18d62b28bd86153623b21b597e22a6d422f
 // ============================================================================
 /**
  * ==============================================================================
@@ -17077,7 +17125,7 @@ if (typeof window !== 'undefined') {
  * Căn cứ dữ liệu gốc: TONG_HOP_VAT_TU_ZALO_2026.json & Sổ Tay Luật Sắt Mục 24
  * Đơn vị pháp lý: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931)
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
- * Ban Giám Đốc: Nguyễn Viết Nghĩa | Kỹ thuật xưởng: Vũ Kỹ Thuật (0911006880)
+ * Ban Giám Đốc: Nguyễn Trọng Nghĩa | Kỹ thuật xưởng: Vũ Kỹ Thuật (0911006880)
  * ==============================================================================
  */
 
@@ -17369,7 +17417,7 @@ if (typeof window !== 'undefined') {
     }
   ];
 
-  // BẢNG ĐỊNH MỨC TẤM CẮT CNC CHUẨN MỤC 24 (GIÁM ĐỐC NGUYỄN VIẾT NGHĨA CHUẨN HÓA VĨNH VIỄN)
+  // BẢNG ĐỊNH MỨC TẤM CẮT CNC CHUẨN MỤC 24 (GIÁM ĐỐC NGUYỄN TRỌNG NGHĨA CHUẨN HÓA VĨNH VIỄN)
   const CNC_NORMS_STANDARD = {
     R09_TU_BEP_DUOI: {
       id: 'R09',
@@ -17479,7 +17527,7 @@ if (typeof window !== 'undefined') {
   const PG_Modules_W24 = {
     version: '2026.11.08-W24',
     name: 'PG_Home_Material_Catalog_And_Search',
-    author: 'Vũ Kỹ Thuật (Phân Hệ XUONG_VATTU) & Nguyễn Viết Nghĩa (Ban Giám Đốc)',
+    author: 'Vũ Kỹ Thuật (Phân Hệ XUONG_VATTU) & Nguyễn Trọng Nghĩa (Ban Giám Đốc)',
     legal: {
       entity: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
       registrationNumber: '042203002931',
@@ -17628,7 +17676,7 @@ if (typeof window !== 'undefined') {
         workshopNote: customNote || item.note,
         orderReference: item.orderReference,
         tier: item.tier,
-        approvalRule: 'BẮT BUỘC GIÁM ĐỐC NGUYỄN VIẾT NGHĨA DUYỆT & ĐÓNG DẤU ĐỎ ĐIỆN TỬ - CHƯA DUYỆT CẤM NHẬP HÀNG',
+        approvalRule: 'BẮT BUỘC GIÁM ĐỐC NGUYỄN TRỌNG NGHĨA DUYỆT & ĐÓNG DẤU ĐỎ ĐIỆN TỬ - CHƯA DUYỆT CẤM NHẬP HÀNG',
         approvalStatus: 'PENDING_DIRECTOR_SEAL',
         approvalVerified: false,
         createdDate: new Date().toISOString()
@@ -17828,7 +17876,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 21/49] w25_lam_giang_debt_reconciler.js
-// SOURCE SIZE: 34,282 bytes | SHA-256: 14702010b860d24f1db87e7e28a30af5dd2481e0a67c031e894e85fa37a9d1de
+// SOURCE SIZE: 34,969 bytes | SHA-256: 4d5b668ac9252d8d96c171fb089e1d55ff497baee4f17e880aada7983ea42917
 // ============================================================================
 /**
  * =========================================================================================
@@ -18521,7 +18569,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 22/49] w26_print_a4_quotation_engine.js
-// SOURCE SIZE: 47,939 bytes | SHA-256: 14f25064012f2b26af49e5b8995894a71203d63bcd1f768e3fd68cd80408d45a
+// SOURCE SIZE: 46,659 bytes | SHA-256: 1d9a2624c505ff26f80d7b7ce137de222e7f827a4133a2a3569b36cda8913de4
 // ============================================================================
 /**
  * ===============================================================================================
@@ -18537,7 +18585,7 @@ if (typeof window !== 'undefined') {
  * - Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Văn phòng: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh
  * - Hotline chuẩn: 0986.722.324
- * - Giám Đốc Điều Hành: Nguyễn Viết Nghĩa
+ * - Giám Đốc Điều Hành: Nguyễn Trọng Nghĩa
  * ===============================================================================================
  */
 
@@ -18562,7 +18610,7 @@ if (typeof window !== 'undefined') {
     TAX_CODE: '042203002931',
     REG_DATE: '13/01/2025',
     LEGAL_REP: 'Nguyễn Trọng Nghĩa',
-    DIRECTOR: 'Nguyễn Viết Nghĩa',
+    DIRECTOR: 'Nguyễn Trọng Nghĩa',
     FACTORY_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     OFFICE_ADDRESS: '35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh',
     FACTORY_OFFICE_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
@@ -18675,7 +18723,7 @@ if (typeof window !== 'undefined') {
         <ol>
           <li><strong>Tiến độ thanh toán 3 đợt (50% - 40% - 10%):</strong> Đợt 1 tạm ứng <strong>50%</strong> ngay khi ký hợp đồng để phát lệnh bóc tách CNC &amp; tập kết vật tư tại xưởng; Đợt 2 thanh toán <strong>40%</strong> khi hoàn thiện sản xuất và tập kết toàn bộ sản phẩm đến công trình chuẩn bị lắp đặt; Đợt 3 quyết toán <strong>10% còn lại</strong> trong vòng 03 - 05 ngày sau khi hai bên ký biên bản nghiệm thu bàn giao.</li>
           <li><strong>Vật liệu &amp; Cam kết bảo hành 5 năm:</strong> 100% ván gỗ công nghiệp cao cấp đúng chủng loại niêm yết theo hợp đồng (An Cường / MDF Lõi Xanh Thái Lan tiêu chuẩn E1/CARB-P2). Cam kết bảo hành kỹ thuật kết cấu và chống cong vênh <strong>05 năm (60 tháng)</strong>, bảo trì trọn đời sản phẩm.</li>
-          <li><strong>Tài khoản thanh toán chính thức:</strong> Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank) - Đại diện: <strong>Nguyễn Viết Nghĩa</strong> (Hotline/Zalo: <strong>0986.722.324</strong>).</li>
+          <li><strong>Tài khoản thanh toán chính thức:</strong> Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank) - Đại diện: <strong>Nguyễn Trọng Nghĩa</strong> (Hotline/Zalo: <strong>0986.722.324</strong>).</li>
         </ol>
       </div>
     `;
@@ -19466,7 +19514,7 @@ if (typeof window !== 'undefined') {
         <ol>
           <li><strong>Tiến độ thanh toán 3 đợt (50% - 40% - 10%):</strong> Đợt 1 tạm ứng <strong>50%</strong> ngay khi ký HĐ để phát lệnh bóc tách CNC &amp; tập kết vật tư xưởng; Đợt 2 thanh toán <strong>40%</strong> khi hoàn thiện sản xuất và tập kết toàn bộ sản phẩm đến công trình chuẩn bị lắp đặt; Đợt 3 quyết toán <strong>10% còn lại</strong> trong 03 - 05 ngày sau nghiệm thu bàn giao.</li>
           <li><strong>Vật liệu &amp; Cam kết bảo hành 5 năm:</strong> 100% ván gỗ công nghiệp cao cấp đúng chủng loại niêm yết theo hợp đồng (An Cường / MDF Lõi Xanh Thái Lan tiêu chuẩn E1/CARB-P2). Cam kết bảo hành kỹ thuật kết cấu và chống cong vênh <strong>05 năm (60 tháng)</strong>, bảo trì trọn đời sản phẩm.</li>
-          <li><strong>Tài khoản thanh toán chính thức:</strong> Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank) - Đại diện: <strong>Nguyễn Viết Nghĩa</strong> (Hotline/Zalo: <strong>0986.722.324</strong>).</li>
+          <li><strong>Tài khoản thanh toán chính thức:</strong> Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank) - Đại diện: <strong>Nguyễn Trọng Nghĩa</strong> (Hotline/Zalo: <strong>0986.722.324</strong>).</li>
         </ol>
       </div>
     </div>
@@ -19811,7 +19859,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 23/49] w27_csv_excel_export_helper.js
-// SOURCE SIZE: 28,387 bytes | SHA-256: 3e3baf321fb202f52168d1307ab053bbf9e53aa0249ecf2d5e2c3538856fbdbf
+// SOURCE SIZE: 27,766 bytes | SHA-256: ea45e730e7f665493256e89ea72030ac0f23870de735882ac979055851b11b4f
 // ============================================================================
 /**
  * ==============================================================================
@@ -19982,8 +20030,9 @@ if (typeof window !== 'undefined') {
       return '""';
     }
     let str = String(val);
-    // Chống CSV Formula Injection (=, +, -, @, \t, \r ở đầu chuỗi không phải số âm hợp lệ)
-    if (/^[=+\-@\t\r]/.test(str) && !/^-[0-9]+(\.[0-9]+)?$/.test(str)) {
+    const trimmed = str.trimStart();
+    // Chống CSV Formula Injection (=, +, -, @, \t, \r, |, % ở đầu chuỗi không phải số âm hợp lệ)
+    if (/^[=+\-@\t\r|%]/.test(trimmed) && !/^-[0-9]+(\.[0-9]+)?$/.test(trimmed)) {
       str = "'" + str;
     }
     if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
@@ -20223,7 +20272,7 @@ if (typeof window !== 'undefined') {
       escapeCSV(""),
       escapeCSV("Quản lý xưởng: Nguyễn Văn Thái"),
       escapeCSV(""),
-      escapeCSV("Giám Đốc phê duyệt: Nguyễn Viết Nghĩa")
+      escapeCSV("Giám Đốc phê duyệt: Nguyễn Trọng Nghĩa")
     ].join(','));
 
     const csvContent = csvLines.join('\r\n');
@@ -20492,7 +20541,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 24/49] w28_offline_sync_outbox.js
-// SOURCE SIZE: 16,187 bytes | SHA-256: 999cdd1f2412ef3f5982567ccaf3d996e96a2bcd6978f682f40b90b8b8086cb2
+// SOURCE SIZE: 17,564 bytes | SHA-256: efc737efb7bd952665adccb495b0edf2a7075f8a92f9e42ff68745fad6b6c0e8
 // ============================================================================
 /**
  * PG HOME LUXURY - MODULE W28: OFFLINE SYNC OUTBOX
@@ -20618,16 +20667,31 @@ if (typeof window !== 'undefined') {
         const store = tx.objectStore(STORE_NAME);
         const req = store.getAll();
         req.onsuccess = () => {
-          const res = (req.result || []).filter(filterFn);
+          const allItems = req.result || [];
+          const failedCount = allItems.filter(x => x && x.status === 'failed').length;
+          if (failedCount > 0) {
+            console.warn(`[W28 Outbox] Cảnh báo: Có ${failedCount} bản ghi đồng bộ ở trạng thái 'failed' (dead letter).`);
+          }
+          const res = allItems.filter(filterFn);
           res.sort((a, b) => a.timestamp - b.timestamp);
           resolve(res);
         };
         req.onerror = () => {
-          resolve(getLocalStorageOutbox().filter(filterFn));
+          const raw = getLocalStorageOutbox();
+          const failedCount = raw.filter(x => x && x.status === 'failed').length;
+          if (failedCount > 0) {
+            console.warn(`[W28 Outbox] Cảnh báo: Có ${failedCount} bản ghi đồng bộ ở trạng thái 'failed' (dead letter).`);
+          }
+          resolve(raw.filter(filterFn));
         };
       });
     } else {
-      return getLocalStorageOutbox().filter(filterFn).sort((a, b) => a.timestamp - b.timestamp);
+      const raw = getLocalStorageOutbox();
+      const failedCount = raw.filter(x => x && x.status === 'failed').length;
+      if (failedCount > 0) {
+        console.warn(`[W28 Outbox] Cảnh báo: Có ${failedCount} bản ghi đồng bộ ở trạng thái 'failed' (dead letter).`);
+      }
+      return raw.filter(filterFn).sort((a, b) => a.timestamp - b.timestamp);
     }
   }
 
@@ -20988,7 +21052,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 25/49] w29_command_palette_ctrl_k.js
-// SOURCE SIZE: 52,915 bytes | SHA-256: fb960c32bfd89e52311a2c8acd931feb44113fcbd0f120ed80fae3da00001b41
+// SOURCE SIZE: 53,252 bytes | SHA-256: c32e8cf25381556a6f95d9c18c94e57ded5379ec4975b5abd696f5dd8124d0ea
 // ============================================================================
 /**
  * ============================================================================
@@ -21002,6 +21066,16 @@ if (typeof window !== 'undefined') {
 
 (function (window, document) {
     'use strict';
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
     // Danh mục lệnh điều hướng hệ thống gốc (Tabs & Phân hệ)
     const COMMAND_ITEMS = [
@@ -21822,8 +21896,8 @@ if (typeof window !== 'undefined') {
                     <li class="pg-palette-item ${isSelected ? 'selected' : ''}" data-index="${idx}" role="option" aria-selected="${isSelected}">
                         <div class="pg-palette-item-icon">${item.icon}</div>
                         <div class="pg-palette-item-content">
-                            <div class="pg-palette-item-title">${item.title}</div>
-                            ${item.subtitle ? `<div class="pg-palette-item-subtitle">${item.subtitle}</div>` : ''}
+                            <div class="pg-palette-item-title">${escapeHtml(item.title)}</div>
+                            ${item.subtitle ? `<div class="pg-palette-item-subtitle">${escapeHtml(item.subtitle)}</div>` : ''}
                             <div class="pg-palette-item-meta">
                                 <span class="pg-palette-item-cat">${item.category}</span>
                                 <span class="pg-palette-item-badge">${item.badge}</span>
@@ -22226,7 +22300,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 26/49] w30_realtime_health_badge.js
-// SOURCE SIZE: 23,711 bytes | SHA-256: ef9a2b6bcc11b46b1d3963906a3483a7cfdd691dd6c223ff80757e35f0b56bb1
+// SOURCE SIZE: 24,427 bytes | SHA-256: cca14f6f0ba29c7326c115d828900abe55a2afc959ff15da2e3c9201ad0f377a
 // ============================================================================
 /**
  * ============================================================================
@@ -22948,7 +23022,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 27/49] w31_solid_wood_separator.js
-// SOURCE SIZE: 37,054 bytes | SHA-256: 50380f11f8dcc548f809c4668022db02bd1f67319c883b054e959997ec698ae8
+// SOURCE SIZE: 37,056 bytes | SHA-256: 89c07e7376ee600e57a31e3ca0bc3fc0ee3048e51446ab7c35052b09410a1a70
 // ============================================================================
 /**
  * ==============================================================================
@@ -22962,7 +23036,7 @@ if (typeof window !== 'undefined') {
  * - Mã số HKD / MST: 042203002931 (ĐKKD lần đầu 13/01/2025 - Đại diện: Nguyễn Trọng Nghĩa)
  * - Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Văn phòng: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh
- * - Hotline duy nhất: 0986.722.324 | Giám Đốc: Nguyễn Viết Nghĩa
+ * - Hotline duy nhất: 0986.722.324 | Giám Đốc: Nguyễn Trọng Nghĩa
  * ==============================================================================
  * KỶ LUẬT THÉP BẢO VỆ DÒNG TIỀN VÀ QUỸ KHOÁN XƯỞNG (SO_TAY_01 & GEMINI.md):
  * - woodVal = totalVal - solidWoodVal - accessoryVal - stoneGlassVal - commercialVal (pkVal)
@@ -22998,7 +23072,7 @@ if (typeof window !== 'undefined') {
         licenseNumber: '042203002931',
         taxCode: '042203002931',
         legalRep: 'Nguyễn Trọng Nghĩa',
-        directorName: 'Nguyễn Viết Nghĩa',
+        directorName: 'Nguyễn Trọng Nghĩa',
         factoryAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
         officeAddress: '35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh',
         hotline: '0986.722.324'
@@ -23594,14 +23668,14 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 28/49] w32_cnc_8categories_reference.js
-// SOURCE SIZE: 23,811 bytes | SHA-256: ea7cd4e3be6e20249bb5dd5897cb4808f147d08fcecffa13e34b0618552bad31
+// SOURCE SIZE: 23,812 bytes | SHA-256: 8a410b6660e651517c9717864e2827c989340d47bed19e30fed1b5ec59b4cc77
 // ============================================================================
 /**
  * ==============================================================================================
  * HỆ THỐNG QUẢN TRỊ & DỰ TOÁN SẢN XUẤT PG HOME LUXURY - PHÚ GIA NỘI THẤT
  * MODULE W32: BẢNG TRA CỨU ĐỊNH MỨC TẤM CẮT CNC THỰC CHIẾN (8 HẠNG MỤC CHUẨN MỤC 24 GEMINI.MD)
  * ==============================================================================================
- * Chuẩn hóa vĩnh viễn theo chỉ đạo của Giám Đốc Nguyễn Viết Nghĩa (Từ công trình thực tế Nhà Anh Nam 06/11/2026).
+ * Chuẩn hóa vĩnh viễn theo chỉ đạo của Giám Đốc Nguyễn Trọng Nghĩa (Từ công trình thực tế Nhà Anh Nam 06/11/2026).
  * Quy cách khổ ván chuẩn: 1220mm x 2440mm = 2.9768 m2 / tấm.
  * Đơn vị pháp lý: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931).
  * Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh. Hotline: 0986.722.324.
@@ -24039,7 +24113,7 @@ if (typeof window !== 'undefined') {
 
 // ============================================================================
 // [MODULE 29/49] w33_verified_entities_inspector.js
-// SOURCE SIZE: 102,860 bytes | SHA-256: 5408a8b90bc45cca8612c68183b866fb96aca883f0824df07cbb89e6749c1ab5
+// SOURCE SIZE: 101,244 bytes | SHA-256: b528c9313f118be59189f609078498b3504c0027eb088abc39e9899bb3aca29b
 // ============================================================================
 /**
  * =================================================================================================
@@ -24048,7 +24122,7 @@ if (typeof window !== 'undefined') {
  * -------------------------------------------------------------------------------------------------
  * Bản quyền: Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST/ĐKKD: 042203002931)
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh | Hotline: 0986.722.324
- * Phê duyệt: Giám Đốc Nguyễn Viết Nghĩa
+ * Phê duyệt: Giám Đốc Nguyễn Trọng Nghĩa
  * Kỷ luật thép: Chạy ngầm tàng hình 100%, bảo vệ két sắt, đối soát 3 lớp chéo (Hóa đơn + Zalo + UNC)
  * =================================================================================================
  */
@@ -24064,6 +24138,16 @@ if (typeof window !== 'undefined') {
 }(typeof window !== 'undefined' ? window : this, function () {
     'use strict';
 
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     // ---------------------------------------------------------------------------------------------
     // 1. DỮ LIỆU GỐC & CƠ CHẾ SINH 323 THỰC THỂ TÀI CHÍNH CHUẨN XÁC V6.0
     // ---------------------------------------------------------------------------------------------
@@ -24071,7 +24155,7 @@ if (typeof window !== 'undefined') {
         system_name: "PG Home Luxury Financial & Technical Entity Verification",
         module: "w33_verified_entities_inspector.js (Worker Flash #33)",
         engine_version: "Zalo Stealth V6.0 (Delta-Cursor + LevelDB 0x93 In-Memory)",
-        authorized_by: "Giám Đốc Nguyễn Viết Nghĩa",
+        authorized_by: "Giám Đốc Nguyễn Trọng Nghĩa",
         business_identity: "Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (MST: 042203002931)",
         headquarters: "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
         hotline: "0986.722.324",
@@ -25645,8 +25729,8 @@ if (typeof window !== 'undefined') {
                                     <tr>
                                         <td><span class="w33-hash-mono">${item.id}</span></td>
                                         <td>
-                                            <div style="font-weight: 600; color: #f1f5f9;">${item.title}</div>
-                                            <div style="font-size: 11px; color: #94a3b8;">Kênh: ${item.channel}</div>
+                                            <div style="font-weight: 600; color: #f1f5f9;">${escapeHtml(item.title)}</div>
+                                            <div style="font-size: 11px; color: #94a3b8;">Kênh: ${escapeHtml(item.channel)}</div>
                                         </td>
                                         <td><span style="font-size: 12px; color: #cbd5e1;">${item.category_name}</span></td>
                                         <td style="text-align: right; font-weight: 700; color: ${item.amount > 0 ? '#38bdf8' : '#94a3b8'};">
@@ -25656,7 +25740,7 @@ if (typeof window !== 'undefined') {
                                             <div>${item.date}</div>
                                             <div style="font-size: 11px; color: #64748b;">${item.time}</div>
                                         </td>
-                                        <td><span style="font-size: 12px;">${item.counterpart}</span></td>
+                                        <td><span style="font-size: 12px;">${escapeHtml(item.counterpart)}</span></td>
                                         <td>
                                             <span class="w33-unc-tag w33-unc-${item.unc_match_level}">
                                                 ${item.unc_match_level}% ${item.unc_match_level === 100 ? '✓ ĐỦ 3 LỚP' : ''}
@@ -27482,7 +27566,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 32/49] w36_customer_receivables_aging.js
-// SOURCE SIZE: 24,299 bytes | SHA-256: 176c41f62997119892e52bab262a9c9d75c6d3973182fdec88f5605f5ccea415
+// SOURCE SIZE: 24,778 bytes | SHA-256: 61d0bf0ce53dddac47759b8e9066b3502477c5c7550da7725da67ec2bfaff08c
 // ============================================================================
 /**
  * ============================================================================
@@ -28862,7 +28946,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 35/49] w40_leveldb_keyword_highlighter.js
-// SOURCE SIZE: 16,119 bytes | SHA-256: 8c69f958803aa853c400b7d6f46857a1a5602cab8dbe657ee5650ddcbb5a0c68
+// SOURCE SIZE: 16,617 bytes | SHA-256: 91c09490ec31153c3da560d4d86d3854e7bc66f316ca938829981fd2db93bd44
 // ============================================================================
 /**
  * PG Home Luxury - Hệ Thống Quản Trị & Giám Sát Dòng Tiền Zalo LevelDB
@@ -29366,7 +29450,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 36/49] w43_keyboard_shortcuts_manager.js
-// SOURCE SIZE: 11,833 bytes | SHA-256: 1d50cd4f0a6ccc34edf492e9540c6c3c2a395a1e3b72828f770ef7a36f10de5c
+// SOURCE SIZE: 12,171 bytes | SHA-256: da4bac67235f6155f31b4a09d49fa8577f7b8034a3a65fb678ddef233ee9e0ac
 // ============================================================================
 /**
  * ==============================================================================
@@ -29710,7 +29794,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 37/49] w44_data_integrity_guard.js
-// SOURCE SIZE: 29,758 bytes | SHA-256: fcb01fbc8438c4b1caab17ad685fcb8d2f1924226eac06605072f4e1583785ba
+// SOURCE SIZE: 31,073 bytes | SHA-256: 3d4f8151abdd36b1febe21b3ef251cddd21652e21018212b5da9b72bb596de3e
 // ============================================================================
 /**
  * =========================================================================================
@@ -30185,8 +30269,13 @@ if (GetForegroundWindow() === hZaloWnd) {
         };
       }
 
-      // Tạo bản sao làm sạch sâu trước các giá trị NaN
-      const cleanState = this.deepCleanNaN(deepClone(rawState));
+      // Phát hiện cấu trúc bọc { state: {...}, _backup_meta: {...} }
+      const rootClone = deepClone(rawState);
+      const hasNestedState = Boolean(rootClone.state && typeof rootClone.state === 'object' && !Array.isArray(rootClone.state));
+      const targetState = hasNestedState ? rootClone.state : rootClone;
+
+      // Tạo bản sao làm sạch sâu trước các giá trị NaN trên target state
+      const cleanState = this.deepCleanNaN(targetState);
 
       // 1. Kiểm toán CCSC 12 tháng
       if (cleanState.ccscMonths) {
@@ -30229,12 +30318,22 @@ if (GetForegroundWindow() === hZaloWnd) {
       const isFatal = errors.length > 0;
       const isValid = !isFatal;
 
+      let finalSanitized = null;
+      if (!isFatal) {
+        if (hasNestedState) {
+          rootClone.state = cleanState;
+          finalSanitized = rootClone;
+        } else {
+          finalSanitized = cleanState;
+        }
+      }
+
       return {
         isValid: isValid,
         isFatal: isFatal,
         errors: errors,
         warnings: warnings,
-        sanitizedState: isFatal ? null : cleanState,
+        sanitizedState: finalSanitized,
         auditSummary: {
           timestamp: new Date().toISOString(),
           errorCount: errors.length,
@@ -30720,7 +30819,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 39/49] w47_audit_trail_timeline.js
-// SOURCE SIZE: 36,359 bytes | SHA-256: 2901bfcbe512670e47075ed3884e926385599eff0b275e6603e711aef9016b63
+// SOURCE SIZE: 36,362 bytes | SHA-256: 5c50a6da1557bd4f588a243ba7aedd87b98fcba031472020b322f0f4ef08d864
 // ============================================================================
 /**
  * ==============================================================================
@@ -30792,7 +30891,7 @@ if (GetForegroundWindow() === hZaloWnd) {
             categoryLabel: "Phê duyệt Giám Đốc",
             action: "Phê duyệt & Đóng dấu đỏ điện tử",
             target: "Phiếu đề xuất vật tư xưởng #DX-202611-042 (CT Nhà Anh Nam)",
-            user: "Nguyễn Viết Nghĩa",
+            user: "Nguyễn Trọng Nghĩa",
             userRole: "GIAM_DOC",
             details: "Đã ký số phê duyệt nhập 5.5 tấm MDF Chống ẩm An Cường phủ Melamine cho tủ bếp dưới R09. Đủ điều kiện xuất đơn cho NCC.",
             diff: {
@@ -30810,7 +30909,7 @@ if (GetForegroundWindow() === hZaloWnd) {
             categoryLabel: "Chỉnh sửa số liệu",
             action: "Hiệu chỉnh định mức tấm ván CNC (Mục 24)",
             target: "Dự toán công trình biệt thự anh Nam - Hạng mục R09",
-            user: "Nguyễn Viết Nghĩa",
+            user: "Nguyễn Trọng Nghĩa",
             userRole: "GIAM_DOC",
             details: "Áp dụng định mức chuẩn thực tế: 1.45 tấm/md (thay vì 2.70 tấm/md sai số). Công thức: 3.77 md × 1.45 = 5.47 ≈ 5.5 tấm.",
             diff: {
@@ -31268,7 +31367,7 @@ if (GetForegroundWindow() === hZaloWnd) {
             categoryLabel: entry.categoryLabel || (entry.category === "APPROVAL" ? "Phê duyệt" : "Chỉnh sửa"),
             action: entry.action || "Thao tác hệ thống",
             target: entry.target || "Dữ liệu PG Home",
-            user: entry.user || "Nguyễn Viết Nghĩa",
+            user: entry.user || "Nguyễn Trọng Nghĩa",
             userRole: entry.userRole || "GIAM_DOC",
             details: entry.details || "",
             diff: entry.diff || null,
@@ -32623,7 +32722,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 41/49] w49_cloud_backup_snapshot.js
-// SOURCE SIZE: 23,800 bytes | SHA-256: 2dad1298a4b62ed858be4fbe8ce0ddc333d1407b68fa064d6ef1a9b82046f5d5
+// SOURCE SIZE: 24,375 bytes | SHA-256: 4d7e110c39e1c7db076e1314269b71bdb9e66ed6c7f2dbba727f1a29328e04a1
 // ============================================================================
 /**
  * PG HOME LUXURY - MODULE W49: CLOUD BACKUP & SNAPSHOT ENGINE
@@ -32647,7 +32746,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     company: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
     business_code: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
-    director: 'Nguyễn Viết Nghĩa',
+    director: 'Nguyễn Trọng Nghĩa',
     address_office: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324',
     email: 'pghomehatinh@gmail.com',
@@ -32812,7 +32911,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         _legal: BRAND_LEGAL,
         snapshot_id: 'SNAP_' + now.getTime(),
         created_at: isoNow,
-        created_by: 'Giám Đốc Nguyễn Viết Nghĩa',
+        created_by: 'Giám Đốc Nguyễn Trọng Nghĩa',
         data_checksum: calculateChecksum(rawJsonString),
         state_summary: {
           keys_count: Object.keys(stateData).length,
@@ -32834,6 +32933,32 @@ if (GetForegroundWindow() === hZaloWnd) {
      */
     async downloadSnapshot(customState = null) {
       try {
+        if (typeof window !== 'undefined') {
+          let isAdmin = false;
+          let hasW14Auth = false;
+          if (window.PG_Modules_W14 && typeof window.PG_Modules_W14.getCurrentUser === 'function') {
+            hasW14Auth = true;
+            const u = window.PG_Modules_W14.getCurrentUser();
+            if (u && u.role === 'ADMIN') isAdmin = true;
+          } else if (window.currentUser && window.currentUser.role) {
+            hasW14Auth = true;
+            if (window.currentUser.role === 'ADMIN') isAdmin = true;
+          }
+
+          if (hasW14Auth) {
+            if (!isAdmin) {
+              showToast('Từ chối: Quyền tải Snapshot hệ thống chỉ dành cho ADMIN (Giám Đốc).', 'error');
+              return false;
+            }
+          } else {
+            const confirmed = window.confirm('CẢNH BÁO AN NINH DỮ LIỆU:\nBản Snapshot chứa toàn bộ dữ liệu nội bộ (CCSC, nhân sự, dự toán, công nợ) ở dạng JSON chưa mã hóa.\nBạn có chắc chắn muốn tải bản Snapshot này về thiết bị không?');
+            if (!confirmed) {
+              showToast('Đã hủy tải Snapshot.', 'info');
+              return false;
+            }
+          }
+        }
+
         showToast('Đang kết xuất bản chụp Snapshot hệ thống...', 'info');
         const snapshot = await this.createSnapshot(customState);
         const jsonString = JSON.stringify(snapshot, null, 2);
@@ -32902,7 +33027,7 @@ if (GetForegroundWindow() === hZaloWnd) {
             _backup_meta: {
               uploaded_at: new Date().toISOString(),
               legal: BRAND_LEGAL.company,
-              actor: 'Giám Đốc Nguyễn Viết Nghĩa'
+              actor: 'Giám Đốc Nguyễn Trọng Nghĩa'
             }
           })
         });
@@ -32955,7 +33080,7 @@ if (GetForegroundWindow() === hZaloWnd) {
             }
             if (parsed.payload && parsed.data_checksum) {
               const expectedChecksum = calculateChecksum(JSON.stringify(parsed.payload));
-              if (parsed.data_checksum !== expectedChecksum && String(parsed.data_checksum).startsWith('SHA256_')) {
+              if (parsed.data_checksum !== expectedChecksum) {
                 throw new Error('CẢNH BÁO AN NINH: Checksum SHA-256 của file Snapshot không khớp! File đã bị chỉnh sửa bên ngoài.');
               }
             }
@@ -33244,7 +33369,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 42/49] w51_luxury_3d_showroom.js
-// SOURCE SIZE: 68,462 bytes | SHA-256: 2e753564da17b5effe3949f6a404d4568fdaa5bd411b8629c235ee3113b26c3c
+// SOURCE SIZE: 68,843 bytes | SHA-256: d5e016896a351c27d56023dfec676e714703df42897d3e972c9826547990b98e
 // ============================================================================
 /**
  * ============================================================================
@@ -33848,7 +33973,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       self.lastMouseY = e.clientY;
     });
 
-    window.addEventListener('mousemove', function (e) {
+    this._handleMouseMove = function (e) {
       if (!self.isDragging) return;
       var dx = e.clientX - self.lastMouseX;
       var dy = e.clientY - self.lastMouseY;
@@ -33857,11 +33982,14 @@ if (GetForegroundWindow() === hZaloWnd) {
       self.lastMouseX = e.clientX;
       self.lastMouseY = e.clientY;
       self.autoRotate = false; // tạm dừng khi tương tác
-    });
+    };
 
-    window.addEventListener('mouseup', function () {
+    this._handleMouseUp = function () {
       self.isDragging = false;
-    });
+    };
+
+    window.addEventListener('mousemove', this._handleMouseMove);
+    window.addEventListener('mouseup', this._handleMouseUp);
 
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
@@ -33952,6 +34080,14 @@ if (GetForegroundWindow() === hZaloWnd) {
   Showroom3DEngine.prototype.destroy = function () {
     if (this.animFrameId) {
       cancelAnimationFrame(this.animFrameId);
+    }
+    if (this._handleMouseMove) {
+      window.removeEventListener('mousemove', this._handleMouseMove);
+      this._handleMouseMove = null;
+    }
+    if (this._handleMouseUp) {
+      window.removeEventListener('mouseup', this._handleMouseUp);
+      this._handleMouseUp = null;
     }
   };
 
@@ -34799,7 +34935,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 43/49] w52_cad_bom_instant_quote.js
-// SOURCE SIZE: 100,839 bytes | SHA-256: 3558b3058086975d70021b36e40e5674c041be3a73fa2cdffd3182a5bce458af
+// SOURCE SIZE: 100,841 bytes | SHA-256: fe78d70201af30cc07700419c7bd824399d3158441614a94c2a6196dd0716214
 // ============================================================================
 /**
  * =================================================================================================
@@ -34814,7 +34950,7 @@ if (GetForegroundWindow() === hZaloWnd) {
  * - Địa chỉ ĐKKD: Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh
  * - Xưởng sản xuất Nội thất Phú Gia: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Hotline chuẩn: 0986.722.324
- * - Giám đốc Điều hành: Nguyễn Viết Nghĩa
+ * - Giám đốc Điều hành: Nguyễn Trọng Nghĩa
  * =================================================================================================
  * TÍNH NĂNG KỸ THUẬT NỔI BẬT:
  * 1. Kéo-thả (Drag & Drop) & Parse Client-side tốc độ cao (< 3s):
@@ -34856,7 +34992,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     BUSINESS_CODE: '042203002931',
     REGISTRATION_DATE: '13/01/2025',
     LEGAL_REPRESENTATIVE: 'Nguyễn Trọng Nghĩa',
-    DIRECTOR: 'Nguyễn Viết Nghĩa',
+    DIRECTOR: 'Nguyễn Trọng Nghĩa',
     REGISTERED_ADDRESS: 'Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh',
     TRADE_ADDRESS: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     FACTORY_TITLE: 'Xưởng sản xuất Nội thất Phú Gia',
@@ -36593,7 +36729,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 44/49] w53_zalo_hybrid_rag_copilot.js
-// SOURCE SIZE: 72,228 bytes | SHA-256: 824f5765415cfba532d07ff778ff7610682dbafdaca835120f6bc44ba3cb3c9a
+// SOURCE SIZE: 73,004 bytes | SHA-256: 6561691ff263459e19cc89ee989b26e7953fce9d8da7def6b0927dd7fb9a69ff
 // ============================================================================
 /**
  * ============================================================================
@@ -36642,6 +36778,26 @@ if (GetForegroundWindow() === hZaloWnd) {
   }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function escapeAttr(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
 
   // --- 1. METADATA & PHÁP LÝ DOANH NGHIỆP ---
   const MODULE_METADATA = {
@@ -36831,7 +36987,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         dia_chi: 'Đường 26/03, P. Trần Phú, TP. Hà Tĩnh',
         da_thu_dot_1: '110.000.000 đ (50% Tạm ứng khởi công)',
         con_phai_thu_dot_2: '110.000.000 đ (50% Tất toán khi bàn giao)',
-        quan_ly: 'Giám Đốc Nguyễn Viết Nghĩa & Kế toán Thu Hương'
+        quan_ly: 'Giám Đốc Nguyễn Trọng Nghĩa & Kế toán Thu Hương'
       },
       content: 'Dự án trọng điểm nội thất nhà Bác Phát đường 26/03 TP Hà Tĩnh. Tổng giá trị hợp đồng 220.000.000 đ. Đã thu đợt 1 tạm ứng 110M, chuẩn bị thu tất toán 110M khi hoàn thành lắp đặt và ký biên bản bàn giao nghiệm thu.',
       keywords: 'bac phat 26/03 26 03 220.000.000 220tr tam ung 110tr 110000000 hop dong thi cong tran phu nguyen viet nghia'
@@ -36870,7 +37026,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       file_path: 'F:/PG Home - Quản trị/HOP_DONG_LAO_DONG_XUONG_DONG_BHXH.docx',
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/HOP_DONG_LAO_DONG_XUONG_DONG_BHXH.docx',
       entities: {
-        ben_a: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (Đại diện: Giám Đốc Nguyễn Viết Nghĩa)',
+        ben_a: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (Đại diện: Giám Đốc Nguyễn Trọng Nghĩa)',
         dia_chi: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
         hotline: '0986.722.324',
         mst: '042203002931',
@@ -36956,7 +37112,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/data/zalo_175_groups_full_index.json',
       entities: {
         group_id: 'g3755853110317591515',
-        thanh_vien_chinh: 'Giám Đốc Nguyễn Viết Nghĩa, Kế toán Thu Hương, Phú Gia Hiệp G, Thợ xưởng Hào & Hòa',
+        thanh_vien_chinh: 'Giám Đốc Nguyễn Trọng Nghĩa, Kế toán Thu Hương, Phú Gia Hiệp G, Thợ xưởng Hào & Hòa',
         vai_tro: 'Chỉ đạo tiến độ thi công thực tế, gửi ảnh nghiệm thu, chốt kích thước cắt CNC'
       },
       content: 'Nhóm Zalo cốt lõi điều hành sản xuất và lắp đặt công trình của PG Home Luxury. Lưu trữ 1.477 hình ảnh, bản vẽ bóc tách và video nghiệm thu thực tế tại các công trình TP Hà Tĩnh và các huyện.',
@@ -36995,13 +37151,13 @@ if (GetForegroundWindow() === hZaloWnd) {
       file_path: 'F:/PG Home - Quản trị/data/zalo_sqlite_contacts_and_files.json',
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/data/zalo_sqlite_contacts_and_files.json',
       entities: {
-        giam_doc: 'Nguyễn Viết Nghĩa (0986.722.324 / 0916.321.186)',
+        giam_doc: 'Nguyễn Trọng Nghĩa (0986.722.324 / 0916.321.186)',
         ke_toan_truong: 'Lưu Thị Thu Hương (Chị Hương kế toán / Vợ Giám Đốc)',
         sale_admin_quan_ly: 'Tống Trần Hiệp (Phú Gia Hiệp G)',
         tong_nhom_zalo: '175 nhóm Zalo công việc',
         tong_tro_chuyen_rieng: '157 cuộc trò chuyện cá nhân'
       },
-      content: 'Danh bạ cán bộ chủ chốt PG Home Luxury: Giám Đốc Nguyễn Viết Nghĩa phụ trách điều hành chung, ký duyệt hợp đồng & báo giá. Kế toán Thu Hương phụ trách tài chính két sắt, UNC ngân hàng & đối soát NCC. Quản lý Hiệp G phụ trách sale & kỹ thuật bóc tách.',
+      content: 'Danh bạ cán bộ chủ chốt PG Home Luxury: Giám Đốc Nguyễn Trọng Nghĩa phụ trách điều hành chung, ký duyệt hợp đồng & báo giá. Kế toán Thu Hương phụ trách tài chính két sắt, UNC ngân hàng & đối soát NCC. Quản lý Hiệp G phụ trách sale & kỹ thuật bóc tách.',
       keywords: 'danh ba lien he nguyen viet nghia thu huong hiep g 0986.722.324 175 nhom 157 tro chuyen giam doc ke toan'
     }
   ];
@@ -37956,32 +38112,35 @@ if (GetForegroundWindow() === hZaloWnd) {
     const { formatted_amount_vnd, matched_docs_count, rrf_score_display, latency_display, executive_summary, docs } = insight;
 
     const citationCardsHTML = docs.map(doc => {
-      const escapedTitle = (doc.title || '').replace(/"/g, '&quot;');
+      const safeTitle = escapeHtml(doc.title || '');
+      const safeContent = escapeHtml(doc.content || '');
+      const safeFilePath = escapeAttr(doc.file_path || '');
+      const safeId = escapeAttr(doc.id || '');
       const encodedUri = encodeURI(doc.file_uri || '');
 
       return `
-        <div class="pg-w53-cite-card" data-doc-id="${doc.id}">
+        <div class="pg-w53-cite-card" data-doc-id="${safeId}">
           <div class="pg-w53-cite-top">
             <span class="pg-w53-cite-badge" style="background: ${doc.badge_color || '#0284c7'};">
-              ${doc.type_label || 'CHỨNG TỪ GỐC'}
+              ${escapeHtml(doc.type_label || 'CHỨNG TỪ GỐC')}
             </span>
-            <div class="pg-w53-cite-title">${doc.title}</div>
-            <div class="pg-w53-cite-amount">${doc.amount_str || '0 đ'}</div>
+            <div class="pg-w53-cite-title">${safeTitle}</div>
+            <div class="pg-w53-cite-amount">${escapeHtml(doc.amount_str || '0 đ')}</div>
           </div>
 
           <div class="pg-w53-cite-content">
-            ${doc.content}
+            ${safeContent}
           </div>
 
           <div class="pg-w53-cite-footer">
-            <a href="${encodedUri}" class="pg-w53-cite-path" title="${doc.file_path}" onclick="event.preventDefault(); window.PG_W53_ZaloRagCopilot.copyPath('${doc.file_path}');">
-              📎 ${doc.source_file}
+            <a href="${encodedUri}" class="pg-w53-cite-path" title="${safeFilePath}" onclick="event.preventDefault(); window.PG_W53_ZaloRagCopilot.copyPath('${safeFilePath.replace(/'/g, "\\'")}');">
+              📎 ${escapeHtml(doc.source_file || '')}
             </a>
             <div class="pg-w53-cite-actions">
-              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.openPreview('${doc.id}')">
+              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.openPreview('${safeId.replace(/'/g, "\\'")}')">
                 🔍 Xem chi tiết
               </button>
-              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.copyPath('${doc.file_path}')">
+              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.copyPath('${safeFilePath.replace(/'/g, "\\'")}')">
                 📋 Sao chép link
               </button>
             </div>
@@ -38358,12 +38517,12 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 45/49] w54_einvoice_3way_audit.js
-// SOURCE SIZE: 121,368 bytes | SHA-256: 173824809cfc168a2008816f0d9575f04e0d66826e2e6010737f0f29cccba0b0
+// SOURCE SIZE: 122,070 bytes | SHA-256: bffcc94cdeb4af77eea2f208fb04a33cb5a431a0ab9912186bb0852358810e85
 // ============================================================================
 /**
  * ====================================================================================================
  * HỆ THỐNG QUẢN TRỊ NỘI THẤT & XÂY DỰNG PHÚ GIA - PG HOME LUXURY
- * TỔ HỢP VĂN PHÒNG & NHÀ MÁY SẢN XUẤT NỘI THẤT PHÚ GIA
+ * XƯỞNG SẢN XUẤT NỘI THẤT PHÚ GIA
  * Địa chỉ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * Hotline: 0986.722.324 | Mã số HKD / MST: 042203002931
  * ====================================================================================================
@@ -39488,14 +39647,35 @@ if (GetForegroundWindow() === hZaloWnd) {
     }
 
     // 4. Kiểm tra Chữ ký số (Digital Signature Verification)
-    const hasDigitalSig = /<(?:\\w+:)?(?:DSCKS|Signature|KeyInfo)/i.test(raw);
+    const hasDigitalSig = /<(?:\w+:)?(?:DSCKS|Signature|KeyInfo)/i.test(raw);
+    const hasSignatureValue = /<(?:\w+:)?SignatureValue/i.test(raw);
+    const hasX509Cert = /<(?:\w+:)?X509Certificate/i.test(raw);
+    const hasFullCryptoTags = hasDigitalSig && hasSignatureValue && hasX509Cert;
+
+    let sigStatus = 'WARN';
+    let sigActual = 'Không tìm thấy thẻ DSCKS';
+    let sigDesc = 'Khuyến nghị kiểm tra mã tra cứu TCT.';
+
+    if (hasFullCryptoTags) {
+      sigStatus = 'PASS';
+      sigActual = 'Có chữ ký số (chưa verify mật mã)';
+      sigDesc = 'Phát hiện thẻ DSCKS/Signature, SignatureValue và X509Certificate (chưa verify mật mã phía client).';
+    } else if (hasDigitalSig) {
+      sigStatus = 'WARN';
+      sigActual = 'Có thẻ chữ ký nhưng CHƯA xác thực mật mã (client không verify XML-DSig)';
+      sigDesc = 'Thiếu thẻ SignatureValue hoặc X509Certificate trong cấu trúc XML-DSig.';
+      hasWarning = true;
+    } else {
+      hasWarning = true;
+    }
+
     checks.push({
       id: 'CHECK_DIGITAL_SIGNATURE',
       name: 'Chữ Ký Số Điện Tử (Digital Signature)',
-      status: hasDigitalSig ? 'PASS' : 'WARN',
-      actual: hasDigitalSig ? 'ĐÃ KÝ ĐIỆN TỬ (XML-DSig Verified)' : 'Không tìm thấy thẻ DSCKS',
+      status: sigStatus,
+      actual: sigActual,
       expected: 'Có chữ ký số hợp lệ',
-      desc: hasDigitalSig ? 'Chứng thực tính toàn vẹn của tệp HĐĐT.' : 'Khuyến nghị kiểm tra mã tra cứu TCT.'
+      desc: sigDesc
     });
 
     let overallGate = 'PASSED';
@@ -41289,7 +41469,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 46/49] w55_workshop_oee_dashboard.js
-// SOURCE SIZE: 58,413 bytes | SHA-256: 19ace56e3ba781b5b57ac8efaea730562424aa93a0e65b97ff8361a60c97e731
+// SOURCE SIZE: 58,980 bytes | SHA-256: f1cbf59dd21928b142f53ba96c7d72deaceb416357f258b002422bc8f1bb2906
 // ============================================================================
 /**
  * MODULE W55: BẢNG ĐIỀU KHIỂN CHẤM CÔNG AI & HIỆU SUẤT OEE MÁY SẢN XUẤT THỜI GIAN THỰC
@@ -41811,7 +41991,7 @@ if (GetForegroundWindow() === hZaloWnd) {
     ].join(':');
 
     worker.checkInTime = timeStr;
-    worker.confidence = Math.round((98.5 + Math.random() * 1.4) * 10) / 10;
+    worker.confidence = null;
     
     // Đảo trạng thái hoặc gán trạng thái mới
     if (customOptions && customOptions.status) {
@@ -41826,7 +42006,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       }
     }
 
-    addLog('AI_FACE', 'AI Face Scanner [Cổng Chính Nhà Máy]: Xác thực thành công ' + worker.name + ' (' + worker.role + ') - Độ tin cậy: ' + worker.confidence + '% lúc ' + timeStr);
+    addLog('AI_FACE', 'AI Face Scanner [Cổng Chính Nhà Máy]: Xác thực thành công ' + worker.name + ' (' + worker.role + ') - Độ tin cậy: ' + (worker.confidence !== null && worker.confidence !== undefined ? (worker.confidence + '%') : 'Chờ dữ liệu') + ' lúc ' + timeStr);
     return worker;
   }
 
@@ -41919,7 +42099,8 @@ if (GetForegroundWindow() === hZaloWnd) {
     var totalWorkers = dashboardState.attendance.length;
     var presentCount = dashboardState.attendance.filter(function (w) { return w.status === 'PRESENT' || w.status === 'OVERTIME'; }).length;
     var otCount = dashboardState.attendance.filter(function (w) { return w.status === 'OVERTIME'; }).length;
-    var avgConfidence = Math.round(dashboardState.attendance.reduce(function (acc, cur) { return acc + cur.confidence; }, 0) / totalWorkers * 10) / 10;
+    var validConfWorkers = dashboardState.attendance.filter(function (w) { return typeof w.confidence === 'number' && !isNaN(w.confidence); });
+    var avgConfidence = validConfWorkers.length > 0 ? (Math.round(validConfWorkers.reduce(function (acc, cur) { return acc + cur.confidence; }, 0) / validConfWorkers.length * 10) / 10) : null;
 
     var machineOeeList = dashboardState.machines.map(function (m) {
       return {
@@ -41943,9 +42124,10 @@ if (GetForegroundWindow() === hZaloWnd) {
       '          <span style="width:8px; height:8px; background:#22c55e; border-radius:50%; box-shadow:0 0 8px #22c55e; display:inline-block;"></span>' +
       '          AI & IOT LIVE TELEMETRY' +
       '        </span>' +
+      '        <span style="background:rgba(148,163,184,0.1); color:#94a3b8; border:1px solid rgba(148,163,184,0.2); font-size:11px; font-weight:600; padding:4px 10px; border-radius:6px;">Dữ liệu mô phỏng — chưa nối cảm biến</span>' +
       '      </div>' +
       '      <h1 style="margin:0 0 6px 0; font-size:22px; font-weight:800; color:#f8fafc; letter-spacing:-0.5px;">' +
-      '        TỔ HỢP VĂN PHÒNG & NHÀ MÁY SẢN XUẤT NỘI THẤT PHÚ GIA' +
+      '        XƯỞNG SẢN XUẤT NỘI THẤT PHÚ GIA' +
       '      </h1>' +
       '      <div style="font-size:12px; color:#94a3b8; display:flex; gap:16px; flex-wrap:wrap;">' +
       '        <span>📍 <strong>' + LEGAL_INFO.tradingAddress + '</strong></span>' +
@@ -41975,7 +42157,7 @@ if (GetForegroundWindow() === hZaloWnd) {
       '    </div>' +
       '    <div style="background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:16px;">' +
       '      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">Độ Tin Cậy AI Face Recognition</div>' +
-      '      <div style="font-size:24px; font-weight:800; color:#22c55e;">' + avgConfidence + '%</div>' +
+      '      <div style="font-size:24px; font-weight:800; color:#22c55e;">' + (avgConfidence !== null ? (avgConfidence + '%') : '—') + '</div>' +
       '      <div style="font-size:11px; color:#94a3b8; margin-top:4px;">📷 Camera AI Cổng Chính Ngõ 49 Trương Quốc Dụng</div>' +
       '    </div>' +
       '    <div style="background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:16px;">' +
@@ -42112,7 +42294,7 @@ if (GetForegroundWindow() === hZaloWnd) {
         '              <td style="padding:10px 6px; text-align:center; font-family:monospace; color:#38bdf8;">' + w.checkInTime + '</td>' +
         '              <td style="padding:10px 6px; text-align:center;">' +
         '                <span style="background:rgba(34,197,94,0.1); color:#22c55e; padding:2px 6px; border-radius:4px; font-weight:700; font-size:11px;">' +
-        '                  ' + w.confidence + '%' +
+        '                  ' + (w.confidence !== null && w.confidence !== undefined ? (w.confidence + '%') : '—') +
         '                </span>' +
         '              </td>' +
         '              <td style="padding:10px 6px; text-align:right;">' +
@@ -42402,7 +42584,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 47/49] w56_realtime_crdt_client.js
-// SOURCE SIZE: 86,735 bytes | SHA-256: 39e0b86535339bd6e9880808547d282b3484d030b834574510ee6c38f4a622d9
+// SOURCE SIZE: 87,098 bytes | SHA-256: 57ca4ff9073452d67c828425df59f3f16c4ad3827629e22785f1764546aabf25
 // ============================================================================
 /**
  * =========================================================================================
@@ -42512,13 +42694,18 @@ if (GetForegroundWindow() === hZaloWnd) {
             if (!remote) return this.toString();
 
             const physicalNow = Date.now();
-            const maxPhysical = Math.max(this.physicalMs, physicalNow, remote.physicalMs);
+            let remotePhysicalMs = remote.physicalMs;
+            if (remotePhysicalMs - physicalNow > 60000) {
+                console.warn(`[W56 CRDT] Phát hiện trôi giờ vượt ngưỡng an toàn (>60s): remote=${remotePhysicalMs}, now=${physicalNow}. Kẹp về physicalNow + 60000.`);
+                remotePhysicalMs = physicalNow + 60000;
+            }
+            const maxPhysical = Math.max(this.physicalMs, physicalNow, remotePhysicalMs);
 
-            if (maxPhysical === this.physicalMs && maxPhysical === remote.physicalMs) {
+            if (maxPhysical === this.physicalMs && maxPhysical === remotePhysicalMs) {
                 this.counter = Math.max(this.counter, remote.counter) + 1;
             } else if (maxPhysical === this.physicalMs) {
                 this.counter = this.counter + 1;
-            } else if (maxPhysical === remote.physicalMs) {
+            } else if (maxPhysical === remotePhysicalMs) {
                 this.counter = remote.counter + 1;
             } else {
                 this.counter = 0;
@@ -46579,7 +46766,7 @@ if (GetForegroundWindow() === hZaloWnd) {
 
 // ============================================================================
 // [MODULE 49/49] w50_master_hub_loader.js
-// SOURCE SIZE: 29,430 bytes | SHA-256: 46925635430e6d077e5b3de794e15ac1db7314dc1c4c5da2bfd75e52eb92aa19
+// SOURCE SIZE: 30,009 bytes | SHA-256: 748af8369ad73e291b9d585cc1379f21c8e2cc4533b2c8287e37e6c45e7fc576
 // ============================================================================
 /**
  * ============================================================================

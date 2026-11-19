@@ -196,6 +196,13 @@ class SheetBin:
         return round((self.packed_part_area / self.total_usable_area) * 100.0, 2)
 
     @property
+    def raw_sheet_utilization_percentage(self) -> float:
+        raw_area = RAW_SHEET_WIDTH * RAW_SHEET_HEIGHT
+        if raw_area <= 0:
+            return 0.0
+        return round((self.packed_part_area / raw_area) * 100.0, 2)
+
+    @property
     def waste_percentage(self) -> float:
         return round(100.0 - self.utilization_percentage, 2)
 
@@ -846,6 +853,7 @@ def main():
                 "cnc_kerf_mm": CNC_KERF,
                 "trim_edge_mm": TRIM_EDGE,
                 "utilization_percent": b.utilization_percentage,
+                "raw_sheet_utilization_percentage": b.raw_sheet_utilization_percentage,
                 "waste_percent": b.waste_percentage,
                 "parts_count": len(b.placed_parts),
                 "remnants_count": len(b.usable_remnants),
@@ -958,6 +966,7 @@ def main():
             "target_waste_threshold_percent": 8.0,
             "target_achieved": overall_waste_percent < 8.0,
             "overall_utilization_percent": overall_utilization_percent,
+            "overall_raw_sheet_utilization_percent": round((total_packed_part_area_m2 / (total_raw_sheets_used * (RAW_SHEET_WIDTH * RAW_SHEET_HEIGHT / 1_000_000.0))) * 100.0, 2) if total_raw_sheets_used > 0 else 0.0,
             "total_qr_remnants_harvested": len(qr_inventory.remnants),
             "total_remnant_area_m2": round(total_remnants_area, 3),
             "net_unrecoverable_scrap_percent": net_scrap_percentage,

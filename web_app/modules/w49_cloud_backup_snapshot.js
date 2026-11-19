@@ -20,7 +20,7 @@
     company: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng',
     business_code: '042203002931',
     representative: 'Nguyễn Trọng Nghĩa',
-    director: 'Nguyễn Viết Nghĩa',
+    director: 'Nguyễn Trọng Nghĩa',
     address_office: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
     hotline: '0986.722.324',
     email: 'pghomehatinh@gmail.com',
@@ -185,7 +185,7 @@
         _legal: BRAND_LEGAL,
         snapshot_id: 'SNAP_' + now.getTime(),
         created_at: isoNow,
-        created_by: 'Giám Đốc Nguyễn Viết Nghĩa',
+        created_by: 'Giám Đốc Nguyễn Trọng Nghĩa',
         data_checksum: calculateChecksum(rawJsonString),
         state_summary: {
           keys_count: Object.keys(stateData).length,
@@ -207,6 +207,32 @@
      */
     async downloadSnapshot(customState = null) {
       try {
+        if (typeof window !== 'undefined') {
+          let isAdmin = false;
+          let hasW14Auth = false;
+          if (window.PG_Modules_W14 && typeof window.PG_Modules_W14.getCurrentUser === 'function') {
+            hasW14Auth = true;
+            const u = window.PG_Modules_W14.getCurrentUser();
+            if (u && u.role === 'ADMIN') isAdmin = true;
+          } else if (window.currentUser && window.currentUser.role) {
+            hasW14Auth = true;
+            if (window.currentUser.role === 'ADMIN') isAdmin = true;
+          }
+
+          if (hasW14Auth) {
+            if (!isAdmin) {
+              showToast('Từ chối: Quyền tải Snapshot hệ thống chỉ dành cho ADMIN (Giám Đốc).', 'error');
+              return false;
+            }
+          } else {
+            const confirmed = window.confirm('CẢNH BÁO AN NINH DỮ LIỆU:\nBản Snapshot chứa toàn bộ dữ liệu nội bộ (CCSC, nhân sự, dự toán, công nợ) ở dạng JSON chưa mã hóa.\nBạn có chắc chắn muốn tải bản Snapshot này về thiết bị không?');
+            if (!confirmed) {
+              showToast('Đã hủy tải Snapshot.', 'info');
+              return false;
+            }
+          }
+        }
+
         showToast('Đang kết xuất bản chụp Snapshot hệ thống...', 'info');
         const snapshot = await this.createSnapshot(customState);
         const jsonString = JSON.stringify(snapshot, null, 2);
@@ -275,7 +301,7 @@
             _backup_meta: {
               uploaded_at: new Date().toISOString(),
               legal: BRAND_LEGAL.company,
-              actor: 'Giám Đốc Nguyễn Viết Nghĩa'
+              actor: 'Giám Đốc Nguyễn Trọng Nghĩa'
             }
           })
         });
@@ -328,7 +354,7 @@
             }
             if (parsed.payload && parsed.data_checksum) {
               const expectedChecksum = calculateChecksum(JSON.stringify(parsed.payload));
-              if (parsed.data_checksum !== expectedChecksum && String(parsed.data_checksum).startsWith('SHA256_')) {
+              if (parsed.data_checksum !== expectedChecksum) {
                 throw new Error('CẢNH BÁO AN NINH: Checksum SHA-256 của file Snapshot không khớp! File đã bị chỉnh sửa bên ngoài.');
               }
             }

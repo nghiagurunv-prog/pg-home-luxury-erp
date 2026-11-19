@@ -29,6 +29,16 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   // ==========================================
   // 1. CẤU HÌNH & ĐỊNH NGHĨA PHÂN LOẠI 4 NHÓM
   // ==========================================
@@ -598,8 +608,8 @@
         res.results.forEach(g => {
           const cat = g.categoryInfo;
           const topSendersHtml = g.senders.slice(0, 3).map(s => `
-            <span class="pg-w17-sender-tag" title="${s.zName || s.name} (${s.file_count} files)">
-              👤 ${s.aliasName || s.name || s.zName}: <strong>${s.file_count}</strong>
+            <span class="pg-w17-sender-tag" title="${escapeHtml(s.zName || s.name)} (${s.file_count} files)">
+              👤 ${escapeHtml(s.aliasName || s.name || s.zName)}: <strong>${s.file_count}</strong>
             </span>
           `).join('');
 
@@ -614,14 +624,14 @@
                 </span>
               </div>
 
-              <div class="pg-w17-card-name" title="${g.name}">
-                ${g.name}
+              <div class="pg-w17-card-name" title="${escapeHtml(g.name)}">
+                ${escapeHtml(g.name)}
               </div>
 
               <div class="pg-w17-card-id-row">
                 <span class="pg-w17-id-label">ID:</span>
-                <code class="pg-w17-id-code">${g.id}</code>
-                <button class="pg-w17-copy-btn" data-copy="${g.id}" title="Sao chép Group ID">📋</button>
+                <code class="pg-w17-id-code">${escapeHtml(g.id)}</code>
+                <button class="pg-w17-copy-btn" data-copy="${escapeHtml(g.id)}" title="Sao chép Group ID">📋</button>
               </div>
 
               <div class="pg-w17-card-stats">

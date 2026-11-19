@@ -10,11 +10,18 @@ node_modules/
 .env.*
 
 # Ignore large raw folders & local backups, keep only web_app, api, rules & core JSON data
+1. Bảng lương 2026/
+2. CSC - Chỉ số/
+3. Báo giá đối thủ/
+4. Báo giá/
+5. Tài liệu/
+6. Quản lý vật tư/
+7. Kho bí mật - Quản trị nội bộ/
+8. Giao khoán lắp đặt/
 1. Nhân sự/
 2. Tài chính - Kế toán/
 3. Dự án - Báo giá/
 4. Xưởng sản xuất/
-5. Tài liệu/
 6. Đối tác - NCC/
 backups/
 logs/
@@ -35,12 +42,16 @@ tmp/
 *.sqlite3
 *.jsonl
 *.log
+.~lock.*#
 
-# Keep essential web_app assets (except sensitive CCSC xlsx files)
-!web_app/*.pdf
-!web_app/*.docx
-!web_app/*.jpg
+# Keep essential web_app assets (icons, styles, scripts)
 !web_app/*.png
+web_app/*.pdf
+web_app/*.docx
+web_app/*.jpg
+web_app/GIAY_PHEP_*.jpg
+web_app/Cong_no_*.jpg
+web_app/Don_tra_hang_*.jpg
 
 # Physical isolation: NEVER push Director & CCSC Local Vault to GitHub/Cloud
 local_admin_vault/
@@ -52,6 +63,21 @@ data/app_state_live.json
 data/ccsc_*
 .sop_cloud_gate_cache.json
 
+# Internal Vault, sensitive audit & private data files
+data/zalo_157_private_chats_index.json
+data/zalo_sqlite_contacts_and_files.json
+data/zalo_huong_unc_ledger.json
+data/zalo_unc_ocr_cache.json
+data/zalo_docx_contracts_audit.json
+data/zalo_excel_quotations_audit.json
+data/zalo_messages_live.json
+data/zalo_pdf_drawings_audit.json
+data/zalo_175_groups_full_index.json
+data/zalo_full_work_chats_inventory_2026.json
+data/audit_workshop_attendance_and_core_fund.json
+data/THONG_TIN_DANG_KY_KINH_DOANH_PHU_GIA.json
+data/GIAY_PHEP_*.jpg
+
 # Ignore bulky raw Zalo pulled batches & backup snapshots inside data/
 data/backups/
 data/zalo_pulled_batches/
@@ -59,7 +85,4 @@ data/zalo_media/
 data/raw_*/
 data/*.bak
 data/*_backup*
-
-.vercel
-
-.vercel
+data/.session_secret

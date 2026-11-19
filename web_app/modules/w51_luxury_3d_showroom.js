@@ -600,7 +600,7 @@
       self.lastMouseY = e.clientY;
     });
 
-    window.addEventListener('mousemove', function (e) {
+    this._handleMouseMove = function (e) {
       if (!self.isDragging) return;
       var dx = e.clientX - self.lastMouseX;
       var dy = e.clientY - self.lastMouseY;
@@ -609,11 +609,14 @@
       self.lastMouseX = e.clientX;
       self.lastMouseY = e.clientY;
       self.autoRotate = false; // tạm dừng khi tương tác
-    });
+    };
 
-    window.addEventListener('mouseup', function () {
+    this._handleMouseUp = function () {
       self.isDragging = false;
-    });
+    };
+
+    window.addEventListener('mousemove', this._handleMouseMove);
+    window.addEventListener('mouseup', this._handleMouseUp);
 
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
@@ -704,6 +707,14 @@
   Showroom3DEngine.prototype.destroy = function () {
     if (this.animFrameId) {
       cancelAnimationFrame(this.animFrameId);
+    }
+    if (this._handleMouseMove) {
+      window.removeEventListener('mousemove', this._handleMouseMove);
+      this._handleMouseMove = null;
+    }
+    if (this._handleMouseUp) {
+      window.removeEventListener('mouseup', this._handleMouseUp);
+      this._handleMouseUp = null;
     }
   };
 

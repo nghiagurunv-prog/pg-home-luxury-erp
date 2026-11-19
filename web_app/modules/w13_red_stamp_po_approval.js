@@ -2,7 +2,7 @@
  * Module W13: Red Stamp PO Approval Engine (Dấu Đỏ Điện Tử Duyệt Đơn Vật Tư & Khóa Trần Lũy Kế 40%)
  * PG HOME LUXURY - CÔNG TY CP PHÚ GIA VIỆT NAM
  * 
- * PHÂN HỆ: KỸ THUẬT & VẬT TƯ XƯỞNG (VŨ) <-> GIÁM ĐỐC (ADMIN NGUYỄN VIẾT NGHĨA)
+ * PHÂN HỆ: KỸ THUẬT & VẬT TƯ XƯỞNG (VŨ) <-> GIÁM ĐỐC (ADMIN NGUYỄN TRỌNG NGHĨA)
  * 
  * NGUYÊN TẮC LUẬT SẮT:
  * 1. Kỹ thuật Vũ chỉ được xuất đơn gửi Nhà cung cấp (An Cường, Hafele, Lam Giang, Quốc Tâm...)
@@ -17,7 +17,7 @@
  * - MST / ĐKKD: 042203002931
  * - Xưởng sản xuất: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * - Văn phòng: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh
- * - Hotline duy nhất: 0986.722.324 | Giám Đốc: Nguyễn Viết Nghĩa
+ * - Hotline duy nhất: 0986.722.324 | Giám Đốc: Nguyễn Trọng Nghĩa
  */
 
 (function (root, factory) {
@@ -44,7 +44,7 @@
         hotline: '0986.722.324',
         workshopAddress: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
         officeAddress: '35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh',
-        director: 'Nguyễn Viết Nghĩa',
+        director: 'Nguyễn Trọng Nghĩa',
         workshopLead: 'Vũ'
     };
 
@@ -253,7 +253,7 @@
      * CÔNG TY CP PHÚ GIA VIỆT NAM - GIÁM ĐỐC ĐÃ DUYỆT (MST: 042203002931)
      * Kèm mã băm 16 ký tự và khung mã xác thực điện tử chống làm giả
      * @param {string} poCode Mã PO đề xuất
-     * @param {string} approvedBy Tên người duyệt (Mặc định: Giám Đốc Nguyễn Viết Nghĩa)
+     * @param {string} approvedBy Tên người duyệt (Mặc định: Giám Đốc Nguyễn Trọng Nghĩa)
      * @param {string|number|Date} timestamp Thời điểm duyệt
      * @param {Object} [options] Tùy chọn mở rộng
      */
@@ -383,6 +383,23 @@
      * Tự động kiểm tra trần 40% lũy kế, tạo con dấu đỏ và mã băm chống giả mạo
      */
     function approvePO(poId, approverName, woodValOverride) {
+        // Kiểm tra quyền duyệt PO phía client (Chỉ ADMIN / Giám Đốc mới được duyệt)
+        var userRole = null;
+        if (typeof window !== 'undefined') {
+            if (window.PG_Modules_W14 && typeof window.PG_Modules_W14.getCurrentUser === 'function') {
+                var u = window.PG_Modules_W14.getCurrentUser();
+                if (u && u.role) userRole = u.role;
+            } else if (window.currentUser && window.currentUser.role) {
+                userRole = window.currentUser.role;
+            }
+        }
+        if (userRole !== 'ADMIN') {
+            return {
+                success: false,
+                message: 'Từ chối: Thao tác duyệt và đóng dấu đỏ PO chỉ dành riêng cho quyền ADMIN (Giám Đốc). Quyền hiện tại: ' + (userRole || 'Chưa xác định')
+            };
+        }
+
         var pos = loadPOList();
         var poIndex = pos.findIndex(function (p) { return p.id === poId || p.poCode === poId; });
         if (poIndex === -1) {

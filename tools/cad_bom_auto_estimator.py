@@ -62,7 +62,7 @@ SHEET_WIDTH_MM = 1220.0
 SHEET_LENGTH_MM = 2440.0
 SHEET_AREA_M2 = 2.9768  # 1.22 * 2.44 m2
 PVC_WASTAGE_RATE = 0.12  # Hao hụt nẹp chỉ dán cạnh PVC 12%
-CNC_NESTING_WASTAGE_RATE = 0.15  # Hao hụt cắt ván công nghiệp 15%
+CNC_NESTING_WASTAGE_RATE = 0.08  # Hao hụt cắt ván công nghiệp trần <= 8% (SO_TAY_02 dòng 143; mục tiêu 4.5% khi ghép phôi xuyên hạng mục)
 BACKING_WASTAGE_RATE = 0.10  # Hao hụt ván hậu 10%
 
 # Thông tin pháp lý & thương hiệu chuẩn duy nhất Phú Gia
@@ -75,7 +75,8 @@ LEGAL_BRAND_INFO = {
     "ngay_dang_ky_lan_dau": "13/01/2025",
     "dai_dien_phap_luat": "Nguyễn Trọng Nghĩa",
     "dia_chi_dkkd": "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
-    "to_hop_van_phong_nha_may": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
+    "xuong_san_xuat": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
+    "to_hop_van_phong_nha_may": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",  # Tương thích ngược
     "danh_xung_san_xuat": "Xưởng sản xuất Nội thất Phú Gia",
     "hotline": "0986.722.324"
 }
@@ -565,6 +566,10 @@ class ThreeTierQuoteEngine:
 
         tier1_total = (t1_carcass + t1_doors + t1_back + t1_pvc +
                        t1_hinges + t1_drawers + t1_labor_cnc + t1_assembly_install)
+        t1_wood_val = round(t1_carcass + t1_doors + t1_back + t1_pvc)
+        t1_pk_val = round(t1_hinges + t1_drawers)
+        t1_cost_ratio = round((t1_wood_val + t1_pk_val) / tier1_total, 4) if tier1_total > 0 else 0.0
+        t1_cost_over_54 = t1_cost_ratio > 0.54
 
         tier1_breakdown = {
             "tier_id": "TIER_1_STANDARD",
@@ -584,6 +589,10 @@ class ThreeTierQuoteEngine:
                 "van_chuyen_lap_dat_vnd": round(t1_assembly_install)
             },
             "tong_gia_tri_chua_vat_vnd": round(tier1_total),
+            "wood_val": t1_wood_val,
+            "pk_val": t1_pk_val,
+            "cost_ratio": t1_cost_ratio,
+            "cost_over_54": t1_cost_over_54,
             "thoi_gian_bao_hanh": "24 tháng bảo hành chính hãng xưởng Phú Gia"
         }
 
@@ -605,6 +614,10 @@ class ThreeTierQuoteEngine:
 
         tier2_total = (t2_carcass + t2_doors + t2_back + t2_pvc +
                        t2_hinges + t2_drawers + t2_led + t2_labor_cnc + t2_assembly_install)
+        t2_wood_val = round(t2_carcass + t2_doors + t2_back + t2_pvc)
+        t2_pk_val = round(t2_hinges + t2_drawers + t2_led)
+        t2_cost_ratio = round((t2_wood_val + t2_pk_val) / tier2_total, 4) if tier2_total > 0 else 0.0
+        t2_cost_over_54 = t2_cost_ratio > 0.54
 
         tier2_breakdown = {
             "tier_id": "TIER_2_LUXURY_MODERN",
@@ -625,6 +638,10 @@ class ThreeTierQuoteEngine:
                 "van_chuyen_lap_dat_tinh_chinh_vnd": round(t2_assembly_install)
             },
             "tong_gia_tri_chua_vat_vnd": round(tier2_total),
+            "wood_val": t2_wood_val,
+            "pk_val": t2_pk_val,
+            "cost_ratio": t2_cost_ratio,
+            "cost_over_54": t2_cost_over_54,
             "thoi_gian_bao_hanh": "36 tháng bảo hành & bảo trì trọn đời"
         }
 
@@ -647,6 +664,10 @@ class ThreeTierQuoteEngine:
         tier3_total = (t3_carcass + t3_doors + t3_back + t3_pvc +
                        t3_hinges + t3_drawers + t3_blum_lift + t3_led +
                        t3_labor_bespoke + t3_assembly_install)
+        t3_wood_val = round(t3_carcass + t3_doors + t3_back + t3_pvc)
+        t3_pk_val = round(t3_hinges + t3_drawers + t3_blum_lift + t3_led)
+        t3_cost_ratio = round((t3_wood_val + t3_pk_val) / tier3_total, 4) if tier3_total > 0 else 0.0
+        t3_cost_over_54 = t3_cost_ratio > 0.54
 
         tier3_breakdown = {
             "tier_id": "TIER_3_BESPOKE_SIGNATURE",
@@ -668,6 +689,10 @@ class ThreeTierQuoteEngine:
                 "van_chuyen_lap_dat_cao_cap_vnd": round(t3_assembly_install)
             },
             "tong_gia_tri_chua_vat_vnd": round(tier3_total),
+            "wood_val": t3_wood_val,
+            "pk_val": t3_pk_val,
+            "cost_ratio": t3_cost_ratio,
+            "cost_over_54": t3_cost_over_54,
             "thoi_gian_bao_hanh": "60 tháng bảo hành kết cấu & bảo dưỡng định kỳ 6 tháng/lần"
         }
 

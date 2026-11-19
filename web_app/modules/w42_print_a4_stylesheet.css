@@ -22,7 +22,7 @@
    -------------------------------------------------------------------------- */
 @page {
   size: A4 portrait;
-  margin: 10mm 12mm 10mm 12mm;
+  margin: 12mm;
 }
 
 @page portrait-sheet {
@@ -217,6 +217,11 @@
   body:has(#viewPOModal.open),
   body:has(#viewPOModal.active),
   body:has(#viewPOModal.show),
+  body:has(#modalPrintQuotation[style*="display: block"]),
+  body:has(#modalPrintQuotation:not([style*="display: none"])),
+  body:has(#modalPrintQuotation.open),
+  body:has(#modalPrintQuotation.active),
+  body:has(#modalPrintQuotation.show),
   body:has(#quotationModal.open),
   body:has(#quotationModal.active),
   body:has(#quotationModal.show),
@@ -608,6 +613,9 @@
      -------------------------------------------------------------------------- */
   #printQuotationArea,
   .quotation-print-container,
+  #modalPrintQuotation,
+  #modalPrintQuotation .modal-dialog,
+  #modalPrintQuotation .modal-content,
   #quotationModal .modal-card {
     display: block !important;
     visibility: visible !important;
@@ -650,18 +658,38 @@
   }
 
   .quotation-table,
-  .quote-table {
+  .quote-table,
+  #printQuotationArea table,
+  #modalPrintQuotation table {
     width: 100% !important;
     border-collapse: collapse !important;
     font-size: 8pt !important;
     margin-bottom: 14px !important;
   }
 
-  .quotation-table thead {
+  .quotation-table thead,
+  .quote-table thead,
+  #printQuotationArea table thead,
+  #modalPrintQuotation table thead,
+  #printQuotationArea thead {
     display: table-header-group !important;
   }
 
-  .quotation-table tr {
+  .quotation-table tr,
+  .quote-table tr,
+  #printQuotationArea table tr,
+  #modalPrintQuotation table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #printQuotationArea table tfoot,
+  #modalPrintQuotation table tfoot,
+  #printQuotationArea table tfoot tr,
+  #modalPrintQuotation table tfoot tr,
+  #printQTotalVal,
+  #printQuotationArea > div:last-child,
+  #modalPrintQuotation .modal-body > div:last-child {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }

@@ -11,6 +11,16 @@
 (function (window, document) {
     'use strict';
 
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     // Danh mục lệnh điều hướng hệ thống gốc (Tabs & Phân hệ)
     const COMMAND_ITEMS = [
         {
@@ -830,8 +840,8 @@
                     <li class="pg-palette-item ${isSelected ? 'selected' : ''}" data-index="${idx}" role="option" aria-selected="${isSelected}">
                         <div class="pg-palette-item-icon">${item.icon}</div>
                         <div class="pg-palette-item-content">
-                            <div class="pg-palette-item-title">${item.title}</div>
-                            ${item.subtitle ? `<div class="pg-palette-item-subtitle">${item.subtitle}</div>` : ''}
+                            <div class="pg-palette-item-title">${escapeHtml(item.title)}</div>
+                            ${item.subtitle ? `<div class="pg-palette-item-subtitle">${escapeHtml(item.subtitle)}</div>` : ''}
                             <div class="pg-palette-item-meta">
                                 <span class="pg-palette-item-cat">${item.category}</span>
                                 <span class="pg-palette-item-badge">${item.badge}</span>

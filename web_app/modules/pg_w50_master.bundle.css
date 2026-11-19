@@ -7,13 +7,13 @@
  * ĐỊA CHỈ: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh
  * ============================================================================
  * MASTER STYLESHEET BUNDLE: pg_w50_master.bundle.css
- * BUILD TIMESTAMP: 2026-11-16 10:51:11
+ * BUILD TIMESTAMP: 2026-11-20 00:20:51
  * TOTAL MODULES: 2 CSS Modules (W41, W42)
- * TOTAL SOURCE BYTES: 54,132 bytes
+ * TOTAL SOURCE BYTES: 56,050 bytes
  * ============================================================================
  * BUILD MANIFEST (SHA-256 INTEGRITY MATRIX):
  * [01] w41_luxury_gold_theme_tokens.css     |   27,643 B | SHA256: c5a2b6213a51901359d265a8b3011c79ffcc24fe5be770eb5b01bfe6d1da833e
- * [02] w42_print_a4_stylesheet.css          |   26,489 B | SHA256: 3c685c87bc6d7748185227358f22eae8e0b410e35a41b82e0c820d09f180b53e
+ * [02] w42_print_a4_stylesheet.css          |   28,407 B | SHA256: 60ee401d9be6611c2983ae4106f5cbafe09e36b4ff30fb94e24020780c9778e0
  * ============================================================================
  */
 
@@ -922,7 +922,7 @@ body {
 
 /* ============================================================================ */
 /* [MODULE 02/02] w42_print_a4_stylesheet.css */
-/* SOURCE SIZE: 26,489 bytes | SHA-256: 3c685c87bc6d7748185227358f22eae8e0b410e35a41b82e0c820d09f180b53e */
+/* SOURCE SIZE: 28,407 bytes | SHA-256: 60ee401d9be6611c2983ae4106f5cbafe09e36b4ff30fb94e24020780c9778e0 */
 /* ============================================================================ */
 /* ==========================================================================
    PG HOME LUXURY - ENTERPRISE PRINT ENGINE v4.2 (A4 PIXEL-PERFECT)
@@ -948,7 +948,7 @@ body {
    -------------------------------------------------------------------------- */
 @page {
   size: A4 portrait;
-  margin: 10mm 12mm 10mm 12mm;
+  margin: 12mm;
 }
 
 @page portrait-sheet {
@@ -1143,6 +1143,11 @@ body {
   body:has(#viewPOModal.open),
   body:has(#viewPOModal.active),
   body:has(#viewPOModal.show),
+  body:has(#modalPrintQuotation[style*="display: block"]),
+  body:has(#modalPrintQuotation:not([style*="display: none"])),
+  body:has(#modalPrintQuotation.open),
+  body:has(#modalPrintQuotation.active),
+  body:has(#modalPrintQuotation.show),
   body:has(#quotationModal.open),
   body:has(#quotationModal.active),
   body:has(#quotationModal.show),
@@ -1534,6 +1539,9 @@ body {
      -------------------------------------------------------------------------- */
   #printQuotationArea,
   .quotation-print-container,
+  #modalPrintQuotation,
+  #modalPrintQuotation .modal-dialog,
+  #modalPrintQuotation .modal-content,
   #quotationModal .modal-card {
     display: block !important;
     visibility: visible !important;
@@ -1576,18 +1584,38 @@ body {
   }
 
   .quotation-table,
-  .quote-table {
+  .quote-table,
+  #printQuotationArea table,
+  #modalPrintQuotation table {
     width: 100% !important;
     border-collapse: collapse !important;
     font-size: 8pt !important;
     margin-bottom: 14px !important;
   }
 
-  .quotation-table thead {
+  .quotation-table thead,
+  .quote-table thead,
+  #printQuotationArea table thead,
+  #modalPrintQuotation table thead,
+  #printQuotationArea thead {
     display: table-header-group !important;
   }
 
-  .quotation-table tr {
+  .quotation-table tr,
+  .quote-table tr,
+  #printQuotationArea table tr,
+  #modalPrintQuotation table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #printQuotationArea table tfoot,
+  #modalPrintQuotation table tfoot,
+  #printQuotationArea table tfoot tr,
+  #modalPrintQuotation table tfoot tr,
+  #printQTotalVal,
+  #printQuotationArea > div:last-child,
+  #modalPrintQuotation .modal-body > div:last-child {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }

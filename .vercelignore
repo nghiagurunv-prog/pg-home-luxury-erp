@@ -75,6 +75,14 @@ web_app/modules/w04_sales_bonus_500m_lock.js
 web_app/modules/w38_management_salary_pool.js
 web_app/modules/w45_safe_pocket_summary_card.js
 data/ccsc_*
+data/THONG_TIN_DANG_KY_KINH_DOANH_PHU_GIA.json
+data/app_state.json
+data/app_state_live.json
+web_app/.vercel/
+.vercel/
+web_app/*.pdf
+web_app/*.docx
+web_app/*.jpg
 _archive_rules_backup/
 _archive_scripts/
 PROJECT_STATE.md

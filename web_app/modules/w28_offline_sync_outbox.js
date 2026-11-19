@@ -122,16 +122,31 @@
         const store = tx.objectStore(STORE_NAME);
         const req = store.getAll();
         req.onsuccess = () => {
-          const res = (req.result || []).filter(filterFn);
+          const allItems = req.result || [];
+          const failedCount = allItems.filter(x => x && x.status === 'failed').length;
+          if (failedCount > 0) {
+            console.warn(`[W28 Outbox] Cảnh báo: Có ${failedCount} bản ghi đồng bộ ở trạng thái 'failed' (dead letter).`);
+          }
+          const res = allItems.filter(filterFn);
           res.sort((a, b) => a.timestamp - b.timestamp);
           resolve(res);
         };
         req.onerror = () => {
-          resolve(getLocalStorageOutbox().filter(filterFn));
+          const raw = getLocalStorageOutbox();
+          const failedCount = raw.filter(x => x && x.status === 'failed').length;
+          if (failedCount > 0) {
+            console.warn(`[W28 Outbox] Cảnh báo: Có ${failedCount} bản ghi đồng bộ ở trạng thái 'failed' (dead letter).`);
+          }
+          resolve(raw.filter(filterFn));
         };
       });
     } else {
-      return getLocalStorageOutbox().filter(filterFn).sort((a, b) => a.timestamp - b.timestamp);
+      const raw = getLocalStorageOutbox();
+      const failedCount = raw.filter(x => x && x.status === 'failed').length;
+      if (failedCount > 0) {
+        console.warn(`[W28 Outbox] Cảnh báo: Có ${failedCount} bản ghi đồng bộ ở trạng thái 'failed' (dead letter).`);
+      }
+      return raw.filter(filterFn).sort((a, b) => a.timestamp - b.timestamp);
     }
   }
 

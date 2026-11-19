@@ -30,7 +30,6 @@ from urllib.parse import unquote
 
 _STATE_LOCK = threading.RLock()
 _AUDIT_LOCK = threading.RLock()
-_SERVER_SESSION_SECRET = os.environ.get("PG_SESSION_SECRET") or hashlib.sha256(b"PG_HOME_LUXURY_042203002931_LOCAL_VAULT_2026").hexdigest()
 
 
 def _safe_log(msg: str):
@@ -41,7 +40,97 @@ def _safe_log(msg: str):
             if hasattr(sys.stderr, "flush"):
                 sys.stderr.flush()
     except Exception:
-        pass
+        if sys.stderr is not None and hasattr(sys.stderr, "flush"):
+            try:
+                sys.stderr.flush()
+            except Exception:
+                pass
+
+
+def _init_server_session_secret() -> str:
+    env_secret = os.environ.get("PG_SESSION_SECRET")
+    if env_secret and env_secret.strip():
+        return env_secret.strip()
+    secret_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    secret_file = os.path.join(secret_dir, ".session_secret")
+    try:
+        if os.path.exists(secret_file):
+            with open(secret_file, "r", encoding="utf-8") as f:
+                content = f.read().strip()
+                if len(content) >= 32:
+                    return content
+    except Exception as err:
+        _safe_log(f"[WARN] read session_secret: {err}")
+
+    new_secret = secrets.token_hex(32)
+    try:
+        os.makedirs(secret_dir, exist_ok=True)
+        tmp_file = f"{secret_file}.tmp.{os.getpid()}"
+        with open(tmp_file, "w", encoding="utf-8") as f:
+            f.write(new_secret)
+        os.replace(tmp_file, secret_file)
+    except Exception as err:
+        _safe_log(f"[WARN] write session_secret: {err}")
+    return new_secret
+
+
+_SERVER_SESSION_SECRET = _init_server_session_secret()
+
+_WAL_WRITE_COUNTER = 0
+_WAL_WRITE_COUNTER_LOCK = threading.Lock()
+
+_PIN_ATTEMPTS = {}
+_PIN_ATTEMPTS_LOCK = threading.Lock()
+_PIN_MAX_FAILS = 5
+_PIN_WINDOW_SEC = 15 * 60  # 15 phút
+
+
+def _check_pin_rate_limit(client_ip: str) -> bool:
+    """Trả về True nếu chưa vượt quá 5 lần thử sai trong 15 phút."""
+    if not client_ip:
+        return True
+    now = time.time()
+    with _PIN_ATTEMPTS_LOCK:
+        fails = _PIN_ATTEMPTS.get(client_ip, [])
+        fails = [t for t in fails if now - t < _PIN_WINDOW_SEC]
+        _PIN_ATTEMPTS[client_ip] = fails
+        return len(fails) < _PIN_MAX_FAILS
+
+
+def _record_pin_attempt(client_ip: str, success: bool):
+    """Ghi nhận thử PIN: thành công -> xóa sạch; thất bại -> thêm timestamp."""
+    if not client_ip:
+        return
+    now = time.time()
+    with _PIN_ATTEMPTS_LOCK:
+        if success:
+            _PIN_ATTEMPTS.pop(client_ip, None)
+        else:
+            fails = _PIN_ATTEMPTS.get(client_ip, [])
+            fails = [t for t in fails if now - t < _PIN_WINDOW_SEC]
+            fails.append(now)
+            _PIN_ATTEMPTS[client_ip] = fails
+
+
+def _safe_resolve_subpath(base_dir: str, rel_path: str):
+    """Phòng chống triệt để Path Traversal bằng kiểm tra canonical path và commonpath.
+    Từ chối tuyệt đối rel chứa ':', tuyệt đối, hoặc thành phần '..'."""
+    if not rel_path or not base_dir:
+        return None
+    if ":" in rel_path or os.path.isabs(rel_path):
+        return None
+    norm = os.path.normpath(rel_path).replace("\\", "/")
+    parts = norm.split("/")
+    if ".." in parts or any(p == ".." for p in parts):
+        return None
+    base_real = os.path.realpath(base_dir)
+    full = os.path.realpath(os.path.join(base_dir, norm))
+    try:
+        if os.path.commonpath([base_real, full]) == base_real:
+            return full
+    except (ValueError, Exception):
+        return None
+    return None
 
 
 def _safe_json_loads(raw_bytes: bytes, default=None):
@@ -97,6 +186,20 @@ def _verify_pin_value(pin_input: str) -> bool:
         return False
     digest = hashlib.sha256(str(pin_input).strip().encode("utf-8")).hexdigest()
     return any(hmac.compare_digest(digest, h) for h in DIRECTOR_PIN_HASHES)
+
+
+def _verify_pin_with_rate_limit(pin_input: str, client_ip: str):
+    """Kiểm tra PIN có rate limit. Trả về (is_ok: bool, is_rate_limited: bool)."""
+    if not _check_pin_rate_limit(client_ip):
+        return False, True
+    ok = _verify_pin_value(pin_input)
+    if ok:
+        _record_pin_attempt(client_ip, success=True)
+    elif pin_input:
+        _record_pin_attempt(client_ip, success=False)
+        if not _check_pin_rate_limit(client_ip):
+            return False, True
+    return ok, False
 
 
 def _sign_session_token(username: str, role: str, ts_str: str = None) -> dict:
@@ -386,8 +489,8 @@ def _atomic_write_json(filepath, data):
         try:
             mtime = os.stat(filepath).st_mtime
             _ZALO_JSON_CACHE[filepath] = (mtime, data)
-        except Exception:
-            pass
+        except Exception as _stat_err:
+            _safe_log(f"[WARN] atomic write cache update: {_stat_err}")
 
 
 def _sync_to_sqlite_wal(action, state_data, patches=None):
@@ -465,7 +568,30 @@ def _sync_to_sqlite_wal(action, state_data, patches=None):
                     "INSERT INTO state_history (action, patch_keys, state_json, payload, timestamp) VALUES (?, ?, ?, ?, ?);",
                     (action, patch_keys_str, state_str, payload_str, now_str)
                 )
+                cursor.execute("""
+                    DELETE FROM state_history
+                    WHERE id NOT IN (
+                        SELECT id FROM state_history ORDER BY id DESC LIMIT 300
+                    );
+                """)
+                cursor.execute("""
+                    DELETE FROM state_wal_log
+                    WHERE id NOT IN (
+                        SELECT id FROM state_wal_log ORDER BY id DESC LIMIT 300
+                    );
+                """)
                 conn.commit()
+
+                global _WAL_WRITE_COUNTER
+                with _WAL_WRITE_COUNTER_LOCK:
+                    _WAL_WRITE_COUNTER += 1
+                    do_chk = (_WAL_WRITE_COUNTER % 50 == 0)
+
+                if do_chk:
+                    try:
+                        cursor.execute("PRAGMA wal_checkpoint(PASSIVE);")
+                    except Exception as _chk_err:
+                        _safe_log(f"[WARN] wal_checkpoint passive: {_chk_err}")
         except Exception as exc:
             _safe_log(f"[SQLITE WAL SYNC ERROR] {action}: {exc}")
 
@@ -643,12 +769,12 @@ def _load_current_server_state():
                 if loaded and isinstance(loaded, dict) and len(loaded) > 0:
                     state_data = dict(loaded)
                     break
-            except Exception:
-                pass
+            except Exception as _read_err:
+                _safe_log(f"[WARN] read candidate state: {_read_err}")
 
     if not state_data and os.path.exists(WAL_DB_FILE):
         try:
-            with contextlib.closing(sqlite3.connect(WAL_DB_FILE, timeout=15.0)) as conn:
+            with contextlib.closing(sqlite3.connect(f"file:{WAL_DB_FILE}?mode=ro", uri=True, timeout=15.0)) as conn:
                 cursor = conn.cursor()
                 cursor.execute("PRAGMA busy_timeout=15000;")
                 try:
@@ -658,8 +784,8 @@ def _load_current_server_state():
                         parsed_val = json.loads(row[0])
                         if parsed_val and isinstance(parsed_val, dict) and len(parsed_val) > 0:
                             state_data = parsed_val
-                except Exception:
-                    pass
+                except Exception as _kv_err:
+                    _safe_log(f"[WARN] sqlite read kv_store: {_kv_err}")
                 if not state_data:
                     try:
                         cursor.execute("SELECT state_json FROM app_state WHERE id = 1 LIMIT 1")
@@ -668,10 +794,10 @@ def _load_current_server_state():
                             parsed_val = json.loads(row[0])
                             if parsed_val and isinstance(parsed_val, dict) and len(parsed_val) > 0:
                                 state_data = parsed_val
-                    except Exception:
-                        pass
-        except Exception:
-            pass
+                    except Exception as _as_err:
+                        _safe_log(f"[WARN] sqlite read app_state: {_as_err}")
+        except Exception as _db_err:
+            _safe_log(f"[WARN] sqlite conn in get state: {_db_err}")
 
     if not state_data and os.path.exists(BACKUP_DIR):
         try:
@@ -681,8 +807,8 @@ def _load_current_server_state():
                 data = _read_json_cached(latest_bak, None)
                 if data and isinstance(data, dict) and len(data) > 0:
                     state_data = dict(data)
-        except Exception:
-            pass
+        except Exception as _bak_err:
+            _safe_log(f"[WARN] backup dir read state: {_bak_err}")
 
     return state_data if isinstance(state_data, dict) else {}
 
@@ -697,13 +823,13 @@ def _save_current_server_state(state_data, action="ZALO_ATTENDANCE_SYNC"):
             try:
                 shutil.copy2(LIVE_STATE_FILE, LIVE_STATE_FILE + ".bak")
                 shutil.copy2(LIVE_STATE_FILE, os.path.join(DATA_DIR, "app_state_live.json.bak"))
-            except Exception:
-                pass
+            except Exception as _bak_live_err:
+                _safe_log(f"[WARN] backup copy live state: {_bak_live_err}")
         if os.path.exists(APP_STATE_FILE):
             try:
                 shutil.copy2(APP_STATE_FILE, APP_STATE_FILE + ".bak")
-            except Exception:
-                pass
+            except Exception as _bak_app_err:
+                _safe_log(f"[WARN] backup copy app state: {_bak_app_err}")
 
         _atomic_write_json(APP_STATE_FILE, state_data)
         _atomic_write_json(LIVE_STATE_FILE, _sanitize_state_for_cloud_deploy(state_data))
@@ -980,14 +1106,39 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
         client_ip = (self.client_address[0] if self.client_address else "")
         return client_ip in ("127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost")
 
+    def _is_external_origin_or_referer(self) -> bool:
+        """Kiểm tra nếu Origin hoặc Referer trỏ từ host bên ngoài (khác loopback)."""
+        origin = (self.headers.get("Origin") or "").strip()
+        referer = (self.headers.get("Referer") or "").strip()
+        for hdr in (origin, referer):
+            if hdr:
+                try:
+                    from urllib.parse import urlparse
+                    h = (urlparse(hdr).hostname or "").lower()
+                    if h and h not in ("127.0.0.1", "localhost", "::1"):
+                        return True
+                except Exception as _parse_err:
+                    _safe_log(f"[WARN] parse origin/referer: {_parse_err}")
+                    return True
+        return False
+
     def _resolve_verified_role(self) -> str:
         raw_role = (self.headers.get("X-PG-Role") or "").strip().upper()
         if raw_role in ("PENDING", "LOCKED", "REJECTED"):
             return raw_role
         if self._is_loopback():
-            return raw_role if raw_role else "ADMIN"
+            if not raw_role:
+                if self._is_external_origin_or_referer():
+                    return "GUEST_STAFF"
+                return "ADMIN"
+            return raw_role
         tok_info = _verify_session_token(self.headers.get("X-PG-Token") or "")
-        pin_ok = _verify_pin_value(self.headers.get("X-Director-PIN") or "")
+        client_ip = (self.client_address[0] if self.client_address else "")
+        pin_hdr = (self.headers.get("X-Director-PIN") or "").strip()
+        pin_ok = False
+        if pin_hdr:
+            is_ok, is_limited = _verify_pin_with_rate_limit(pin_hdr, client_ip)
+            pin_ok = is_ok and not is_limited
         if raw_role == "ADMIN":
             if pin_ok or tok_info.get("role") == "ADMIN":
                 return "ADMIN"
@@ -1012,22 +1163,51 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
         except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, OSError):
             return b""
 
+    def _is_origin_allowed(self, origin: str) -> bool:
+        if not origin:
+            return False
+        ol = origin.lower().strip()
+        if (
+            ol.startswith("http://localhost:")
+            or ol.startswith("https://localhost:")
+            or ol == "http://localhost"
+            or ol == "https://localhost"
+            or ol.startswith("http://127.0.0.1:")
+            or ol.startswith("https://127.0.0.1:")
+            or ol == "http://127.0.0.1"
+            or ol == "https://127.0.0.1"
+            or ol == "https://nghiagurunv-prog.github.io"
+        ):
+            return True
+        env_origins = os.environ.get("PG_ALLOWED_ORIGINS", "")
+        if env_origins:
+            for eo in env_origins.split(","):
+                eo = eo.strip().lower()
+                if eo and (ol == eo or ol.startswith(eo + ":")):
+                    return True
+        return False
+
     def _get_allowed_cors_origin(self):
         raw_origin = (self.headers.get("Origin") or "").strip()
         origin = raw_origin.splitlines()[0].strip() if raw_origin else ""
         if not origin:
             return "http://127.0.0.1:8080"
-        ol = origin.lower()
-        if (
-            ol.startswith("http://localhost:")
-            or ol.startswith("https://localhost:")
-            or ol.startswith("http://127.0.0.1:")
-            or ol.startswith("https://127.0.0.1:")
-            or ol == "https://nghiagurunv-prog.github.io"
-            or ol.endswith(".vercel.app")
-        ):
+        if self._is_origin_allowed(origin):
             return origin
         return "http://127.0.0.1:8080"
+
+    def _validate_post_origin(self) -> bool:
+        origin = (self.headers.get("Origin") or "").strip()
+        if not origin:
+            return True
+        try:
+            from urllib.parse import urlparse
+            h = (urlparse(origin).hostname or "").lower()
+            if h in ("127.0.0.1", "localhost", "::1"):
+                return True
+        except Exception as _url_err:
+            _safe_log(f"[WARN] parse post origin: {_url_err}")
+        return self._is_origin_allowed(origin)
 
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", self._get_allowed_cors_origin())
@@ -1051,8 +1231,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     if os.path.isfile(resolved):
                         st = os.stat(resolved)
                         self.send_header("ETag", f'W/"{int(st.st_mtime_ns)}-{st.st_size}"')
-                except Exception:
-                    pass
+                except Exception as _etag_err:
+                    _safe_log(f"[WARN] calculate etag: {_etag_err}")
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -1076,13 +1256,15 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
         if clean_lower == "/data" or clean_lower.startswith("/data/"):
             rel = clean_path[len("/data/"):] if clean_lower.startswith("/data/") else ""
-            rel = os.path.normpath(rel).lstrip("\\/")
+            rel = rel.lstrip("\\/")
+            safe_target = _safe_resolve_subpath(DATA_DIR, rel)
+            if not safe_target:
+                return os.path.join(WEB_DIR, "blocked_path")
             rel_lower = rel.lower().replace("\\", "/")
             base_lower = os.path.basename(rel_lower)
             if (
                 not rel
                 or rel == "."
-                or ".." in rel
                 or rel_lower.startswith("backups/")
                 or rel_lower == "backups"
                 or base_lower in BLOCKED_DATA_FILES
@@ -1090,40 +1272,43 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                 or any(base_lower.endswith(sfx) for sfx in BLOCKED_DATA_SUFFIXES)
             ):
                 return os.path.join(WEB_DIR, "blocked_path")
-            return os.path.join(DATA_DIR, rel)
+            return safe_target
         if clean_lower == "/chung_tu" or clean_lower.startswith("/chung_tu/"):
             rel = clean_path[len("/chung_tu/"):] if clean_lower.startswith("/chung_tu/") else ""
-            rel = os.path.normpath(rel).lstrip("\\/")
-            if not rel or rel == "." or ".." in rel:
+            rel = rel.lstrip("\\/")
+            safe_target = _safe_resolve_subpath(CHUNG_TU_DIR, rel)
+            if not safe_target or not rel or rel == ".":
                 return os.path.join(WEB_DIR, "blocked_path")
-            return os.path.join(CHUNG_TU_DIR, rel)
+            return safe_target
         if clean_lower == "/web_app" or clean_lower.startswith("/web_app/"):
             rel = clean_path[len("/web_app/"):] if clean_lower.startswith("/web_app/") else ""
-            rel = os.path.normpath(rel).lstrip("\\/")
-            if not rel or rel == "." or ".." in rel or rel.lower().endswith((".py", ".pyc", ".pyo", ".pyd")):
+            rel = rel.lstrip("\\/")
+            safe_target = _safe_resolve_subpath(WEB_DIR, rel)
+            if not safe_target or not rel or rel == "." or rel.lower().endswith((".py", ".pyc", ".pyo", ".pyd")):
                 return os.path.join(WEB_DIR, "blocked_path")
-            return os.path.join(WEB_DIR, rel)
+            return safe_target
         if clean_lower == "/local_admin_vault" or clean_lower.startswith("/local_admin_vault/"):
             if not self._is_loopback():
                 return os.path.join(WEB_DIR, "blocked_path")
             rel = clean_path[len("/local_admin_vault/"):] if clean_lower.startswith("/local_admin_vault/") else ""
-            rel = os.path.normpath(rel).lstrip("\\/")
-            if not rel or rel == "." or ".." in rel:
-                return os.path.join(WEB_DIR, "blocked_path")
+            rel = rel.lstrip("\\/")
             local_vault_dir = os.path.join(os.path.dirname(DATA_DIR), "local_admin_vault")
-            vault_candidate = os.path.join(local_vault_dir, rel)
-            if os.path.exists(vault_candidate):
-                return vault_candidate
-            return os.path.join(WEB_DIR, rel)
+            safe_vault = _safe_resolve_subpath(local_vault_dir, rel)
+            if not safe_vault or not rel or rel == ".":
+                return os.path.join(WEB_DIR, "blocked_path")
+            if os.path.exists(safe_vault):
+                return safe_vault
+            safe_web = _safe_resolve_subpath(WEB_DIR, rel)
+            return safe_web if safe_web else os.path.join(WEB_DIR, "blocked_path")
         if clean_lower.startswith("/modules/") and self._is_loopback():
             referer = self.headers.get("Referer", "") if hasattr(self, "headers") and self.headers else ""
             is_deploy_referer = any(k in referer for k in ("/deploy", "/vp-xuong", "/web_app/", "edition=deploy"))
             if not is_deploy_referer:
-                rel = os.path.normpath(clean_path[len("/modules/"):]).lstrip("\\/")
-                if rel and rel != "." and ".." not in rel:
-                    local_vault_mods = os.path.join(os.path.dirname(DATA_DIR), "local_admin_vault", "modules", rel)
-                    if os.path.exists(local_vault_mods):
-                        return local_vault_mods
+                rel = clean_path[len("/modules/"):].lstrip("\\/")
+                local_vault_mods_dir = os.path.join(os.path.dirname(DATA_DIR), "local_admin_vault", "modules")
+                safe_mod = _safe_resolve_subpath(local_vault_mods_dir, rel)
+                if safe_mod and os.path.exists(safe_mod):
+                    return safe_mod
         return super().translate_path(path)
 
     def do_GET(self):
@@ -1166,23 +1351,51 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             mkt_procs = []
+            CREATE_NO_WINDOW = 0x08000000
             try:
-                CREATE_NO_WINDOW = 0x08000000
-                proc = subprocess.run(
-                    ["tasklist", "/FO", "CSV", "/NH"],
+                wmic_proc = subprocess.run(
+                    ["wmic", "process", "where", "name like '%mkt%' or name='chrome.exe'", "get", "CommandLine,Name,ProcessId", "/FORMAT:CSV"],
                     capture_output=True,
                     text=True,
-                    timeout=2.5,
+                    timeout=3.0,
                     creationflags=CREATE_NO_WINDOW if os.name == "nt" else 0,
                 )
-                for line in (proc.stdout or "").splitlines():
-                    low = line.lower()
-                    if any(k in low for k in ("mktpost", "mktcare", "mkt_", "chrome.exe")):
-                        parts = [p.strip('"') for p in line.split('","')]
-                        if parts and any(k in parts[0].lower() for k in ("mkt",)):
-                            mkt_procs.append({"name": parts[0], "pid": parts[1] if len(parts) > 1 else ""})
+                import csv
+                lines = [l.strip() for l in (wmic_proc.stdout or "").splitlines() if l.strip()]
+                if lines:
+                    reader = csv.reader(lines)
+                    header = next(reader, None)
+                    for row in reader:
+                        if len(row) >= 4:
+                            cmd = row[1].lower() if row[1] else ""
+                            pname = row[2].strip() if row[2] else ""
+                            pid = row[3].strip() if row[3] else ""
+                            pname_low = pname.lower()
+                            is_mkt = False
+                            if any(k in pname_low for k in ("mktpost", "mktcare", "mkt_")):
+                                is_mkt = True
+                            elif pname_low == "chrome.exe" and "--user-data-dir" in cmd and "mkt" in cmd:
+                                is_mkt = True
+                            if is_mkt:
+                                mkt_procs.append({"name": pname, "pid": pid})
             except Exception as _mkt_err:
-                _safe_log(f"[WARN] mkt tasklist probe error: {_mkt_err}")
+                _safe_log(f"[WARN] mkt wmic probe error: {_mkt_err}")
+                try:
+                    proc = subprocess.run(
+                        ["tasklist", "/FO", "CSV", "/NH"],
+                        capture_output=True,
+                        text=True,
+                        timeout=2.5,
+                        creationflags=CREATE_NO_WINDOW if os.name == "nt" else 0,
+                    )
+                    for line in (proc.stdout or "").splitlines():
+                        low = line.lower()
+                        if any(k in low for k in ("mktpost", "mktcare", "mkt_")):
+                            parts = [p.strip('"') for p in line.split('","')]
+                            if parts and any(k in parts[0].lower() for k in ("mkt",)):
+                                mkt_procs.append({"name": parts[0], "pid": parts[1] if len(parts) > 1 else ""})
+                except Exception as _tl_err:
+                    _safe_log(f"[WARN] mkt tasklist fallback error: {_tl_err}")
             payload = {
                 "status": "ok",
                 "threads_run": 1,
@@ -1245,17 +1458,17 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                 return
 
         if clean_path.startswith("/local_admin_vault/modules/"):
-            rel_mod = os.path.normpath(clean_path[len("/local_admin_vault/modules/"):]).lstrip("\\/")
-            if ".." not in rel_mod:
-                mod_fp = os.path.join(local_vault_dir, "modules", rel_mod)
-                if os.path.exists(mod_fp) and os.path.isfile(mod_fp):
-                    ctype = "text/css; charset=utf-8" if mod_fp.endswith(".css") else "application/javascript; charset=utf-8"
-                    self.send_response(200)
-                    self.send_header("Content-Type", ctype)
-                    self.end_headers()
-                    with open(mod_fp, "rb") as mf:
-                        self.wfile.write(mf.read())
-                    return
+            rel_mod = clean_path[len("/local_admin_vault/modules/"):].lstrip("\\/")
+            mod_base = os.path.join(local_vault_dir, "modules")
+            mod_fp = _safe_resolve_subpath(mod_base, rel_mod)
+            if mod_fp and os.path.exists(mod_fp) and os.path.isfile(mod_fp):
+                ctype = "text/css; charset=utf-8" if mod_fp.endswith(".css") else "application/javascript; charset=utf-8"
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.end_headers()
+                with open(mod_fp, "rb") as mf:
+                    self.wfile.write(mf.read())
+                return
 
         if clean_path in ("/", "/index.html", "/admin", "/ccsc", "/director", "/local_admin_vault/director_ccsc_full.html") and "edition=deploy" not in self.path:
             if not self._is_loopback():
@@ -1310,13 +1523,13 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         if loaded and isinstance(loaded, (dict, list)) and len(loaded) > 0:
                             state_data = loaded
                             break
-                    except Exception:
-                        pass
+                    except Exception as _read_cf_err:
+                        _safe_log(f"[WARN] read state candidate in do_GET: {_read_cf_err}")
 
             # Tự động thử đọc từ bảng kv_store hoặc app_state trong SQLite WAL nếu file bị lỗi hoặc rỗng
             if not state_data and os.path.exists(WAL_DB_FILE):
                 try:
-                    with sqlite3.connect(WAL_DB_FILE, timeout=15.0) as conn:
+                    with contextlib.closing(sqlite3.connect(f"file:{WAL_DB_FILE}?mode=ro", uri=True, timeout=15.0)) as conn:
                         cursor = conn.cursor()
                         cursor.execute("PRAGMA busy_timeout=15000;")
                         try:
@@ -1326,8 +1539,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                                 parsed_val = json.loads(row[0])
                                 if parsed_val and isinstance(parsed_val, (dict, list)) and len(parsed_val) > 0:
                                     state_data = parsed_val
-                        except Exception:
-                            pass
+                        except Exception as _kv_val_err:
+                            _safe_log(f"[WARN] sqlite read kv_store in do_GET: {_kv_val_err}")
                         if not state_data:
                             try:
                                 cursor.execute("SELECT state_json FROM app_state WHERE id = 1 LIMIT 1")
@@ -1336,10 +1549,10 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                                     parsed_val = json.loads(row[0])
                                     if parsed_val and isinstance(parsed_val, (dict, list)) and len(parsed_val) > 0:
                                         state_data = parsed_val
-                            except Exception:
-                                pass
-                except Exception:
-                    pass
+                            except Exception as _as_val_err:
+                                _safe_log(f"[WARN] sqlite read app_state in do_GET: {_as_val_err}")
+                except Exception as _sqlite_conn_err:
+                    _safe_log(f"[WARN] sqlite connect in do_GET: {_sqlite_conn_err}")
 
             # Fallback đọc từ backup mới nhất
             if not state_data and os.path.exists(BACKUP_DIR):
@@ -1350,8 +1563,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         data = _read_json_cached(latest_bak, None)
                         if data and isinstance(data, (dict, list)) and len(data) > 0:
                             state_data = data
-                except Exception:
-                    pass
+                except Exception as _bak_do_get_err:
+                    _safe_log(f"[WARN] backup read in do_GET: {_bak_do_get_err}")
 
             if not state_data:
                 state_data = {}
@@ -1526,8 +1739,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         if line:
                             try:
                                 entries.append(json.loads(line))
-                            except Exception:
-                                pass
+                            except Exception as _audit_parse_err:
+                                _safe_log(f"[WARN] audit line parse: {_audit_parse_err}")
             self.wfile.write(json.dumps({"status": "ok", "entries": entries[::-1], "logs": entries[::-1]}, ensure_ascii=False).encode("utf-8"))
             return
 
@@ -1633,8 +1846,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                                     compressed_bytes = gzip.compress(raw_bytes, compresslevel=9, mtime=0)
                                     with open(gz_path, "wb") as wf:
                                         wf.write(compressed_bytes)
-                                except Exception:
-                                    pass
+                                except Exception as _gz_write_err:
+                                    _safe_log(f"[WARN] gzip static cache write: {_gz_write_err}")
 
                         if os.path.isfile(gz_path) and os.path.getmtime(gz_path) >= st.st_mtime:
                             ctype = "application/javascript; charset=utf-8" if clean_lower.endswith(".js") else "text/css; charset=utf-8"
@@ -1649,8 +1862,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                             self.end_headers()
                             self.wfile.write(gz_bytes)
                             return
-                except OSError:
-                    pass
+                except OSError as _static_os_err:
+                    _safe_log(f"[WARN] static file serve: {_static_os_err}")
 
         return super().do_GET()
 
@@ -1668,14 +1881,31 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "payload_too_large", "max_bytes": MAX_POST_BODY_BYTES, "message": "Payload quá lớn hoặc Content-Length không hợp lệ."}).encode("utf-8"))
             return
 
+        if clean_path in ("/api/save-state", "/api/patch-state", "/api/state"):
+            if not self._validate_post_origin():
+                self.send_response(403)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "forbidden", "message": "Cross-origin write request forbidden."}).encode("utf-8"))
+                return
+
         if clean_path == "/api/verify-director-pin":
             try:
+                client_ip = self.client_address[0] if self.client_address else ""
                 raw_body = self._read_body_bounded()
                 payload = _safe_json_loads(raw_body, {})
                 if not isinstance(payload, dict):
                     payload = {}
                 pin_val = str(payload.get("pin") or payload.get("director_pin") or self.headers.get("X-Director-PIN") or "")
-                if not _verify_pin_value(pin_val):
+                is_ok, is_rate_limited = _verify_pin_with_rate_limit(pin_val, client_ip)
+                if is_rate_limited:
+                    self.send_response(429)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Retry-After", "900")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "rate_limited", "verified": False, "message": "Thử PIN sai quá 5 lần. Tạm khóa 15 phút."}, ensure_ascii=False).encode("utf-8"))
+                    return
+                if not is_ok:
                     self.send_response(403)
                     self.send_header("Content-Type", "application/json; charset=utf-8")
                     self.end_headers()
@@ -1703,7 +1933,16 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                 u_role = str(payload.get("role") or ("ADMIN" if self._is_loopback() else "STAFF")).upper()
                 if u_role == "ADMIN" and not self._is_loopback():
                     pin_val = str(payload.get("pin") or self.headers.get("X-Director-PIN") or "")
-                    if not _verify_pin_value(pin_val):
+                    client_ip = self.client_address[0] if self.client_address else ""
+                    is_ok, is_rate_limited = _verify_pin_with_rate_limit(pin_val, client_ip)
+                    if is_rate_limited:
+                        self.send_response(429)
+                        self.send_header("Content-Type", "application/json; charset=utf-8")
+                        self.send_header("Retry-After", "900")
+                        self.end_headers()
+                        self.wfile.write(json.dumps({"status": "rate_limited", "message": "Thử PIN sai quá 5 lần. Tạm khóa 15 phút."}, ensure_ascii=False).encode("utf-8"))
+                        return
+                    if not is_ok:
                         self.send_response(403)
                         self.send_header("Content-Type", "application/json; charset=utf-8")
                         self.end_headers()
@@ -1744,6 +1983,29 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
                 with _STATE_LOCK:
                     existing_st = _read_json_cached(APP_STATE_FILE, {}) if os.path.exists(APP_STATE_FILE) else {}
+                    director_pin = str(parsed.get("director_pin") or parsed.get("pin") or self.headers.get("X-Director-PIN") or "")
+                    tok_info = _verify_session_token(self.headers.get("X-PG-Token") or "")
+                    has_valid_admin_pin = _verify_pin_value(director_pin) or (tok_info.get("role") == "ADMIN")
+
+                    has_locked_fin_mutation = any(
+                        k in state_data and existing_st.get(k) != state_data[k]
+                        for k in ("salaryT8", "salaryT9", "attendanceT10", "ccscT8T9", "lockedHistoryOverride", "ccscMonths")
+                    )
+                    if has_locked_fin_mutation and not has_valid_admin_pin:
+                        if req_role != "ADMIN":
+                            self.send_response(403)
+                            self.send_header("Content-Type", "application/json; charset=utf-8")
+                            self.end_headers()
+                            self.wfile.write(json.dumps({
+                                "status": "blocked_period_freeze",
+                                "message": "Dữ liệu tài chính lịch sử đã đóng băng (Read-Only). Vui lòng cung cấp mã PIN Giám Đốc hợp lệ để ghi đè."
+                            }, ensure_ascii=False).encode("utf-8"))
+                            return
+                        else:
+                            for k in ("salaryT8", "salaryT9", "attendanceT10", "ccscT8T9", "lockedHistoryOverride", "ccscMonths"):
+                                if k in existing_st:
+                                    state_data[k] = existing_st[k]
+
                     protected_keys = None if req_role == "ADMIN" else ROLE_PROTECTED_KEYS.get(req_role, DEFAULT_PROTECTED_KEYS)
                     if isinstance(existing_st, dict) and isinstance(state_data, dict):
                         state_data = dict(state_data)
@@ -1776,13 +2038,13 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         try:
                             shutil.copy2(LIVE_STATE_FILE, LIVE_STATE_FILE + ".bak")
                             shutil.copy2(LIVE_STATE_FILE, os.path.join(DATA_DIR, "app_state_live.json.bak"))
-                        except Exception:
-                            pass
+                        except Exception as _bak_live_err:
+                            _safe_log(f"[WARN] backup live state: {_bak_live_err}")
                     if os.path.exists(APP_STATE_FILE):
                         try:
                             shutil.copy2(APP_STATE_FILE, APP_STATE_FILE + ".bak")
-                        except Exception:
-                            pass
+                        except Exception as _bak_app_err:
+                            _safe_log(f"[WARN] backup app state: {_bak_app_err}")
 
                     _atomic_write_json(APP_STATE_FILE, state_data)
                     _atomic_write_json(LIVE_STATE_FILE, _sanitize_state_for_cloud_deploy(state_data))
@@ -1799,8 +2061,8 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         oldest = all_backups.pop(0)
                         try:
                             os.remove(os.path.join(BACKUP_DIR, oldest))
-                        except OSError:
-                            pass
+                        except OSError as _rm_bak_err:
+                            _safe_log(f"[WARN] remove old backup: {_rm_bak_err}")
 
                     _sync_to_sqlite_wal("SAVE_STATE", state_data)
 
@@ -1851,18 +2113,25 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                     patches = dict(payload)
                     updated_at = patches.pop("updatedAt", None)
 
-                # Chốt chặn #28: Đóng băng kỳ kế toán lịch sử T1-T10/2026 (Period Freeze Lock - SHA-256 PIN check)
-                target_period = str(payload.get("period") or patches.get("activeMonth") or "")
+                # Chốt chặn #28: Đóng băng dữ liệu tài chính lịch sử (Period Freeze Lock - SHA-256 PIN check)
                 director_pin = str(payload.get("director_pin") or self.headers.get("X-Director-PIN") or "")
-                locked_periods = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "T8", "T9", "T10"}
-                has_financial_mutation = any(k in patches for k in ("salaryT8", "salaryT9", "attendanceT10", "ccscT8T9", "lockedHistoryOverride"))
-                if target_period in locked_periods and has_financial_mutation and not _verify_pin_value(director_pin):
+                curr_state_check = {}
+                if os.path.exists(APP_STATE_FILE):
+                    curr_state_check = _read_json_cached(APP_STATE_FILE, {})
+                elif os.path.exists(LIVE_STATE_FILE):
+                    curr_state_check = _read_json_cached(LIVE_STATE_FILE, {})
+
+                has_financial_mutation = any(
+                    k in patches and curr_state_check.get(k) != patches[k]
+                    for k in ("salaryT8", "salaryT9", "attendanceT10", "ccscT8T9", "lockedHistoryOverride", "ccscMonths")
+                )
+                if has_financial_mutation and not _verify_pin_value(director_pin):
                     self.send_response(403)
                     self.send_header("Content-Type", "application/json; charset=utf-8")
                     self.end_headers()
                     self.wfile.write(json.dumps({
                         "status": "blocked_period_freeze",
-                        "message": "Kỳ kế toán lịch sử T1-T10/2026 đã đóng băng (Read-Only). Vui lòng nhập mã PIN Giám Đốc để mở khóa ghi đè."
+                        "message": "Dữ liệu tài chính lịch sử đã đóng băng (Read-Only). Vui lòng cung cấp mã PIN Giám Đốc hợp lệ để ghi đè."
                     }, ensure_ascii=False).encode("utf-8"))
                     return
 
@@ -2055,7 +2324,7 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
                         if isinstance(item, dict) and item.get("id") == item_id:
                             item["review_status"] = new_status
                             item["approved_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                            item["approved_by"] = "Giám Đốc Nguyễn Viết Nghĩa"
+                            item["approved_by"] = "Giám Đốc Nguyễn Trọng Nghĩa"
                             if "project_hint" in payload and payload["project_hint"]:
                                 item["project_hint"] = payload["project_hint"]
                             matched_item = item
@@ -2065,7 +2334,7 @@ class PGHomeRequestHandler(SimpleHTTPRequestHandler):
 
                 if matched_item:
                     _append_hash_chained_audit(
-                        user="Giám Đốc Nguyễn Viết Nghĩa",
+                        user="Giám Đốc Nguyễn Trọng Nghĩa",
                         action="ZALO_V4_APPROVE_RECEIPT",
                         detail=f"Duyệt chứng từ Zalo [{matched_item.get('id')}] nhóm {matched_item.get('group_name')} (SHA-256: {matched_item.get('sha256')})",
                     )
@@ -2175,8 +2444,8 @@ def run_server(port=8080):
             print(f"[PG HOME SERVER V4] Running LOOPBACK ONLY at http://{bind_host}:{port}/director", flush=True)
             print(f"[PG HOME SERVER V4] Persistent Disk Storage: {LIVE_STATE_FILE}", flush=True)
             print(f"[PG HOME SERVER V4] Zalo v4.0 Live Staging : {ZALO_INBOX_FILE}", flush=True)
-    except Exception:
-        pass
+    except Exception as _print_err:
+        _safe_log(f"[WARN] startup print: {_print_err}")
     httpd.serve_forever()
 
 

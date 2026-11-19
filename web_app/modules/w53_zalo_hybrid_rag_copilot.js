@@ -46,6 +46,26 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function escapeAttr(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
   // --- 1. METADATA & PHÁP LÝ DOANH NGHIỆP ---
   const MODULE_METADATA = {
     code: 'W53',
@@ -234,7 +254,7 @@
         dia_chi: 'Đường 26/03, P. Trần Phú, TP. Hà Tĩnh',
         da_thu_dot_1: '110.000.000 đ (50% Tạm ứng khởi công)',
         con_phai_thu_dot_2: '110.000.000 đ (50% Tất toán khi bàn giao)',
-        quan_ly: 'Giám Đốc Nguyễn Viết Nghĩa & Kế toán Thu Hương'
+        quan_ly: 'Giám Đốc Nguyễn Trọng Nghĩa & Kế toán Thu Hương'
       },
       content: 'Dự án trọng điểm nội thất nhà Bác Phát đường 26/03 TP Hà Tĩnh. Tổng giá trị hợp đồng 220.000.000 đ. Đã thu đợt 1 tạm ứng 110M, chuẩn bị thu tất toán 110M khi hoàn thành lắp đặt và ký biên bản bàn giao nghiệm thu.',
       keywords: 'bac phat 26/03 26 03 220.000.000 220tr tam ung 110tr 110000000 hop dong thi cong tran phu nguyen viet nghia'
@@ -273,7 +293,7 @@
       file_path: 'F:/PG Home - Quản trị/HOP_DONG_LAO_DONG_XUONG_DONG_BHXH.docx',
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/HOP_DONG_LAO_DONG_XUONG_DONG_BHXH.docx',
       entities: {
-        ben_a: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (Đại diện: Giám Đốc Nguyễn Viết Nghĩa)',
+        ben_a: 'Hộ Kinh Doanh Phú Gia - Nội Thất & Xây Dựng (Đại diện: Giám Đốc Nguyễn Trọng Nghĩa)',
         dia_chi: 'Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh',
         hotline: '0986.722.324',
         mst: '042203002931',
@@ -359,7 +379,7 @@
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/data/zalo_175_groups_full_index.json',
       entities: {
         group_id: 'g3755853110317591515',
-        thanh_vien_chinh: 'Giám Đốc Nguyễn Viết Nghĩa, Kế toán Thu Hương, Phú Gia Hiệp G, Thợ xưởng Hào & Hòa',
+        thanh_vien_chinh: 'Giám Đốc Nguyễn Trọng Nghĩa, Kế toán Thu Hương, Phú Gia Hiệp G, Thợ xưởng Hào & Hòa',
         vai_tro: 'Chỉ đạo tiến độ thi công thực tế, gửi ảnh nghiệm thu, chốt kích thước cắt CNC'
       },
       content: 'Nhóm Zalo cốt lõi điều hành sản xuất và lắp đặt công trình của PG Home Luxury. Lưu trữ 1.477 hình ảnh, bản vẽ bóc tách và video nghiệm thu thực tế tại các công trình TP Hà Tĩnh và các huyện.',
@@ -398,13 +418,13 @@
       file_path: 'F:/PG Home - Quản trị/data/zalo_sqlite_contacts_and_files.json',
       file_uri: 'file:///F:/PG%20Home%20-%20Qu%E1%BA%A3n%20tr%E1%BB%8B/data/zalo_sqlite_contacts_and_files.json',
       entities: {
-        giam_doc: 'Nguyễn Viết Nghĩa (0986.722.324 / 0916.321.186)',
+        giam_doc: 'Nguyễn Trọng Nghĩa (0986.722.324 / 0916.321.186)',
         ke_toan_truong: 'Lưu Thị Thu Hương (Chị Hương kế toán / Vợ Giám Đốc)',
         sale_admin_quan_ly: 'Tống Trần Hiệp (Phú Gia Hiệp G)',
         tong_nhom_zalo: '175 nhóm Zalo công việc',
         tong_tro_chuyen_rieng: '157 cuộc trò chuyện cá nhân'
       },
-      content: 'Danh bạ cán bộ chủ chốt PG Home Luxury: Giám Đốc Nguyễn Viết Nghĩa phụ trách điều hành chung, ký duyệt hợp đồng & báo giá. Kế toán Thu Hương phụ trách tài chính két sắt, UNC ngân hàng & đối soát NCC. Quản lý Hiệp G phụ trách sale & kỹ thuật bóc tách.',
+      content: 'Danh bạ cán bộ chủ chốt PG Home Luxury: Giám Đốc Nguyễn Trọng Nghĩa phụ trách điều hành chung, ký duyệt hợp đồng & báo giá. Kế toán Thu Hương phụ trách tài chính két sắt, UNC ngân hàng & đối soát NCC. Quản lý Hiệp G phụ trách sale & kỹ thuật bóc tách.',
       keywords: 'danh ba lien he nguyen viet nghia thu huong hiep g 0986.722.324 175 nhom 157 tro chuyen giam doc ke toan'
     }
   ];
@@ -1359,32 +1379,35 @@
     const { formatted_amount_vnd, matched_docs_count, rrf_score_display, latency_display, executive_summary, docs } = insight;
 
     const citationCardsHTML = docs.map(doc => {
-      const escapedTitle = (doc.title || '').replace(/"/g, '&quot;');
+      const safeTitle = escapeHtml(doc.title || '');
+      const safeContent = escapeHtml(doc.content || '');
+      const safeFilePath = escapeAttr(doc.file_path || '');
+      const safeId = escapeAttr(doc.id || '');
       const encodedUri = encodeURI(doc.file_uri || '');
 
       return `
-        <div class="pg-w53-cite-card" data-doc-id="${doc.id}">
+        <div class="pg-w53-cite-card" data-doc-id="${safeId}">
           <div class="pg-w53-cite-top">
             <span class="pg-w53-cite-badge" style="background: ${doc.badge_color || '#0284c7'};">
-              ${doc.type_label || 'CHỨNG TỪ GỐC'}
+              ${escapeHtml(doc.type_label || 'CHỨNG TỪ GỐC')}
             </span>
-            <div class="pg-w53-cite-title">${doc.title}</div>
-            <div class="pg-w53-cite-amount">${doc.amount_str || '0 đ'}</div>
+            <div class="pg-w53-cite-title">${safeTitle}</div>
+            <div class="pg-w53-cite-amount">${escapeHtml(doc.amount_str || '0 đ')}</div>
           </div>
 
           <div class="pg-w53-cite-content">
-            ${doc.content}
+            ${safeContent}
           </div>
 
           <div class="pg-w53-cite-footer">
-            <a href="${encodedUri}" class="pg-w53-cite-path" title="${doc.file_path}" onclick="event.preventDefault(); window.PG_W53_ZaloRagCopilot.copyPath('${doc.file_path}');">
-              📎 ${doc.source_file}
+            <a href="${encodedUri}" class="pg-w53-cite-path" title="${safeFilePath}" onclick="event.preventDefault(); window.PG_W53_ZaloRagCopilot.copyPath('${safeFilePath.replace(/'/g, "\\'")}');">
+              📎 ${escapeHtml(doc.source_file || '')}
             </a>
             <div class="pg-w53-cite-actions">
-              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.openPreview('${doc.id}')">
+              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.openPreview('${safeId.replace(/'/g, "\\'")}')">
                 🔍 Xem chi tiết
               </button>
-              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.copyPath('${doc.file_path}')">
+              <button class="pg-w53-action-btn" onclick="window.PG_W53_ZaloRagCopilot.copyPath('${safeFilePath.replace(/'/g, "\\'")}')">
                 📋 Sao chép link
               </button>
             </div>

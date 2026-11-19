@@ -9,20 +9,35 @@ const TMP_DIR = '/tmp/pg_home_data';
 // --- BẢO MẬT & PHÂN QUYỀN X-PG-ROLE + CHỐNG GIẢ MẠO CLOUD (W14 & HIẾN PHÁP PHÚ GIA) ---
 const BLOCKED_ROLES = new Set(['PENDING', 'LOCKED', 'REJECTED']);
 const VALID_STAFF_ROLES = new Set(['XUONG_VATTU', 'VANPHONG_SALE', 'DU_TOAN_SALE', 'STAFF_SYNC']);
-const CLOUD_SESSION_SECRET = process.env.PG_SESSION_SECRET || 'PG_HOME_CLOUD_042203002931_STAFF_SYNC_2026';
+const CLOUD_SESSION_SECRET = process.env.PG_SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
-// SHA-256 của PIN Giám Đốc (0986 / 2026) — tuyệt đối không lưu plaintext PIN trong mã nguồn
-const DIRECTOR_PIN_HASHES = [
-  '8d73660afe85903005ba1d4388f09d581236df6a04e9af5723cb0b4b51a9247f',
-  '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab'
-];
+// SHA-256 của PIN Giám Đốc — tuyệt đối không lưu plaintext PIN trong mã nguồn
+// Khuyến nghị thiết lập biến môi trường PG_DIRECTOR_PIN_HASHES rồi xóa mảng fallback
+const DIRECTOR_PIN_HASHES = process.env.PG_DIRECTOR_PIN_HASHES
+  ? process.env.PG_DIRECTOR_PIN_HASHES.split(',').map(s => s.trim()).filter(Boolean)
+  : [
+      '8d73660afe85903005ba1d4388f09d581236df6a04e9af5723cb0b4b51a9247f',
+      '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab'
+    ];
 
 const BLOCKED_CLOUD_DATA_FILES = new Set([
   'zalo_157_private_chats_index.json',
   'zalo_private_chats_vault.json',
   'ccsc_director_vault.json',
   'audit_log.jsonl',
-  'audit_log.json'
+  'audit_log.json',
+  'THONG_TIN_DANG_KY_KINH_DOANH_PHU_GIA.json',
+  'zalo_sqlite_contacts_and_files.json',
+  'zalo_huong_unc_ledger.json',
+  'zalo_unc_ocr_cache.json',
+  'zalo_docx_contracts_audit.json',
+  'zalo_excel_quotations_audit.json',
+  'zalo_messages_live.json',
+  'zalo_pdf_drawings_audit.json',
+  'zalo_175_groups_full_index.json',
+  'zalo_full_work_chats_inventory_2026.json',
+  'audit_workshop_attendance_and_core_fund.json',
+  'app_state_live.json'
 ]);
 
 const SENSITIVE_DIRECTOR_KEYS = [
@@ -48,6 +63,72 @@ const ROLE_FORBIDDEN_WRITE_KEYS = {
 
 // In-memory Edge TTL Cache 5s chống bão đọc Cloud KV/Supabase (I30)
 let _edgeStateCache = { data: null, expiresAt: 0 };
+
+// In-memory rate limiting cho thử sai PIN Giám Đốc (5 lần sai / 15 phút theo IP)
+const _authFailures = new Map();
+const MAX_AUTH_FAILURES = 5;
+const FAIL_WINDOW_MS = 15 * 60 * 1000;
+
+function getClientIp(req) {
+  const xff = (req.headers && req.headers['x-forwarded-for']) || '';
+  if (xff) {
+    return xff.split(',')[0].trim();
+  }
+  return (req.connection && req.connection.remoteAddress) || (req.socket && req.socket.remoteAddress) || '127.0.0.1';
+}
+
+function isRateLimited(ip) {
+  const record = _authFailures.get(ip);
+  if (!record) return false;
+  if (Date.now() > record.resetAt) {
+    _authFailures.delete(ip);
+    return false;
+  }
+  return record.count >= MAX_AUTH_FAILURES;
+}
+
+function recordAuthFailure(ip) {
+  const now = Date.now();
+  const record = _authFailures.get(ip);
+  if (!record || now > record.resetAt) {
+    _authFailures.set(ip, { count: 1, resetAt: now + FAIL_WINDOW_MS });
+  } else {
+    record.count += 1;
+  }
+}
+
+function resetAuthFailure(ip) {
+  _authFailures.delete(ip);
+}
+
+// Che số điện thoại VN (giữ 3 số đầu và 3 số cuối, che giữa)
+function maskVietnamesePhone(str) {
+  if (typeof str !== 'string') return str;
+  return str.replace(/(?:\+?84|0)([35789])([0-9.\s-]{7,12}\d)/g, (match) => {
+    const digits = match.replace(/\D/g, '');
+    if (digits.length >= 10 && digits.length <= 11) {
+      const first3 = digits.slice(0, 3);
+      const last3 = digits.slice(-3);
+      return `${first3}****${last3}`;
+    }
+    return match;
+  });
+}
+
+function maskPhoneInObject(obj) {
+  if (!obj || typeof obj !== 'object') {
+    if (typeof obj === 'string') return maskVietnamesePhone(obj);
+    return obj;
+  }
+  if (Array.isArray(obj)) {
+    return obj.map(item => maskPhoneInObject(item));
+  }
+  const res = {};
+  for (const k of Object.keys(obj)) {
+    res[k] = maskPhoneInObject(obj[k]);
+  }
+  return res;
+}
 
 function verifyDirectorPin(pinInput) {
   if (!pinInput) return false;
@@ -101,14 +182,28 @@ function verifySessionToken(tokenHeader) {
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   const o = String(origin).toLowerCase().trim();
-  return (
+  if (
     o === 'http://localhost' ||
     o.startsWith('http://localhost:') ||
     o === 'http://127.0.0.1' ||
     o.startsWith('http://127.0.0.1:') ||
-    o === 'https://nghiagurunv-prog.github.io' ||
-    o.endsWith('.vercel.app')
-  );
+    o === 'https://nghiagurunv-prog.github.io'
+  ) {
+    return true;
+  }
+  // Whitelist từ biến môi trường PG_ALLOWED_ORIGINS (phân tách dấu phẩy)
+  if (process.env.PG_ALLOWED_ORIGINS) {
+    const allowed = process.env.PG_ALLOWED_ORIGINS.split(',').map(s => s.toLowerCase().trim()).filter(Boolean);
+    if (allowed.includes(o)) return true;
+  } else {
+    // Nếu không có PG_ALLOWED_ORIGINS, chấp nhận đúng host deployment hiện tại từ Vercel env
+    const vercelHost = (process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || '').toLowerCase().trim();
+    if (vercelHost) {
+      const vercelOrigin = vercelHost.startsWith('http') ? vercelHost : `https://${vercelHost}`;
+      if (o === vercelOrigin) return true;
+    }
+  }
+  return false;
 }
 
 function getRequestRole(req) {
@@ -147,13 +242,16 @@ function validateRole(req, options = {}) {
         error: 'Chỉ Giám Đốc (ADMIN) mới có quyền thực hiện thao tác này.'
       };
     }
+    const tokenHeader = (req.headers['x-pg-token'] || '').toString();
+    if (tokenHeader) {
+      const verified = verifySessionToken(tokenHeader);
+      if (verified && verified.role) {
+        return { allowed: true, role: verified.role };
+      }
+    }
     return { allowed: true, role: VALID_STAFF_ROLES.has(role) ? role : 'STAFF_SYNC' };
   }
   if (options.mandatory) {
-    // Cho phép đồng bộ từ cùng origin Web App của nhân viên công ty dưới quyền hạn giới hạn STAFF_SYNC (cấm sửa CCSC/Users)
-    if (origin && isAllowedOrigin(origin) && !options.requireAdmin) {
-      return { allowed: true, role: 'STAFF_SYNC' };
-    }
     return {
       allowed: false,
       status: 401,
@@ -401,10 +499,10 @@ async function loadCurrentState() {
     }
   }
 
-  // 2. Fallback đọc từ /tmp hoặc data/
-  let state = readJson('app_state.json', null);
+  // 2. Fallback đọc từ /tmp hoặc data/ (ưu tiên pg_home_live_state.json theo chuẩn Vercel deploy)
+  let state = readJson('pg_home_live_state.json', null);
   if (!state || Object.keys(state).length === 0) {
-    state = readJson('pg_home_live_state.json', {});
+    state = readJson('app_state.json', {});
   }
   _edgeStateCache = { data: state, expiresAt: now + 5000 };
   return state;
@@ -499,7 +597,16 @@ function sanitizeStateForDeploy(rawState, depth = 0) {
     clean.expenses = clean.expenses.filter(item => item && item.id !== 'CP-03' && !String(item.name || '').includes('Ban Lãnh Đạo'));
   }
   if (Array.isArray(clean.users)) {
-    clean.users = clean.users.filter(u => u && u.username !== 'giamdoc' && u.role !== 'ADMIN');
+    clean.users = clean.users
+      .filter(u => u && u.username !== 'giamdoc' && u.role !== 'ADMIN')
+      .map(u => {
+        if (!u || typeof u !== 'object') return u;
+        const copy = { ...u };
+        delete copy.passwordHash;
+        delete copy.password;
+        delete copy.pin;
+        return copy;
+      });
   }
   if (Array.isArray(clean.accessories)) {
     clean.accessories = clean.accessories.map(acc => {
@@ -626,6 +733,7 @@ module.exports = async (req, res) => {
         tax_code: '042203002931',
         email: 'pghomehatinh@gmail.com',
         persistenceMode,
+        persistenceWarning: !provider ? 'Dữ liệu đang lưu tạm ở /tmp (ephemeral). Cần cấu hình biến môi trường SUPABASE hoặc VERCEL KV để lưu trữ bền vững trên Cloud.' : null,
         cloudProvider: provider ? provider.type : null,
         has_state: Object.keys(state).length > 0,
         stateUpdatedAt,
@@ -634,15 +742,25 @@ module.exports = async (req, res) => {
     }
 
     if (pathname === '/api/zalo-live-inbox') {
+      const roleCheck = validateRole(req, { mandatory: false });
+      if (!roleCheck.allowed) {
+        return res.status(roleCheck.status).json({
+          status: 'error',
+          code: 'ROLE_UNAUTHORIZED',
+          message: roleCheck.error
+        });
+      }
       const monitor = readJson('all_groups_monitor_state.json', {});
-      const staging = readJson('zalo_staging_inbox.json', { items: [] });
+      const rawStaging = readJson('zalo_staging_inbox.json', { items: [] });
+      const staging = maskPhoneInObject(rawStaging);
       const telemetry = readJson('multi_group_telemetry.json', {});
+      const items = Array.isArray(staging) ? staging : (staging.items || []);
       return res.status(200).json({
         status: 'ok',
         monitor_state: monitor,
         staging_inbox: staging,
         telemetry,
-        items: staging.items || []
+        items
       });
     }
 
@@ -712,7 +830,7 @@ module.exports = async (req, res) => {
 
     if (pathname.startsWith('/data/')) {
       const fname = path.basename(pathname);
-      if (BLOCKED_CLOUD_DATA_FILES.has(fname) || fname.startsWith('ccsc_') || !fname.endsWith('.json')) {
+      if (BLOCKED_CLOUD_DATA_FILES.has(fname) || fname.startsWith('ccsc_') || fname.endsWith('.jsonl') || !fname.endsWith('.json')) {
         return res.status(403).json({ status: 'forbidden', message: 'Access to internal vault file denied.' });
       }
       if (fname === 'app_state.json' || fname === 'pg_home_live_state.json') {
@@ -729,21 +847,45 @@ module.exports = async (req, res) => {
     const payload = await parseRequestBody(req);
 
     if (pathname === '/api/verify-director-pin') {
+      const clientIp = getClientIp(req);
+      if (isRateLimited(clientIp)) {
+        return res.status(429).json({
+          status: 'error',
+          code: 'TOO_MANY_REQUESTS',
+          message: 'Quá nhiều lần thử sai mã PIN. Vui lòng thử lại sau 15 phút.'
+        });
+      }
       const pinVal = (payload && (payload.pin || payload.director_pin)) || req.headers['x-director-pin'] || '';
       if (!verifyDirectorPin(pinVal)) {
+        recordAuthFailure(clientIp);
         return res.status(403).json({ status: 'invalid_pin', verified: false, message: 'Mã PIN Giám Đốc không chính xác.' });
       }
+      resetAuthFailure(clientIp);
       const signed = signSessionToken('giamdoc', 'ADMIN');
-      return res.status(200).json({ status: 'ok', verified: true, session: signed });
+      return res.status(200).json({ status: 'ok', verified: true, session: signed, token: signed });
     }
 
     if (pathname === '/api/auth-sign-session') {
+      const clientIp = getClientIp(req);
       const roleReq = String((payload && payload.role) || 'STAFF_SYNC').toUpperCase();
       const userReq = String((payload && payload.username) || 'staff');
-      if (roleReq === 'ADMIN' && !verifyDirectorPin((payload && payload.pin) || req.headers['x-director-pin'] || '')) {
-        return res.status(403).json({ status: 'forbidden', message: 'Cần xác thực PIN Giám Đốc để ký phiên ADMIN.' });
+      if (roleReq === 'ADMIN') {
+        if (isRateLimited(clientIp)) {
+          return res.status(429).json({
+            status: 'error',
+            code: 'TOO_MANY_REQUESTS',
+            message: 'Quá nhiều lần thử sai mã PIN. Vui lòng thử lại sau 15 phút.'
+          });
+        }
+        const pinVal = (payload && payload.pin) || req.headers['x-director-pin'] || '';
+        if (!verifyDirectorPin(pinVal)) {
+          recordAuthFailure(clientIp);
+          return res.status(403).json({ status: 'forbidden', message: 'Cần xác thực PIN Giám Đốc để ký phiên ADMIN.' });
+        }
+        resetAuthFailure(clientIp);
       }
-      return res.status(200).json({ status: 'ok', session: signSessionToken(userReq, roleReq) });
+      const signed = signSessionToken(userReq, roleReq);
+      return res.status(200).json({ status: 'ok', session: signed, token: signed });
     }
 
     if (pathname === '/api/save-state') {

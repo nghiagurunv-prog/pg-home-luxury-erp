@@ -106,13 +106,18 @@
             if (!remote) return this.toString();
 
             const physicalNow = Date.now();
-            const maxPhysical = Math.max(this.physicalMs, physicalNow, remote.physicalMs);
+            let remotePhysicalMs = remote.physicalMs;
+            if (remotePhysicalMs - physicalNow > 60000) {
+                console.warn(`[W56 CRDT] Phát hiện trôi giờ vượt ngưỡng an toàn (>60s): remote=${remotePhysicalMs}, now=${physicalNow}. Kẹp về physicalNow + 60000.`);
+                remotePhysicalMs = physicalNow + 60000;
+            }
+            const maxPhysical = Math.max(this.physicalMs, physicalNow, remotePhysicalMs);
 
-            if (maxPhysical === this.physicalMs && maxPhysical === remote.physicalMs) {
+            if (maxPhysical === this.physicalMs && maxPhysical === remotePhysicalMs) {
                 this.counter = Math.max(this.counter, remote.counter) + 1;
             } else if (maxPhysical === this.physicalMs) {
                 this.counter = this.counter + 1;
-            } else if (maxPhysical === remote.physicalMs) {
+            } else if (maxPhysical === remotePhysicalMs) {
                 this.counter = remote.counter + 1;
             } else {
                 this.counter = 0;

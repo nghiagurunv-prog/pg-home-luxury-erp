@@ -228,7 +228,7 @@
       chi_tiet: {
         thung_hau: 1.14,
         canh: 0.31,
-        hau_6mm: 0.28
+        hau_6mm: 0.0
       },
       mo_ta: "Trừ chân nhựa 100mm + đá 20mm. Nóc rỗng đi 2 thanh xà 80mm. Khoang chậu rửa và bếp từ không có đợt ngang.",
       cong_thuc_chuan: "Md x 1.45 tấm/md (Ví dụ nhà anh Nam: 3.77 md x 1.45 = 5.47 ~ 5.5 tấm. CẤM BÁO 2.70 tấm/md!)"

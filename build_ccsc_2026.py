@@ -348,7 +348,7 @@ def build_ccsc_system():
         ("CP-14", "   - Quỹ lương HCNS & Kế toán", 0.010, 8750000, 105000000, "Kế toán, Nhân sự", "Lương theo tháng bộ phận văn phòng", None, False),
         ("CP-15", "   - Chi phí vận hành văn phòng", 0.005, 4375000, 52500000, "Hành chính", "Văn phòng phẩm, nước uống, vệ sinh", None, False),
 
-        ("CP-16", "6. CHI PHÍ MẶT BẰNG & TIỆN ÍCH SHOWROOM", 0.0025, 2187500, 26250000, "Địa điểm 11 Tân Bình / Showroom", "Chi phí thuê mặt bằng + điện nước VP", fill_soft_gray, True),
+        ("CP-16", "6. CHI PHÍ MẶT BẰNG & TIỆN ÍCH SHOWROOM", 0.0025, 2187500, 26250000, "Văn phòng 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh", "Chi phí thuê mặt bằng + điện nước VP", fill_soft_gray, True),
         ("CP-17", "7. CHI PHÍ KHÁC & DỰ PHÒNG RỦI RO BẢO HÀNH", 0.020, 17500000, 210000000, "Ban Lãnh đạo", "Dự phòng sửa chữa bảo hành công trình", fill_soft_gray, True),
         ("CP-18", "TỔNG CHI PHÍ HOẠT ĐỘNG VĂN PHÒNG (OPEX)", 0.1975, 172812500, 2073750000, "Khối Văn phòng", "Tổng SG&A = Ban LĐ + MKT + Sale + KT + VP", fill_gold, True),
 

@@ -11,5 +11,9 @@ project_excludes = [
     "**/*.mp4",
     "**/*.db",
     "**/*.sqlite",
+    "**/scratch/**",
+    "**/*.zip",
+    "**/_legacy_scripts/**",
+    "**/data/**",
 ]
 

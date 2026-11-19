@@ -44,13 +44,13 @@ def set_stealth_priority():
         import psutil
         p = psutil.Process()
         p.nice(psutil.IDLE_PRIORITY_CLASS)
-    except Exception:
+    except Exception as e1:
         try:
             import ctypes
             # 0x00000040 = IDLE_PRIORITY_CLASS
             ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x00000040)
-        except Exception:
-            pass
+        except Exception as e2:
+            sys.stderr.write(f"[WARN] Failed to set stealth idle priority: {e1} / {e2}\n")
 
 
 # ==============================================================================
@@ -270,7 +270,7 @@ class LegalGateValidator:
                 violations.append({
                     "rule": "FORBIDDEN_TERM_XUONG_MOC",
                     "severity": "CRITICAL",
-                    "detail": "Phát hiện danh xưng cấm 'xưởng mộc'. Bắt buộc dùng đúng: 'Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia'."
+                    "detail": "Phát hiện danh xưng cấm 'xưởng mộc'. Bắt buộc dùng đúng: 'Xưởng sản xuất Nội thất Phú Gia' (Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh)."
                 })
 
         # 4. Kiểm tra Số điện thoại hotline bịa đặt
@@ -1325,7 +1325,7 @@ def main():
     print(f"[INIT] Đang khởi động Bộ Đối Soát Kế Toán 3 Chiều & Parser Thuế...")
     print(f"       Đơn vị chuẩn: {LEGAL_ENTITY_STANDARD['ten_don_vi_phap_ly']}")
     print(f"       MST Chuẩn: {LEGAL_ENTITY_STANDARD['ma_so_thue']} | Hotline: {LEGAL_ENTITY_STANDARD['hotline_chuan']}")
-    print(f"       Tổ hợp & Nhà máy: {LEGAL_ENTITY_STANDARD['dia_chi_giao_dich_nha_may']}")
+    print(f"       Xưởng sản xuất: {LEGAL_ENTITY_STANDARD['dia_chi_giao_dich_nha_may']}")
 
     # 3. Khởi tạo Động cơ Đối Soát & Nạp Kịch Bản
     engine = ThreeWayMatchingEngine()

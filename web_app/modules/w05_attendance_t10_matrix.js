@@ -1182,13 +1182,24 @@
     `;
   }
 
+  // Khử độc Formula Injection cho ô văn bản CSV
+  function sanitizeCSVCell(val) {
+    if (val === null || val === undefined) return '""';
+    let str = String(val);
+    const trimmed = str.trimStart();
+    if (/^[=+\-@\t\r|%]/.test(trimmed) && !/^-[0-9]+(\.[0-9]+)?$/.test(trimmed)) {
+      str = "'" + str;
+    }
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+
   // Chức năng xuất file CSV
   function exportCSV() {
     let csv = '\uFEFF'; // BOM UTF-8
     csv += 'Họ và tên,Vai trò,Đơn giá HC,Đơn giá OT,Công HC T10,Giờ OT T10,Lương HC,Lương OT,Tạm ứng,Quỹ 20k Giữ Lại,Thực lĩnh T10\n';
 
     RAW_PAYROLL_DATA.workers_t10.forEach(w => {
-      csv += `"${w.name}","${w.role}",${w.don_gia_hc},${w.don_gia_ot},${w.cong_hc},${w.gio_ot},${w.luong_hc},${w.luong_ot},${w.tam_ung},${w.quy_nong_cot},${w.thuc_linh}\n`;
+      csv += `${sanitizeCSVCell(w.name)},${sanitizeCSVCell(w.role)},${w.don_gia_hc},${w.don_gia_ot},${w.cong_hc},${w.gio_ot},${w.luong_hc},${w.luong_ot},${w.tam_ung},${w.quy_nong_cot},${w.thuc_linh}\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

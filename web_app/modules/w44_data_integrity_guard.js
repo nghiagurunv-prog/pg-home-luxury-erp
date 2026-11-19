@@ -471,8 +471,13 @@
         };
       }
 
-      // Tạo bản sao làm sạch sâu trước các giá trị NaN
-      const cleanState = this.deepCleanNaN(deepClone(rawState));
+      // Phát hiện cấu trúc bọc { state: {...}, _backup_meta: {...} }
+      const rootClone = deepClone(rawState);
+      const hasNestedState = Boolean(rootClone.state && typeof rootClone.state === 'object' && !Array.isArray(rootClone.state));
+      const targetState = hasNestedState ? rootClone.state : rootClone;
+
+      // Tạo bản sao làm sạch sâu trước các giá trị NaN trên target state
+      const cleanState = this.deepCleanNaN(targetState);
 
       // 1. Kiểm toán CCSC 12 tháng
       if (cleanState.ccscMonths) {
@@ -515,12 +520,22 @@
       const isFatal = errors.length > 0;
       const isValid = !isFatal;
 
+      let finalSanitized = null;
+      if (!isFatal) {
+        if (hasNestedState) {
+          rootClone.state = cleanState;
+          finalSanitized = rootClone;
+        } else {
+          finalSanitized = cleanState;
+        }
+      }
+
       return {
         isValid: isValid,
         isFatal: isFatal,
         errors: errors,
         warnings: warnings,
-        sanitizedState: isFatal ? null : cleanState,
+        sanitizedState: finalSanitized,
         auditSummary: {
           timestamp: new Date().toISOString(),
           errorCount: errors.length,

@@ -3,7 +3,7 @@
 ========================================================================================
 HỆ THỐNG LÁ CHẮN BẢO VỆ CỬA SỔ & CHẨN ĐOÁN SỨC KHỎE ZALO (ZALO HEALTH SHIELD & SENTINEL)
 ========================================================================================
-Phiên bản: 1.0-STABLE | Kỹ Sư Flash #7 - PG Home Luxury (Giám Đốc Nguyễn Viết Nghĩa)
+Phiên bản: 1.0-STABLE | Kỹ Sư Flash #7 - PG Home Luxury (Giám Đốc Nguyễn Trọng Nghĩa)
 Kế thừa & Tuân thủ 1000% Luật Sắt Quản Trị PG Home:
   1. QUY CHUẨN ZERO-DISRUPTION 100%:
      - Đặt priority IDLE (0x00000040) -> CPU < 0.2%, RAM < 25MB.
@@ -30,24 +30,31 @@ import os
 import sys
 import time
 import json
-try:
-    import pg_fast_io as _pg_fast_io
-    json = _pg_fast_io.json
-except Exception:
-    pass
-import argparse
 import datetime
+import argparse
 import ctypes
 from ctypes import wintypes
 
 sys.stdout.reconfigure(encoding='utf-8')
 
+def _safe_log(msg):
+    try:
+        sys.stderr.write(f"[{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}\n")
+    except Exception as _log_err:
+        sys.stderr.flush()
+
+try:
+    import pg_fast_io as _pg_fast_io
+    json = _pg_fast_io.json
+except Exception as _err:
+    _safe_log(f"[WARN] pg_fast_io import: {_err}")
+
 # Cưỡng chế priority IDLE để không ảnh hưởng đến trải nghiệm làm việc của Giám Đốc
 try:
     kernel32 = ctypes.windll.kernel32
     kernel32.SetPriorityClass(kernel32.GetCurrentProcess(), 0x00000040)
-except Exception:
-    pass
+except Exception as _err:
+    _safe_log(f"[WARN] SetPriorityClass IDLE: {_err}")
 
 ROOT_DIR = r"f:\PG Home - Quản trị"
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -134,8 +141,8 @@ def attach_to_default_desktop():
             if desk:
                 user32.SetThreadDesktop(desk)
                 return True
-    except Exception:
-        pass
+    except Exception as _err:
+        _safe_log(f"[WARN] attach_to_default_desktop: {_err}")
     return False
 
 
@@ -153,8 +160,8 @@ def get_process_image_name(pid):
         size = wintypes.DWORD(1024)
         if kernel32.QueryFullProcessImageNameW(hproc, 0, buf, ctypes.byref(size)):
             return os.path.basename(buf.value).lower()
-    except Exception:
-        pass
+    except Exception as _err:
+        _safe_log(f"[WARN] QueryFullProcessImageNameW pid {pid}: {_err}")
     finally:
         kernel32.CloseHandle(hproc)
     return ""
@@ -187,8 +194,8 @@ def get_window_attributes(hwnd):
     cloaked = ctypes.c_uint(0)
     try:
         dwmapi.DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, ctypes.byref(cloaked), ctypes.sizeof(cloaked))
-    except Exception:
-        pass
+    except Exception as _err:
+        _safe_log(f"[WARN] DwmGetWindowAttribute hwnd {hwnd}: {_err}")
 
     # Kiểm tra Alpha Layered
     is_layered = bool(exstyle & WS_EX_LAYERED)
@@ -201,8 +208,8 @@ def get_window_attributes(hwnd):
             if user32.GetLayeredWindowAttributes(hwnd, ctypes.byref(cr_key), ctypes.byref(b_alpha), ctypes.byref(dw_flags)):
                 if dw_flags.value & LWA_ALPHA:
                     alpha = b_alpha.value
-        except Exception:
-            pass
+        except Exception as _err:
+            _safe_log(f"[WARN] GetLayeredWindowAttributes hwnd {hwnd}: {_err}")
 
     return {
         "hwnd": hwnd,
@@ -312,8 +319,8 @@ def inspect_and_rescue_zalo_windows(auto_rescue=True):
             try:
                 uncloak = ctypes.c_int(0)
                 dwmapi.DwmSetWindowAttribute(hwnd, DWMWA_CLOAK, ctypes.byref(uncloak), ctypes.sizeof(uncloak))
-            except Exception:
-                pass
+            except Exception as _err:
+                _safe_log(f"[WARN] DwmSetWindowAttribute DWMWA_CLOAK hwnd {hwnd}: {_err}")
 
             # 2. Xóa các cờ EX_STYLE bất thường và đưa Alpha về 255
             try:
@@ -321,8 +328,8 @@ def inspect_and_rescue_zalo_windows(auto_rescue=True):
                     user32.SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA)
                 clean_ex = (exstyle_int & ~WS_EX_LAYERED & ~WS_EX_NOACTIVATE & ~WS_EX_TRANSPARENT & ~WS_EX_TOOLWINDOW) | WS_EX_APPWINDOW
                 user32.SetWindowLongW(hwnd, GWL_EXSTYLE, clean_ex)
-            except Exception:
-                pass
+            except Exception as _err:
+                _safe_log(f"[WARN] SetWindowLongW GWL_EXSTYLE hwnd {hwnd}: {_err}")
 
             # 3. Phục hồi vị trí cửa sổ chuẩn (150, 80, 1280, 820)
             target_rect = RECT(150, 80, 1430, 900)
@@ -338,7 +345,6 @@ def inspect_and_rescue_zalo_windows(auto_rescue=True):
                 hwnd, 0, 150, 80, 1280, 820,
                 SWP_SHOWWINDOW | SWP_FRAMECHANGED | SWP_NOACTIVATE
             )
-            user32.ShowWindow(hwnd, SW_SHOWNOACTIVATE)
 
             # Lấy lại thuộc tính mới sau khi giải cứu
             new_attrs = get_window_attributes(hwnd)
@@ -544,8 +550,8 @@ def benchmark_single_storage(name, path, sample_limit=50):
                 mtime = os.path.getmtime(fp)
                 all_files.append((fp, sz, mtime))
                 total_bytes += sz
-            except Exception:
-                pass
+            except Exception as _err:
+                _safe_log(f"[WARN] os.walk stat {fp}: {_err}")
 
     t1_scan = time.perf_counter()
     scan_duration_sec = t1_scan - t0_scan
@@ -566,8 +572,8 @@ def benchmark_single_storage(name, path, sample_limit=50):
                     bytes_read += len(chunk)
                     if bytes_read >= limit_read:
                         break
-        except Exception:
-            pass
+        except Exception as _err:
+            _safe_log(f"[WARN] sample read {fp}: {_err}")
 
     t1_read = time.perf_counter()
     read_duration_sec = t1_read - t0_read

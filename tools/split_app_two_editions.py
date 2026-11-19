@@ -293,7 +293,7 @@ def build_deploy_html(source_html):
         '<span id="currentBreadcrumb">1. Dự Toán & Báo Giá Công Trình</span>'
     )
     html = html.replace(
-        '<span class="user-name" id="sidebarUserName">Ban Giám Đốc (Nguyễn Viết Nghĩa)</span>',
+        '<span class="user-name" id="sidebarUserName">Ban Giám Đốc (Nguyễn Trọng Nghĩa)</span>',
         '<span class="user-name" id="sidebarUserName">Điều Hành Văn Phòng & Xưởng</span>'
     )
     html = html.replace(
@@ -301,7 +301,7 @@ def build_deploy_html(source_html):
         '<span class="user-perm" id="sidebarUserRole">Phần I: Văn Phòng • Phần II: Xưởng SX</span>'
     )
     html = html.replace(
-        '<span class="user-display-name" id="topUserFullName">Nguyễn Viết Nghĩa</span>',
+        '<span class="user-display-name" id="topUserFullName">Nguyễn Trọng Nghĩa</span>',
         '<span class="user-display-name" id="topUserFullName">Văn Phòng & Xưởng SX</span>'
     )
     html = html.replace(
@@ -492,7 +492,7 @@ def build_deploy_js(source_js):
 
     # 5. Đổi currentUser mặc định ở đầu file app.js trên bản Deploy
     js = js.replace(
-        'username: "giamdoc",\n  fullName: "Nguyễn Viết Nghĩa",\n  role: "ADMIN",\n  dept: "Ban Giám Đốc"',
+        'username: "giamdoc",\n  fullName: "Nguyễn Trọng Nghĩa",\n  role: "ADMIN",\n  dept: "Ban Giám Đốc"',
         'username: "hiepsale",\n  fullName: "Điều Hành Văn Phòng & Xưởng",\n  role: "DEPLOY_BOTH",\n  dept: "Khối Văn Phòng & Khối Xưởng Sản Xuất"'
     )
 
@@ -502,7 +502,7 @@ def build_deploy_js(source_js):
       currentUser = (appState.users || [])[0] || {
         id: 1,
         username: "giamdoc",
-        fullName: "Nguyễn Viết Nghĩa",
+        fullName: "Nguyễn Trọng Nghĩa",
         role: "ADMIN"
       };
     } else {
@@ -590,8 +590,8 @@ def build_deploy_js(source_js):
 // BỘ ĐIỀU HƯỚNG & CÁCH LY TUYỆT ĐỐI 2 PHẦN TRÊN BẢN DEPLOY (I. VĂN PHÒNG | II. XƯỞNG)
 // Khóa cứng đồng bộ Sidebar <-> Nội dung chính, cấm hiển thị lệch Khối VP mà màn hình hiện tab Xưởng
 // ==========================================================================
-const PG_VP_EXCLUSIVE_TABS = ["tab-du-toan-du-an", "tab-van-phong-sale", "tab-phu-kien-sofa", "tab-cong-no-dong-tien", "tab-chi-phi-van-phong"];
-const PG_XUONG_EXCLUSIVE_TABS = ["tab-xuong-san-xuat", "tab-phe-duyet-vat-tu", "tab-vat-tu-cost", "tab-sop-quy-trinh"];
+var PG_VP_EXCLUSIVE_TABS = ["tab-du-toan-du-an", "tab-van-phong-sale", "tab-phu-kien-sofa", "tab-cong-no-dong-tien", "tab-chi-phi-van-phong"];
+var PG_XUONG_EXCLUSIVE_TABS = ["tab-xuong-san-xuat", "tab-phe-duyet-vat-tu", "tab-vat-tu-cost", "tab-sop-quy-trinh"];
 
 window.openDivisionTimesheet = function(dept) {
   const targetDept = (dept === "xuong") ? "xuong" : "vanphong";
@@ -748,6 +748,21 @@ const IS_LOCAL_DIRECTOR_PC = (typeof window !== 'undefined') && (
 """
     if "IS_LOCAL_DIRECTOR_PC" not in js:
         js = cloud_guard_snippet + "\n" + js
+
+    # =========================================================================
+    # KIỂM ĐỊNH AN TOÀN (HARD-LOCK ASSERTS): BẢO VỆ CHỐNG RÒ RỈ SỐ LIỆU CCSC / ADMIN
+    # =========================================================================
+    # (i) Không còn literal ccscMonths: [ theo sau bởi {
+    if re.search(r'ccscMonths:\s*\[\s*\{', js):
+        raise SystemExit("CRITICAL SECURITY ERROR: Phát hiện literal ccscMonths: [{ chứa dữ liệu nhạy cảm trong app.js bản Deploy!")
+
+    # (ii) Không còn username: "giamdoc"
+    if 'username: "giamdoc"' in js or "username: 'giamdoc'" in js:
+        raise SystemExit("CRITICAL SECURITY ERROR: Phát hiện tài khoản 'giamdoc' trong app.js bản Deploy!")
+
+    # (iii) Kiểm tra VALID_DIRECTOR_PIN_HASHES dưới dạng cảnh báo (không raise)
+    if "VALID_DIRECTOR_PIN_HASHES" in js:
+        print("[WARN] Cảnh báo: Vẫn phát hiện token VALID_DIRECTOR_PIN_HASHES trong app.js bản Deploy.")
 
     deploy_js_path = os.path.join(WEB_APP_DIR, "app.js")
     with open(deploy_js_path, "w", encoding="utf-8") as f:

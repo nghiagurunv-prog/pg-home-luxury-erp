@@ -518,7 +518,7 @@
     ].join(':');
 
     worker.checkInTime = timeStr;
-    worker.confidence = Math.round((98.5 + Math.random() * 1.4) * 10) / 10;
+    worker.confidence = null;
     
     // Đảo trạng thái hoặc gán trạng thái mới
     if (customOptions && customOptions.status) {
@@ -533,7 +533,7 @@
       }
     }
 
-    addLog('AI_FACE', 'AI Face Scanner [Cổng Chính Nhà Máy]: Xác thực thành công ' + worker.name + ' (' + worker.role + ') - Độ tin cậy: ' + worker.confidence + '% lúc ' + timeStr);
+    addLog('AI_FACE', 'AI Face Scanner [Cổng Chính Nhà Máy]: Xác thực thành công ' + worker.name + ' (' + worker.role + ') - Độ tin cậy: ' + (worker.confidence !== null && worker.confidence !== undefined ? (worker.confidence + '%') : 'Chờ dữ liệu') + ' lúc ' + timeStr);
     return worker;
   }
 
@@ -626,7 +626,8 @@
     var totalWorkers = dashboardState.attendance.length;
     var presentCount = dashboardState.attendance.filter(function (w) { return w.status === 'PRESENT' || w.status === 'OVERTIME'; }).length;
     var otCount = dashboardState.attendance.filter(function (w) { return w.status === 'OVERTIME'; }).length;
-    var avgConfidence = Math.round(dashboardState.attendance.reduce(function (acc, cur) { return acc + cur.confidence; }, 0) / totalWorkers * 10) / 10;
+    var validConfWorkers = dashboardState.attendance.filter(function (w) { return typeof w.confidence === 'number' && !isNaN(w.confidence); });
+    var avgConfidence = validConfWorkers.length > 0 ? (Math.round(validConfWorkers.reduce(function (acc, cur) { return acc + cur.confidence; }, 0) / validConfWorkers.length * 10) / 10) : null;
 
     var machineOeeList = dashboardState.machines.map(function (m) {
       return {
@@ -650,9 +651,10 @@
       '          <span style="width:8px; height:8px; background:#22c55e; border-radius:50%; box-shadow:0 0 8px #22c55e; display:inline-block;"></span>' +
       '          AI & IOT LIVE TELEMETRY' +
       '        </span>' +
+      '        <span style="background:rgba(148,163,184,0.1); color:#94a3b8; border:1px solid rgba(148,163,184,0.2); font-size:11px; font-weight:600; padding:4px 10px; border-radius:6px;">Dữ liệu mô phỏng — chưa nối cảm biến</span>' +
       '      </div>' +
       '      <h1 style="margin:0 0 6px 0; font-size:22px; font-weight:800; color:#f8fafc; letter-spacing:-0.5px;">' +
-      '        TỔ HỢP VĂN PHÒNG & NHÀ MÁY SẢN XUẤT NỘI THẤT PHÚ GIA' +
+      '        XƯỞNG SẢN XUẤT NỘI THẤT PHÚ GIA' +
       '      </h1>' +
       '      <div style="font-size:12px; color:#94a3b8; display:flex; gap:16px; flex-wrap:wrap;">' +
       '        <span>📍 <strong>' + LEGAL_INFO.tradingAddress + '</strong></span>' +
@@ -682,7 +684,7 @@
       '    </div>' +
       '    <div style="background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:16px;">' +
       '      <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">Độ Tin Cậy AI Face Recognition</div>' +
-      '      <div style="font-size:24px; font-weight:800; color:#22c55e;">' + avgConfidence + '%</div>' +
+      '      <div style="font-size:24px; font-weight:800; color:#22c55e;">' + (avgConfidence !== null ? (avgConfidence + '%') : '—') + '</div>' +
       '      <div style="font-size:11px; color:#94a3b8; margin-top:4px;">📷 Camera AI Cổng Chính Ngõ 49 Trương Quốc Dụng</div>' +
       '    </div>' +
       '    <div style="background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:16px;">' +
@@ -819,7 +821,7 @@
         '              <td style="padding:10px 6px; text-align:center; font-family:monospace; color:#38bdf8;">' + w.checkInTime + '</td>' +
         '              <td style="padding:10px 6px; text-align:center;">' +
         '                <span style="background:rgba(34,197,94,0.1); color:#22c55e; padding:2px 6px; border-radius:4px; font-weight:700; font-size:11px;">' +
-        '                  ' + w.confidence + '%' +
+        '                  ' + (w.confidence !== null && w.confidence !== undefined ? (w.confidence + '%') : '—') +
         '                </span>' +
         '              </td>' +
         '              <td style="padding:10px 6px; text-align:right;">' +

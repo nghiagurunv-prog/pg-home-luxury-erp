@@ -48,14 +48,14 @@
         // Danh xưng cấm "Tổ hợp" (Bố chốt 13/11/2026 - CẤM dùng danh xưng "Tổ hợp")
         {
             name: "Danh xưng cấm Tổ hợp",
-            regex: /Tổ\s*hợp\s*(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất)/gi,
+            regex: /Tổ\s*hợp\s*(?:(?:Văn\s*phòng\s*&|và)?\s*(?:Nhà\s*máy|sản\s*xuất|Nội\s*thất|xưởng)|Phú\s*Gia(?:\s*Home)?)/gi,
             replacement: LEGAL_STANDARD.FACTORY_FACILITY_TITLE
         },
         // Địa chỉ sai, địa chỉ cũ, địa chỉ bịa đặt
         {
             name: "Địa chỉ cũ Ngô Đức Kế",
             regex: /(?:Số\s*)?35\s*(?:đường\s*)?Ngô\s*Đức\s*Kế(?:[,\s\w\.\-]+Hà\s*Tĩnh)?/gi,
-            replacement: LEGAL_STANDARD.TRADE_ADDRESS
+            replacement: LEGAL_STANDARD.OFFICE_ADDRESS
         },
         {
             name: "Địa chỉ bịa đặt đường Hàm Nghi",

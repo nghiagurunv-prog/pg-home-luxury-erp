@@ -38,6 +38,9 @@ from typing import Dict, List, Any, Tuple, Optional
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+# Cờ minh bạch dữ liệu telemetry
+IS_SIMULATED_DATA = True  # Cờ minh bạch: Dữ liệu mô phỏng theo kịch bản vận hành xưởng Phú Gia
+
 # ======================================================================================
 # THÔNG TIN PHÁP LÝ & HỆ THỐNG CHUẨN DUY NHẤT (HIẾN PHÁP PHÚ GIA)
 # ======================================================================================
@@ -54,7 +57,7 @@ LEGAL_INFO = {
     "engine_codename": "R07-AI-FACE-OEE-ENGINE"
 }
 
-ROOT_DIR = r"F:\PG Home - Quản trị"
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 OUTPUT_TELEMETRY_FILE = os.path.join(DATA_DIR, "workshop_oee_telemetry.json")
 
@@ -892,8 +895,9 @@ def run_full_workshop_ai_oee_monitoring() -> Dict[str, Any]:
     # Tổng hợp toàn bộ Telemetry Report
     telemetry_payload = {
         "metadata": {
-            "title": "BÁO CÁO TELEMETRY GIÁM SÁT AI CHẤM CÔNG & OEE DÀN MÁY NHÀ MÁY PHÚ GIA",
+            "title": "BÁO CÁO TELEMETRY GIÁM SÁT AI CHẤM CÔNG & OEE DÀN MÁY XƯỞNG SẢN XUẤT NỘI THẤT PHÚ GIA",
             "legal_info": LEGAL_INFO,
+            "is_simulated_data": IS_SIMULATED_DATA,
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "audit_status": "VERIFIED_100_PERCENT_COMPLIANT",
             "zero_trust_signature": hashlib.sha256(f"PG_HOME_OEE_{time.time()}".encode()).hexdigest()

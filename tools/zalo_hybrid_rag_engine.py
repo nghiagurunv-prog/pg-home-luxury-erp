@@ -92,7 +92,8 @@ LEGAL_BRAND_INFO = {
     "registered_address": "Số 01, Ngõ 53, Đường Trương Quốc Dụng, Phường Thành Sen, Tỉnh Hà Tĩnh",
     "headquarters_and_factory": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
     "hotline": "0986.722.324",
-    "factory_designation": "Tổ hợp Văn phòng & Nhà máy Sản xuất Nội thất Phú Gia",
+    "factory_designation": "Xưởng sản xuất Nội thất Phú Gia",
+    "xuong_san_xuat": "Xưởng sản xuất Nội thất Phú Gia",
     "supplier_quoc_tam": "56 Ngô Đức Kế, P. Bắc Hà, TP. Hà Tĩnh (NCC Phụ kiện - Không phải trụ sở Phú Gia)"
 }
 
@@ -350,7 +351,7 @@ class DataIngestionPipeline:
                 f"Tên đơn vị: {LEGAL_BRAND_INFO['legal_entity']} (Thương hiệu: {LEGAL_BRAND_INFO['brand_name']}). "
                 f"Mã số ĐKKD/MST: {LEGAL_BRAND_INFO['business_code']}. Đại diện: {LEGAL_BRAND_INFO['representative']}. "
                 f"Địa chỉ ĐKKD: {LEGAL_BRAND_INFO['registered_address']}. "
-                f"Tổ hợp Văn phòng & Nhà máy Sản xuất: {LEGAL_BRAND_INFO['headquarters_and_factory']}. "
+                f"Xưởng sản xuất: {LEGAL_BRAND_INFO['headquarters_and_factory']}. Văn phòng: 35 Đồng Quế, P. Thành Sen, TP. Hà Tĩnh. "
                 f"Hotline: {LEGAL_BRAND_INFO['hotline']}. "
                 f"Lưu ý đối tác NCC Phụ kiện Quốc Tâm tại {LEGAL_BRAND_INFO['supplier_quoc_tam']}."
             ),
