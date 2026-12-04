@@ -1,329 +1,244 @@
 {
   "meta": {
-    "season": "MÙA GIẢI CHẠY TẾT — THÁNG 12/2026",
+    "season": "GAME XƯỞNG PHÚ GIA — THÁNG 12/2026",
     "brand": "NỘI THẤT PHÚ GIA • PG HOME LUXURY",
-    "subtitle": "ĐẤU TRƯỜNG THỢ PHÚ GIA — LÀM NHANH • LÀM CHUẨN • ĂN THƯỞNG NÓNG",
-    "updated_at": "04/12/2026 13:16",
-    "month_label": "Tháng 12/2026",
+    "subtitle": "THƯỞNG TUẦN (CHIỀU THỨ 7) • THƯỞNG THÁNG (NGÀY 10/01)",
+    "updated_at": "04/12/2026 14:21",
+    "current_week": 1,
     "draw_date_iso": "2027-01-10T17:00:00+07:00",
-    "draw_date_label": "17h00 ngày 10/01/2027 (Tại Xưởng SX)",
+    "draw_date_label": "17h00 Thứ Bảy ngày 10/01/2027",
     "live_url": "https://nghiagurunv-prog.github.io/pg-home-luxury-erp/web_app/dau_truong_tho.html",
     "hotline": "0986.722.324",
-    "workshop_address": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh",
-    "data_mode": "KHỞI ĐỘNG MÙA GIẢI T12 (ĐỒNG BỘ CÔNG THẬT ĐẾN 04/12)"
+    "workshop_address": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh"
   },
-  "treasure_chest": {
-    "current_score": 145,
-    "target_max": 700,
-    "unit_label": "điểm tiến độ xưởng",
-    "note": "Mỗi công trình nghiệm thu sạch 5/5 QC sẽ nạp đầy thanh Rương Kho Báu cho cả Xưởng!",
-    "milestones": [
+  "weekly_game": {
+    "week_number": 1,
+    "week_range": "Tuần 1 (01/12 – 06/12/2026)",
+    "payout_time": "17h30 Chiều Thứ 7 hàng tuần — Phát tiền tươi tại Xưởng!",
+    "weekly_pool_vnd": 600000,
+    "mission_status": "ĐANG CHẠY",
+    "mission_targets": [
+      "Hoàn thiện & bàn giao sạch Nhà Anh Huỳnh (Cẩm Nhượng) + Nhà Chị Hoa (TP. Hà Tĩnh) — 0 lỗi nặng",
+      "Xưởng lên đủ phôi & sẵn sàng xuất xe Nhà Bác Sỹ Duẫn đúng hẹn",
+      "Giữ Xưởng sạch gọn cuối ca, chấm công Zalo đủ ảnh 100%"
+    ],
+    "weekly_prizes": [
       {
-        "id": "bronze",
-        "name": "Rương Đồng",
-        "icon": "🥉",
-        "threshold": 400,
-        "pool_vnd": 2050000,
-        "perk": "Mở khóa Quỹ Thợ 2,05 triệu",
-        "unlocked": false
-      },
-      {
-        "id": "silver",
-        "name": "Rương Bạc",
-        "icon": "🥈",
-        "threshold": 500,
-        "pool_vnd": 4100000,
-        "perk": "Nhân đôi Quỹ Thợ lên 4,10 triệu",
-        "unlocked": false
-      },
-      {
-        "id": "gold",
-        "name": "Rương Vàng",
         "icon": "🥇",
-        "threshold": 600,
-        "pool_vnd": 5100000,
-        "perk": "Quỹ Thợ 5,10 triệu + Tiệc Xưởng cuối tháng!",
-        "unlocked": false
-      },
-      {
-        "id": "diamond",
-        "name": "Kim Cương",
-        "icon": "💎",
-        "threshold": 700,
-        "pool_vnd": 6500000,
-        "perk": "Vượt 600: cứ +100 điểm cộng thêm +1,40 triệu!",
-        "unlocked": false
-      }
-    ]
-  },
-  "active_bosses": [
-    {
-      "id": "BOSS-12-01",
-      "name": "Nhà Chị Hoa (TP. Hà Tĩnh)",
-      "stage": "INSTALLING",
-      "stage_label": "⚔️ ĐANG LẮP ĐẶT",
-      "tier_badge": "Gần Xưởng • Hạng Lớn",
-      "team_lead": "Hà Viết Hòa",
-      "team_members": [
-        "Hà Viết Hòa",
-        "Hoàng Phương",
-        "Lê Tuấn Anh"
-      ],
-      "norm_days": 22.0,
-      "used_days": 9.5,
-      "install_days_elapsed": 2,
-      "rank_s_max_days": 4,
-      "gate_shield": true,
-      "gate_note": "Đã qua Cổng Xuất Xưởng • 0 lỗi thiếu/sai",
-      "est_avg_day_vnd": 430000,
-      "rank_target": "S",
-      "bonus_share_pct": 60,
-      "hot_note": "Đang giữ nhịp Rank S (60%)! Xong gọn trong 4 ngày lắp liên tục + QC 5/5 → ăn nóng 50% trong 24h!"
-    },
-    {
-      "id": "BOSS-12-02",
-      "name": "Nhà Bác Sỹ Duẫn (TP. Hà Tĩnh)",
-      "stage": "FORGING",
-      "stage_label": "🔥 ĐANG RÈN TẠI XƯỞNG",
-      "tier_badge": "Công Trình Lớn • Có Thưởng Lò Rèn",
-      "team_lead": "Lương Thế Hào",
-      "team_members": [
-        "Lương Thế Hào",
-        "Ông Tý",
-        "Thạch Bùi Bá"
-      ],
-      "norm_days": 25.0,
-      "used_days": 0.0,
-      "install_days_elapsed": 0,
-      "rank_s_max_days": 4,
-      "gate_shield": true,
-      "gate_note": "Mục tiêu ra xe 0 lỗi → +200k nước uống + 1 Vé Lì Xì/người tổ SX",
-      "est_avg_day_vnd": 430000,
-      "rank_target": "S",
-      "bonus_share_pct": 60,
-      "hot_note": "Boss Đại cuối năm! Kiểm kỹ phụ kiện & cạnh dán trước khi lên xe để kích hoạt Khiên 0 Lỗi."
-    },
-    {
-      "id": "BOSS-12-03",
-      "name": "Nhà Chị Trang (TP. Hà Tĩnh)",
-      "stage": "FORGING",
-      "stage_label": "🔥 ĐANG RÈN TẠI XƯỞNG",
-      "tier_badge": "Cánh Acrylic NTD • Hạng Lớn",
-      "team_lead": "Trần Văn Anh",
-      "team_members": [
-        "Trần Văn Anh",
-        "Phan Công Hiên"
-      ],
-      "norm_days": 19.5,
-      "used_days": 0.0,
-      "install_days_elapsed": 0,
-      "rank_s_max_days": 4,
-      "gate_shield": true,
-      "gate_note": "Chờ cánh NTD về ráp đồng bộ — kiểm chuẩn kích thước tại Cổng Xuất Xưởng",
-      "est_avg_day_vnd": 420000,
-      "rank_target": "S",
-      "bonus_share_pct": 60,
-      "hot_note": "Cánh bóng gương NTD cần bọc lót cẩn thận chống xước để giữ trọn 5/5 QC."
-    },
-    {
-      "id": "BOSS-12-04",
-      "name": "Nhà Anh Huỳnh (Cẩm Nhượng)",
-      "stage": "INSTALLING",
-      "stage_label": "⚔️ HOÀN THIỆN ĐỢT 2",
-      "tier_badge": "Đường Xa • Hệ Số Ưu Tiên",
-      "team_lead": "Lương Thế Hào",
-      "team_members": [
-        "Lương Thế Hào",
-        "Trần Văn Anh"
-      ],
-      "norm_days": 11.5,
-      "used_days": 5.0,
-      "install_days_elapsed": 1,
-      "rank_s_max_days": 2,
-      "gate_shield": true,
-      "gate_note": "Đợt 2 gọn đẹp — mục tiêu chốt sạch 5/5 QC hôm nay/ngày mai",
-      "est_avg_day_vnd": 430000,
-      "rank_target": "S",
-      "bonus_share_pct": 60,
-      "hot_note": "Dư tới 6.5 công định mức! Bàn giao sạch trong 2 ngày = Nổ thưởng nóng đầu tiên của Tháng 12!"
-    }
-  ],
-  "forge_shop": {
-    "status_label": "ĐANG XANH MÁT — DƯỚI ĐỊNH MỨC",
-    "norm_pct": 7.0,
-    "current_heat_pct": 5.8,
-    "big_houses_zero_defect": 0,
-    "big_houses_target": 3,
-    "drink_bonus_per_house_vnd": 200000,
-    "total_hc_t12": 22.0,
-    "total_ot_t12": 56.0,
-    "note": "Toàn bộ tổ SX tại xưởng không bị chia lẻ theo nhà: cuối tháng tổng công SX thấp hơn định mức 7% → nhận ngay 50% phần tiết kiệm chia theo công thực tại xưởng!"
-  },
-  "leaderboard": [
-    {
-      "rank": 1,
-      "name": "Hà Viết Hòa",
-      "role": "Tổ Trưởng 1 • Kết Cấu",
-      "avatar": "🔥",
-      "hc_days": 3.0,
-      "ot_hours": 9.5,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 1300000,
-      "badge": "Đang Săn Boss Chị Hoa"
-    },
-    {
-      "rank": 2,
-      "name": "Lương Thế Hào",
-      "role": "Tổ Trưởng 2 • Lắp Đặt",
-      "avatar": "⚡",
-      "hc_days": 3.0,
-      "ot_hours": 9.0,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 1000000,
-      "badge": "Sắp Nổ Boss Anh Huỳnh"
-    },
-    {
-      "rank": 3,
-      "name": "Trần Văn Anh",
-      "role": "Tổ Trưởng 3 • Hoàn Thiện",
-      "avatar": "🛡️",
-      "hc_days": 3.0,
-      "ot_hours": 7.0,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 1000000,
-      "badge": "Tổ Trưởng Tân Binh T12"
-    },
-    {
-      "rank": 4,
-      "name": "Hoàng Phương",
-      "role": "Thợ Xưởng & Lắp Đặt",
-      "avatar": "🔨",
-      "hc_days": 3.0,
-      "ot_hours": 8.0,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 450000,
-      "badge": "Chăm Chỉ Tăng Ca Top 3"
-    },
-    {
-      "rank": 5,
-      "name": "Ông Tý",
-      "role": "Thợ Xưởng & Lắp Đặt",
-      "avatar": "⚙️",
-      "hc_days": 3.0,
-      "ot_hours": 7.0,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 420000,
-      "badge": "Trụ Cột Lò Rèn Xưởng"
-    },
-    {
-      "rank": 6,
-      "name": "Thạch Bùi Bá",
-      "role": "Thợ Xưởng & Lắp Đặt",
-      "avatar": "🪵",
-      "hc_days": 2.0,
-      "ot_hours": 6.5,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 350000,
-      "badge": "Giữ Vững Khiên 0 Lỗi"
-    },
-    {
-      "rank": 7,
-      "name": "Lê Tuấn Anh",
-      "role": "Thợ Phụ • Đóng Gói",
-      "avatar": "📦",
-      "hc_days": 2.0,
-      "ot_hours": 5.5,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 320000,
-      "badge": "Bọc Lót An Toàn 100%"
-    },
-    {
-      "rank": 8,
-      "name": "Phan Công Hiên",
-      "role": "Thợ Lắp Đặt",
-      "avatar": "🔧",
-      "hc_days": 3.0,
-      "ot_hours": 3.5,
-      "combo_streak": 0,
-      "combo_target": 3,
-      "tickets": 1,
-      "zero_defect_shield": true,
-      "est_bonus_vnd": 360000,
-      "badge": "Sẵn Sàng Bứt Tốc"
-    }
-  ],
-  "lucky_draw": {
-    "total_pool_vnd": 1500000,
-    "envelopes_count": 10,
-    "zero_blank": true,
-    "prizes": [
-      {
-        "name": "🧧 ĐỘC ĐẮC ĐỎ RỰC",
-        "amount_vnd": 500000,
-        "qty": 1
-      },
-      {
-        "name": "🧧 PHÁT TÀI PHÚ GIA",
+        "title": "Bàn Tay Vàng Tuần",
         "amount_vnd": 200000,
-        "qty": 2
+        "desc": "Thợ làm chuẩn, nhanh, 0 lỗi xuất sắc nhất tuần (Giám Đốc & QLX chọn)"
       },
       {
-        "name": "🧧 LỘC XUÂN ĐẦU NĂM",
-        "amount_vnd": 100000,
-        "qty": 6
+        "icon": "⚡",
+        "title": "Chiến Binh Chuyên Cần",
+        "amount_vnd": 150000,
+        "desc": "Đủ công 6/6, không đi muộn, tăng ca máu lửa nhất tuần (tự động từ Zalo)"
+      },
+      {
+        "icon": "🍻",
+        "title": "Quỹ Liên Hoan Cả Xưởng",
+        "amount_vnd": 250000,
+        "desc": "Nổ ngay khi cả xưởng đạt Mục Tiêu Tuần 0 lỗi nặng — uống nước/ăn nhẹ chiều Thứ 7!"
       }
     ],
-    "mvp_awards": [
+    "week_history": [
       {
-        "title": "⚔️ CHIẾN THẦN LẮP ĐẶT",
-        "prize_vnd": 300000,
-        "desc": "Đội trưởng / thợ lắp đặt có nhiều nhà Rank S & tiết kiệm công nhất tháng",
-        "leader_now": "Đang mở đua — Hòa vs Hào vs Văn Anh"
+        "week": 1,
+        "label": "Tuần 1 (01-06/12)",
+        "status": "ACTIVE",
+        "winner_gold": "Chốt 17h30 Thứ 7",
+        "winner_diligent": "Đang đua OT"
       },
       {
-        "title": "🔥 BÀN TAY VÀNG XƯỞNG SX",
-        "prize_vnd": 300000,
-        "desc": "Thợ xưởng chuẩn xác nhất, giữ Khiên 0 Lỗi trọn tháng 12",
-        "leader_now": "Đang mở đua — Toàn thể tổ Lò Rèn"
+        "week": 2,
+        "label": "Tuần 2 (07-13/12)",
+        "status": "LOCKED",
+        "winner_gold": "—",
+        "winner_diligent": "—"
+      },
+      {
+        "week": 3,
+        "label": "Tuần 3 (14-20/12)",
+        "status": "LOCKED",
+        "winner_gold": "—",
+        "winner_diligent": "—"
+      },
+      {
+        "week": 4,
+        "label": "Tuần 4 (21-31/12)",
+        "status": "LOCKED",
+        "winner_gold": "—",
+        "winner_diligent": "—"
       }
     ]
   },
-  "recent_feed": [
+  "monthly_game": {
+    "progress_pct": 25,
+    "status_label": "Tuần 1 — Đang khởi động chạy Tết!",
+    "update_note": "Cập nhật 1 lần duy nhất chiều Thứ 7 hàng tuần — không rườm rà!",
+    "chests": [
+      {
+        "icon": "🥉",
+        "name": "Mốc 1 (Đạt Chuẩn)",
+        "pool_vnd": 2050000,
+        "perk": "Mở Quỹ Thưởng Thợ 2,05 triệu",
+        "unlocked": false
+      },
+      {
+        "icon": "🥈",
+        "name": "Mốc 2 (Tăng Tốc)",
+        "pool_vnd": 4100000,
+        "perk": "Nhân ĐÔI Quỹ Thợ lên 4,10 triệu",
+        "unlocked": false
+      },
+      {
+        "icon": "🥇",
+        "name": "Mốc 3 (Vàng Tết)",
+        "pool_vnd": 5100000,
+        "perk": "Quỹ Thợ 5,10 triệu + Tiệc Xưởng!",
+        "unlocked": false
+      },
+      {
+        "icon": "💎",
+        "name": "Vượt Mốc Vàng",
+        "pool_vnd": 6500000,
+        "perk": "Càng vượt càng cộng +1,40tr/nấc (không trần!)",
+        "unlocked": false
+      }
+    ],
+    "lixi_pool_vnd": 1500000,
+    "lixi_rule": "Mỗi tuần giữ 0 lỗi = +1 ⭐ Sao Vàng. Cả 4 tuần đạt 4/4 ⭐: tặng thêm +200.000đ + ưu tiên bốc Lì Xì Đỏ ngày 10/01 (10 bao — 100% có quà)!",
+    "lixi_prizes": [
+      {
+        "name": "🧧 Độc Đắc Đỏ Rực",
+        "qty": 1,
+        "amount_vnd": 500000
+      },
+      {
+        "name": "🧧 Phát Tài Phú Gia",
+        "qty": 2,
+        "amount_vnd": 200000
+      },
+      {
+        "name": "🧧 Lộc Xuân Đầu Năm",
+        "qty": 6,
+        "amount_vnd": 100000
+      }
+    ]
+  },
+  "workers": [
     {
-      "time": "04/12 • 13:15",
-      "type": "LAUNCH",
-      "text": "KHAI MẠC ĐẤU TRƯỜNG THỢ PHÚ GIA T12/2026! Tặng mỗi anh em 1 Vé Lì Xì Khởi Động & bật Khiên 0 Lỗi!"
+      "name": "Hà Viết Hòa",
+      "role": "Tổ Trưởng 1",
+      "hc_days": 3.0,
+      "ot_hours": 9.5,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
     },
     {
-      "time": "04/12 • 12:00",
-      "type": "BOSS",
-      "text": "Nhà Anh Huỳnh (Cẩm Nhượng) đang dẫn đầu tốc độ (5.0/11.5 công) — sắp nổ Thưởng Nóng đầu tiên của tháng!"
+      "name": "Lương Thế Hào",
+      "role": "Tổ Trưởng 2",
+      "hc_days": 3.0,
+      "ot_hours": 9.0,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
     },
     {
-      "time": "03/12 • 22:30",
-      "type": "FORGE",
-      "text": "Tổ Xưởng tăng ca rực lửa đầu tháng: tổng 56 giờ OT được ghi nhận tự động trên hệ thống!"
+      "name": "Trần Văn Anh",
+      "role": "Tổ Trưởng 3",
+      "hc_days": 3.0,
+      "ot_hours": 7.0,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
+    },
+    {
+      "name": "Hoàng Phương",
+      "role": "Thợ Xưởng / Lắp",
+      "hc_days": 3.0,
+      "ot_hours": 8.0,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
+    },
+    {
+      "name": "Ông Tý",
+      "role": "Thợ Xưởng / Lắp",
+      "hc_days": 3.0,
+      "ot_hours": 7.0,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
+    },
+    {
+      "name": "Thạch Bùi Bá",
+      "role": "Thợ Xưởng / Lắp",
+      "hc_days": 2.0,
+      "ot_hours": 6.5,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
+    },
+    {
+      "name": "Lê Tuấn Anh",
+      "role": "Thợ Phụ / Đóng Gói",
+      "hc_days": 2.0,
+      "ot_hours": 5.5,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
+    },
+    {
+      "name": "Phan Công Hiên",
+      "role": "Thợ Lắp Đặt",
+      "hc_days": 3.0,
+      "ot_hours": 3.5,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "weekly_bonus_vnd": 0,
+      "clean_month": true
     }
   ]
 }
