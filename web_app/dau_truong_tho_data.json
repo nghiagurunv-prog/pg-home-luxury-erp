@@ -2,113 +2,77 @@
   "meta": {
     "season": "GAME XƯỞNG PHÚ GIA — THÁNG 12/2026",
     "brand": "NỘI THẤT PHÚ GIA • PG HOME LUXURY",
-    "subtitle": "THƯỞNG TUẦN (CHIỀU THỨ 7) • THƯỞNG THÁNG (NGÀY 10/01)",
-    "updated_at": "04/12/2026 14:21",
+    "referee_name": "⚖️ TRỌNG TÀI BOT PHÚ GIA AI (CÔNG TÂM 100%)",
+    "updated_at": "04/12/2026 14:51",
     "current_week": 1,
+    "week_range": "Tuần 1 (01/12 – 06/12/2026)",
     "draw_date_iso": "2027-01-10T17:00:00+07:00",
-    "draw_date_label": "17h00 Thứ Bảy ngày 10/01/2027",
     "live_url": "https://nghiagurunv-prog.github.io/pg-home-luxury-erp/web_app/dau_truong_tho.html",
     "hotline": "0986.722.324",
     "workshop_address": "Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh"
   },
-  "weekly_game": {
-    "week_number": 1,
-    "week_range": "Tuần 1 (01/12 – 06/12/2026)",
-    "payout_time": "17h30 Chiều Thứ 7 hàng tuần — Phát tiền tươi tại Xưởng!",
-    "weekly_pool_vnd": 600000,
-    "mission_status": "ĐANG CHẠY",
-    "mission_targets": [
-      "Hoàn thiện & bàn giao sạch Nhà Anh Huỳnh (Cẩm Nhượng) + Nhà Chị Hoa (TP. Hà Tĩnh) — 0 lỗi nặng",
-      "Xưởng lên đủ phôi & sẵn sàng xuất xe Nhà Bác Sỹ Duẫn đúng hẹn",
-      "Giữ Xưởng sạch gọn cuối ca, chấm công Zalo đủ ảnh 100%"
-    ],
-    "weekly_prizes": [
+  "scoring_rules": {
+    "pts_per_hc_day": 10,
+    "pts_per_ot_hour": 5,
+    "yellow_card_pts": -15,
+    "yellow_card_party_vnd": 50000,
+    "red_card_pts": -40,
+    "red_card_party_vnd": 200000
+  },
+  "party_fund": {
+    "title": "🍻 QUỸ ĂN NHẬU CHUNG (QUỸ ĐỒNG ĐỘI)",
+    "balance_vnd": 300000,
+    "weekly_unlock_vnd": 300000,
+    "monthly_gold_feast_vnd": 1500000,
+    "fine_redirect_total_vnd": 0,
+    "note": "Quỹ ăn nhậu chung cả xưởng! Mỗi tuần đạt ải 0 thẻ đỏ nặng → BOT bơm +300k nhậu chiều Thứ 7. Mọi tiền Thẻ Vàng/Đỏ (trừ từ thưởng) đều ĐỔ 100% VÀO QUỸ NHẬU NÀY!",
+    "ledger": [
       {
-        "icon": "🥇",
-        "title": "Bàn Tay Vàng Tuần",
-        "amount_vnd": 200000,
-        "desc": "Thợ làm chuẩn, nhanh, 0 lỗi xuất sắc nhất tuần (Giám Đốc & QLX chọn)"
-      },
-      {
-        "icon": "⚡",
-        "title": "Chiến Binh Chuyên Cần",
-        "amount_vnd": 150000,
-        "desc": "Đủ công 6/6, không đi muộn, tăng ca máu lửa nhất tuần (tự động từ Zalo)"
-      },
-      {
-        "icon": "🍻",
-        "title": "Quỹ Liên Hoan Cả Xưởng",
-        "amount_vnd": 250000,
-        "desc": "Nổ ngay khi cả xưởng đạt Mục Tiêu Tuần 0 lỗi nặng — uống nước/ăn nhẹ chiều Thứ 7!"
-      }
-    ],
-    "week_history": [
-      {
-        "week": 1,
-        "label": "Tuần 1 (01-06/12)",
-        "status": "ACTIVE",
-        "winner_gold": "Chốt 17h30 Thứ 7",
-        "winner_diligent": "Đang đua OT"
-      },
-      {
-        "week": 2,
-        "label": "Tuần 2 (07-13/12)",
-        "status": "LOCKED",
-        "winner_gold": "—",
-        "winner_diligent": "—"
-      },
-      {
-        "week": 3,
-        "label": "Tuần 3 (14-20/12)",
-        "status": "LOCKED",
-        "winner_gold": "—",
-        "winner_diligent": "—"
-      },
-      {
-        "week": 4,
-        "label": "Tuần 4 (21-31/12)",
-        "status": "LOCKED",
-        "winner_gold": "—",
-        "winner_diligent": "—"
+        "time": "04/12 14:45",
+        "amount_vnd": 300000,
+        "type": "SEED",
+        "note": "Giám Đốc khởi động bơm sẵn 300.000đ mồi nhậu khai mạc Tuần 1!"
       }
     ]
   },
-  "monthly_game": {
+  "personal_fund": {
+    "title": "💰 QUỸ THƯỞNG CÁ NHÂN RIÊNG (CẦM TIỀN VỀ NHÀ)",
+    "weekly_top1_vnd": 200000,
+    "weekly_top2_vnd": 100000,
+    "clean_4_stars_bonus_vnd": 200000,
+    "lixi_pool_vnd": 1500000,
     "progress_pct": 25,
     "status_label": "Tuần 1 — Đang khởi động chạy Tết!",
-    "update_note": "Cập nhật 1 lần duy nhất chiều Thứ 7 hàng tuần — không rườm rà!",
     "chests": [
       {
         "icon": "🥉",
         "name": "Mốc 1 (Đạt Chuẩn)",
         "pool_vnd": 2050000,
-        "perk": "Mở Quỹ Thưởng Thợ 2,05 triệu",
+        "perk": "Mở Quỹ Thợ 2,05 triệu",
         "unlocked": false
       },
       {
         "icon": "🥈",
         "name": "Mốc 2 (Tăng Tốc)",
         "pool_vnd": 4100000,
-        "perk": "Nhân ĐÔI Quỹ Thợ lên 4,10 triệu",
+        "perk": "Nhân ĐÔI lên 4,10 triệu",
         "unlocked": false
       },
       {
         "icon": "🥇",
         "name": "Mốc 3 (Vàng Tết)",
         "pool_vnd": 5100000,
-        "perk": "Quỹ Thợ 5,10 triệu + Tiệc Xưởng!",
+        "perk": "5,10 triệu + Đại Tiệc 1,5tr!",
         "unlocked": false
       },
       {
         "icon": "💎",
         "name": "Vượt Mốc Vàng",
         "pool_vnd": 6500000,
-        "perk": "Càng vượt càng cộng +1,40tr/nấc (không trần!)",
+        "perk": "+1,40tr / nấc (không trần!)",
         "unlocked": false
       }
     ],
-    "lixi_pool_vnd": 1500000,
-    "lixi_rule": "Mỗi tuần giữ 0 lỗi = +1 ⭐ Sao Vàng. Cả 4 tuần đạt 4/4 ⭐: tặng thêm +200.000đ + ưu tiên bốc Lì Xì Đỏ ngày 10/01 (10 bao — 100% có quà)!",
     "lixi_prizes": [
       {
         "name": "🧧 Độc Đắc Đỏ Rực",
@@ -127,118 +91,172 @@
       }
     ]
   },
+  "weekly_mission": {
+    "status": "ĐANG CHẠY",
+    "targets": [
+      "Bàn giao sạch Nhà Anh Huỳnh (Cẩm Nhượng) + Nhà Chị Hoa (TP. Hà Tĩnh) — 0 thẻ đỏ nặng",
+      "Xưởng lên đủ phôi & sẵn sàng xuất xe Nhà Bác Sỹ Duẫn đúng hẹn",
+      "Chấm công Zalo đủ ảnh 100% để BOT Trọng Tài cộng điểm tự động!"
+    ]
+  },
   "workers": [
     {
       "name": "Hà Viết Hòa",
       "role": "Tổ Trưởng 1",
       "hc_days": 3.0,
       "ot_hours": 9.5,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 78,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
     },
     {
       "name": "Lương Thế Hào",
       "role": "Tổ Trưởng 2",
       "hc_days": 3.0,
       "ot_hours": 9.0,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 75,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
-    },
-    {
-      "name": "Trần Văn Anh",
-      "role": "Tổ Trưởng 3",
-      "hc_days": 3.0,
-      "ot_hours": 7.0,
-      "stars": [
-        1,
-        0,
-        0,
-        0
-      ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
     },
     {
       "name": "Hoàng Phương",
       "role": "Thợ Xưởng / Lắp",
       "hc_days": 3.0,
       "ot_hours": 8.0,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 70,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
+    },
+    {
+      "name": "Trần Văn Anh",
+      "role": "Tổ Trưởng 3",
+      "hc_days": 3.0,
+      "ot_hours": 7.0,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 65,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "stars": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "personal_won_vnd": 0
     },
     {
       "name": "Ông Tý",
       "role": "Thợ Xưởng / Lắp",
       "hc_days": 3.0,
       "ot_hours": 7.0,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 65,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
     },
     {
       "name": "Thạch Bùi Bá",
       "role": "Thợ Xưởng / Lắp",
       "hc_days": 2.0,
       "ot_hours": 6.5,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 52,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
     },
     {
       "name": "Lê Tuấn Anh",
       "role": "Thợ Phụ / Đóng Gói",
       "hc_days": 2.0,
       "ot_hours": 5.5,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 48,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
     },
     {
       "name": "Phan Công Hiên",
       "role": "Thợ Lắp Đặt",
       "hc_days": 3.0,
       "ot_hours": 3.5,
+      "bonus_pts": 0,
+      "penalty_pts": 0,
+      "total_pts": 48,
+      "yellow_cards": 0,
+      "red_cards": 0,
       "stars": [
         1,
         0,
         0,
         0
       ],
-      "weekly_bonus_vnd": 0,
-      "clean_month": true
+      "personal_won_vnd": 0
+    }
+  ],
+  "referee_log": [
+    {
+      "time": "04/12 14:45",
+      "icon": "⚖️",
+      "action": "KHAI MẠC",
+      "text": "BOT PHÚ GIA AI chính thức nhận nhiệm vụ TRỌNG TÀI CÔNG TÂM T12/2026! Đã tự động chấm điểm HC (+10đ/công) & OT (+5đ/giờ) từ Zalo thật."
+    },
+    {
+      "time": "04/12 14:45",
+      "icon": "🍻",
+      "action": "QUỸ NHẬU",
+      "text": "Giám Đốc bơm nóng +300.000đ mở bát Quỹ Ăn Nhậu Tuần 1! Anh em giữ sạch 0 thẻ đỏ để đập nồi chiều Thứ 7!"
     }
   ]
 }

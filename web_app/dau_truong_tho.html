@@ -3,417 +3,347 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GAME THƯỞNG TUẦN — THƯỞNG THÁNG | XƯỞNG PHÚ GIA T12/2026</title>
-  <meta name="theme-color" content="#0b0f19" />
+  <title>⚖️ TRỌNG TÀI BOT PHÚ GIA — GAME THƯỞNG TUẦN &amp; THÁNG (2 QUỸ)</title>
+  <meta name="theme-color" content="#090d16" />
   <style>
     :root {
-      --bg: #0a0e18;
-      --card: #131a2b;
-      --card2: #192238;
+      --bg: #080c15;
+      --card: #121829;
+      --card2: #182136;
       --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.16);
       --red: #ef4444;
       --green: #10b981;
+      --blue: #38bdf8;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
-      background: radial-gradient(circle at top, #25131c 0%, #0b101d 45%, #070a12 100%);
+      background: radial-gradient(circle at top, #27131d 0%, #0b101d 45%, #070a12 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       min-height: 100vh;
     }
-    .shell {
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 12px 12px 86px;
-    }
+    .shell { max-width: 500px; margin: 0 auto; padding: 12px 12px 32px; }
 
-    /* HEADER */
+    /* HERO */
     .hdr {
-      background: linear-gradient(135deg, #2b1218 0%, #161d31 60%, #241a0a 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
-      border-radius: 18px;
-      padding: 14px 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, #2a1119 0%, #141c31 55%, #23190a 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      border-radius: 18px; padding: 14px 15px; margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
     }
-    .hdr-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .brand {
-      font-size: 11px; font-weight: 800; color: #fde68a; letter-spacing: 0.6px; text-transform: uppercase;
+    .hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ref-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 900; color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
     }
     .live-pill {
-      display: inline-flex; align-items: center; gap: 5px;
       font-size: 10.5px; font-weight: 800; color: #86efac;
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4);
       padding: 3px 8px; border-radius: 999px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-    .hdr h1 {
-      margin: 7px 0 4px; font-size: 21px; font-weight: 900; line-height: 1.2;
-      color: #fff;
-    }
+    .hdr h1 { margin: 8px 0 3px; font-size: 20px; font-weight: 900; line-height: 1.2; }
     .hdr h1 span { color: var(--gold); }
     .hdr p { margin: 0; font-size: 12px; color: #cbd5e1; }
 
-    /* 2 BIG MODE TABS */
-    .mode-switch {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 5px; border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 13px;
+    /* 2 FUNDS HIGHLIGHT */
+    .two-funds { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .fund-box {
+      border-radius: 15px; padding: 11px 11px; position: relative; overflow: hidden;
     }
-    .mode-btn {
-      border: none; border-radius: 10px; padding: 11px 8px;
-      font-size: 13.5px; font-weight: 900; cursor: pointer;
-      background: transparent; color: var(--muted);
-      transition: all 0.2s;
+    .fund-party {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.22), rgba(239, 68, 68, 0.16));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
     }
-    .mode-btn.active {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    .fund-personal {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.14));
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
     }
+    .f-lbl { font-size: 10.5px; font-weight: 900; text-transform: uppercase; color: #fde68a; }
+    .fund-personal .f-lbl { color: #86efac; }
+    .f-val { font-size: 20px; font-weight: 900; color: #fff; margin: 3px 0; }
+    .f-sub { font-size: 10.5px; color: #e2e8f0; line-height: 1.3; }
 
+    /* TABS */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+      background: rgba(255,255,255,0.05); padding: 5px; border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px;
+    }
+    .tbtn {
+      border: none; border-radius: 9px; padding: 10px 6px;
+      font-size: 13px; font-weight: 900; cursor: pointer;
+      background: transparent; color: var(--muted);
+    }
+    .tbtn.active {
+      background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
+      box-shadow: 0 4px 12px rgba(245,158,11,0.35);
+    }
     .pane { display: none; }
     .pane.active { display: block; }
 
     /* CARDS */
     .card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 15px; padding: 13px; margin-bottom: 11px;
     }
-    .card-gold { border-color: rgba(251, 191, 36, 0.38); }
-    .card-red { border-color: rgba(239, 68, 68, 0.38); }
-
-    .sec-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
-    }
-    .sec-title { font-size: 14px; font-weight: 900; text-transform: uppercase; color: #fff; }
-    .tag {
-      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.38);
-    }
-    .tag-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
-
-    /* MISSION LIST */
-    .mission-item {
-      display: flex; gap: 8px; align-items: flex-start;
-      padding: 8px 10px; border-radius: 11px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      margin-bottom: 7px; font-size: 12.5px; line-height: 1.4;
+    .card-gold { border-color: rgba(251,191,36,0.38); }
+    .card-green { border-color: rgba(16,185,129,0.38); }
+    .card-red { border-color: rgba(239,68,68,0.38); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .sec-t { font-size: 13.5px; font-weight: 900; text-transform: uppercase; color: #fff; }
+    .badge {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: rgba(251,191,36,0.15); color: #fde68a; border: 1px solid rgba(251,191,36,0.38);
     }
 
-    /* WEEKLY PRIZES */
-    .prize-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 11px; border-radius: 12px;
-      background: var(--card2); border: 1px solid rgba(255, 255, 255, 0.08);
+    /* LEADERBOARD */
+    .lb-row {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 10px; border-radius: 12px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07);
       margin-bottom: 7px;
     }
-    .prize-left { flex: 1; }
-    .prize-t { font-size: 13.5px; font-weight: 900; color: #fff; }
-    .prize-d { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-    .prize-v { font-size: 15px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+    .lb-row.r1 { background: linear-gradient(135deg, rgba(251,191,36,0.22), rgba(251,191,36,0.05)); border-color: rgba(251,191,36,0.6); }
+    .lb-row.r2 { background: linear-gradient(135deg, rgba(203,213,225,0.15), rgba(148,163,184,0.04)); border-color: rgba(203,213,225,0.4); }
+    .lb-row.r3 { background: linear-gradient(135deg, rgba(217,119,6,0.16), rgba(180,83,9,0.04)); border-color: rgba(217,119,6,0.42); }
+    .rk { width: 30px; text-align: center; font-size: 16px; font-weight: 900; flex-shrink: 0; }
+    .lb-mid { flex: 1; min-width: 0; }
+    .lb-nm { font-size: 13.5px; font-weight: 900; color: #fff; }
+    .lb-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .stars { display: inline-flex; gap: 2px; margin-top: 4px; }
+    .st { font-size: 11px; padding: 1px 4px; border-radius: 5px; background: rgba(255,255,255,0.06); }
+    .st.on { background: rgba(251,191,36,0.22); }
+    .lb-pts { text-align: right; flex-shrink: 0; }
+    .pts-big { font-size: 17px; font-weight: 900; color: var(--gold); }
+    .pts-lbl { font-size: 9.5px; color: #7dd3fc; font-weight: 700; }
 
-    /* STAR MATRIX TABLE */
-    .star-table {
-      width: 100%; border-collapse: collapse; font-size: 12px;
+    /* ITEMS */
+    .m-item {
+      background: rgba(16,185,129,0.11); border: 1px solid rgba(16,185,129,0.28);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-bottom: 6px; line-height: 1.4;
     }
-    .star-table th {
-      text-align: left; padding: 7px 6px; font-size: 10.5px;
-      color: #fde68a; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      text-transform: uppercase;
+    .log-it {
+      display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px; line-height: 1.4;
     }
-    .star-table td {
-      padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      vertical-align: middle;
-    }
-    .star-table tr:last-child td { border-bottom: none; }
-    .w-name { font-weight: 900; font-size: 13px; color: #fff; }
-    .w-role { font-size: 10px; color: var(--muted); }
-    .star-cells { display: flex; gap: 3px; }
-    .st {
-      width: 22px; height: 22px; border-radius: 6px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12px; background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .st.on { background: rgba(251, 191, 36, 0.22); border-color: #fbbf24; }
-    .st.lost { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; }
-    .ot-pill {
-      font-size: 11px; font-weight: 800; color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12); padding: 3px 6px; border-radius: 7px;
-      white-space: nowrap;
-    }
+    .log-it:last-child { border-bottom: none; }
+    .log-t { font-size: 10px; font-weight: 800; color: var(--gold); white-space: nowrap; padding-top: 2px; }
 
-    /* MONTHLY CHEST */
-    .bar-track {
-      height: 18px; border-radius: 999px; background: #070a12;
-      border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; margin: 8px 0 12px;
-    }
-    .bar-fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, #f59e0b, #ef4444, #fde047);
-      transition: width 0.5s ease;
-    }
-    .chest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .chest-box {
-      background: var(--card2); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px; padding: 10px;
-    }
-    .chest-box.open { background: rgba(16, 185, 129, 0.18); border-color: #10b981; }
-    .chest-nm { font-size: 11.5px; font-weight: 800; color: #e2e8f0; }
-    .chest-mn { font-size: 16px; font-weight: 900; color: var(--gold); margin: 3px 0; }
-    .chest-pk { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+    .bar-bg { height: 16px; border-radius: 999px; background: #070a12; border: 1px solid rgba(255,255,255,0.14); overflow: hidden; margin: 7px 0 11px; }
+    .bar-fg { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #ef4444, #fde047); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .ch-box { background: var(--card2); border: 1px solid rgba(255,255,255,0.1); border-radius: 11px; padding: 9px; }
+    .ch-n { font-size: 11.5px; font-weight: 800; }
+    .ch-v { font-size: 15.5px; font-weight: 900; color: var(--gold); margin: 2px 0; }
+    .ch-p { font-size: 10.5px; color: var(--muted); }
 
-    /* COUNTDOWN */
-    .cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 10px; }
-    .cd-box {
-      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 10px; padding: 7px 4px; text-align: center;
+    .pz-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; font-size: 12.5px;
     }
-    .cd-n { font-size: 18px; font-weight: 900; color: #fecaca; }
-    .cd-l { font-size: 9.5px; color: #fca5a5; text-transform: uppercase; }
-
-    /* RULES */
     .safe-box {
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45; color: #d1fae5;
+      background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 12px; padding: 10px 11px; font-size: 12px; color: #d1fae5; line-height: 1.45;
     }
-    .err-box {
-      background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45; color: #fecaca;
-      margin-bottom: 9px;
+    .bot-hint {
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.38);
+      border-radius: 11px; padding: 9px 11px; font-size: 11.5px; color: #bae6fd; line-height: 1.45;
     }
-
-    .ftr {
-      text-align: center; font-size: 10.5px; color: #64748b; margin-top: 10px; line-height: 1.5;
-    }
+    .ftr { text-align: center; font-size: 10.5px; color: #64748b; margin-top: 12px; line-height: 1.5; }
   </style>
 </head>
 <body>
   <div class="shell">
-    <!-- HEADER -->
     <header class="hdr">
       <div class="hdr-top">
-        <div class="brand">PG HOME LUXURY • XƯỞNG PHÚ GIA</div>
-        <div class="live-pill"><span class="dot"></span><span id="liveTime">Cập nhật...</span></div>
+        <span class="ref-pill">⚖️ TRỌNG TÀI BOT PHÚ GIA AI</span>
+        <span class="live-pill" id="updTime">LIVE</span>
       </div>
       <h1>🏆 GAME <span>THƯỞNG TUẦN — THƯỞNG THÁNG</span></h1>
-      <p>Đơn giản • Rõ ràng • Chốt thưởng tiền tươi chiều Thứ 7 &amp; Bốc Lì Xì ngày 10/01</p>
+      <p>BOT chấm điểm tự động từ Zalo — Công tâm 100% — Chia rõ 2 Quỹ!</p>
     </header>
 
-    <!-- 2 TABS ONLY -->
-    <div class="mode-switch">
-      <button class="mode-btn active" id="btnWeek" onclick="setMode('week')">⚡ THƯỞNG TUẦN (Thứ 7)</button>
-      <button class="mode-btn" id="btnMonth" onclick="setMode('month')">🏆 THƯỞNG THÁNG (10/01)</button>
+    <!-- 2 QUỸ ĐỘC LẬP -->
+    <section class="two-funds">
+      <div class="fund-box fund-party">
+        <div class="f-lbl">🍻 Quỹ 1: Ăn Nhậu Chung</div>
+        <div class="f-val" id="partyBal">300.000đ</div>
+        <div class="f-sub">+300k/tuần đạt ải + 1,5tr tiệc tháng + <b>100% tiền Thẻ Vàng/Đỏ đổ vào!</b></div>
+      </div>
+      <div class="fund-box fund-personal">
+        <div class="f-lbl">💰 Quỹ 2: Thưởng Cá Nhân</div>
+        <div class="f-val" id="persTop">Top 1: 200k</div>
+        <div class="f-sub">Top 2: +100k Thứ 7 • Rương Tháng tới <b>5,1tr+</b> • Lì Xì <b>1,5tr</b>!</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tbtn active" id="tabBtn1" onclick="goTab(1)">⚖️ BXH &amp; TUẦN (Thứ 7)</button>
+      <button class="tbtn" id="tabBtn2" onclick="goTab(2)">🍻 2 QUỸ &amp; THÁNG (10/01)</button>
     </div>
 
-    <!-- PANE 1: THƯỞNG TUẦN -->
-    <main id="pane-week" class="pane active">
+    <!-- TAB 1: TRỌNG TÀI BOT & TUẦN -->
+    <main id="pane1" class="pane active">
       <section class="card card-gold">
         <div class="sec-head">
-          <div class="sec-title" id="wkTitle">🎯 Mục Tiêu Tuần 1</div>
-          <span class="tag tag-green" id="wkStatus">ĐANG CHẠY</span>
+          <div class="sec-t">👑 Bảng Xếp Hạng Trọng Tài BOT</div>
+          <span class="badge">HC +10đ • OT +5đ/h</span>
+        </div>
+        <div id="lbList"></div>
+        <div class="bot-hint" style="margin-top:8px;">
+          🤖 <b>BOT LÀ TRỌNG TÀI CÔNG TÂM:</b> Điểm được tính tự động 100% từ chấm công Zalo thật! Anh em nhắn <b>/bxh</b> hoặc <b>/quynhau</b> cho <b>Bot PHÚ GIA AI</b> để kiểm tra bất cứ lúc nào!
+        </div>
+      </section>
+
+      <section class="card card-green">
+        <div class="sec-head">
+          <div class="sec-t" id="wkTitle">🎯 Mục Tiêu Tuần 1</div>
+          <span class="badge" style="color:#86efac;border-color:#10b981;">Chốt 17h30 Thứ 7</span>
         </div>
         <div id="missionList"></div>
-        <div style="font-size:11.5px;color:#fde68a;font-weight:700;margin-top:6px;">
-          ⏰ <span id="wkPayout">17h30 Chiều Thứ 7 — Phát tiền tươi tại Xưởng!</span>
-        </div>
       </section>
 
       <section class="card">
         <div class="sec-head">
-          <div class="sec-title">💰 Quỹ Giải Tuần (600.000đ/Tuần)</div>
-          <span class="tag">4 Tuần = 2,4 Triệu</span>
+          <div class="sec-t">📣 Nhật Ký Còi Trọng Tài BOT</div>
+          <span class="badge">Công Khai 100%</span>
         </div>
-        <div id="weeklyPrizes"></div>
-      </section>
-
-      <section class="card card-gold">
-        <div class="sec-head">
-          <div class="sec-title">⭐ Bảng Tích Sao 4 Tuần &amp; Công T12</div>
-          <span class="tag">4/4 ⭐ = +200k</span>
-        </div>
-        <table class="star-table">
-          <thead>
-            <tr>
-              <th>Anh Em Thợ</th>
-              <th>Sao T1–T4</th>
-              <th style="text-align:right;">Công T12</th>
-            </tr>
-          </thead>
-          <tbody id="workerRows"></tbody>
-        </table>
+        <div id="refLogs"></div>
       </section>
     </main>
 
-    <!-- PANE 2: THƯỞNG THÁNG -->
-    <section id="pane-month" class="pane">
+    <!-- TAB 2: CHI TIẾT 2 QUỸ & THÁNG -->
+    <section id="pane2" class="pane">
       <section class="card card-gold">
         <div class="sec-head">
-          <div class="sec-title">💰 Rương Thưởng Tháng 12</div>
-          <span class="tag" id="monthPctTag">25% chặng đường</span>
+          <div class="sec-t">🍻 Sổ Quỹ Ăn Nhậu Chung (Team)</div>
+          <span class="badge" id="partyBalBadge">300.000đ</span>
         </div>
-        <div style="font-size:12px;color:#cbd5e1;" id="monthStatusTxt"></div>
-        <div class="bar-track"><div class="bar-fill" id="monthBar" style="width:25%;"></div></div>
-        <div class="chest-grid" id="chestGrid"></div>
+        <div style="font-size:12px;color:#fde68a;margin-bottom:8px;line-height:1.45;" id="partyNote"></div>
+        <div id="partyLedger"></div>
+      </section>
+
+      <section class="card card-green">
+        <div class="sec-head">
+          <div class="sec-t">💰 Quỹ Cá Nhân — Rương Tháng 12</div>
+          <span class="badge" id="monthPct">25%</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fg" id="monthBar" style="width:25%;"></div></div>
+        <div class="grid-2" id="chestGrid"></div>
       </section>
 
       <section class="card card-red">
         <div class="sec-head">
-          <div class="sec-title">🧧 Bốc Lì Xì Đỏ Ngày 10/01 (1,5 Triệu)</div>
-          <span class="tag" style="background:rgba(239,68,68,0.2);color:#fecaca;border-color:#ef4444;">100% Trúng</span>
-        </div>
-        <div class="cd-row">
-          <div class="cd-box"><div class="cd-n" id="cdD">--</div><div class="cd-l">Ngày</div></div>
-          <div class="cd-box"><div class="cd-n" id="cdH">--</div><div class="cd-l">Giờ</div></div>
-          <div class="cd-box"><div class="cd-n" id="cdM">--</div><div class="cd-l">Phút</div></div>
-          <div class="cd-box"><div class="cd-n" id="cdS">--</div><div class="cd-l">Giây</div></div>
+          <div class="sec-t">🧧 Lì Xì Đỏ Cá Nhân Ngày 10/01 (1,5Tr)</div>
+          <span class="badge" style="color:#fecaca;border-color:#ef4444;">Top Điểm Bốc Trước</span>
         </div>
         <div id="lixiList"></div>
-        <div style="font-size:12px;color:#fde68a;margin-top:8px;line-height:1.45;" id="lixiRule"></div>
+        <div style="font-size:11.5px;color:#fde68a;margin-top:7px;">
+          ⭐ Giữ sạch <b>4/4 ⭐ Sao Vàng (0 Thẻ Đỏ trọn tháng)</b>: Tặng thêm <b>+200.000đ/người</b>!
+        </div>
       </section>
 
       <section class="card">
         <div class="sec-head">
-          <div class="sec-title">📜 Quy Tắc Giữ Sao &amp; Trừ Lỗi</div>
-          <span class="tag tag-green">Công Bằng 100%</span>
+          <div class="sec-t">🟨🟥 Luật Thẻ Trọng Tài BOT</div>
+          <span class="badge">100% Vào Quỹ Nhậu</span>
         </div>
-        <div class="err-box">
-          • <b>Lỗi nhẹ Cấp 1:</b> Nhắc nhở lần đầu; từ lần 2 trừ <b>-100.000đ</b>.<br />
-          • <b>Lỗi phải đi sửa lại Cấp 2:</b> Trừ <b>-200.000đ</b> &amp; mất ⭐ Sao tuần đó.<br />
-          • <b>Lỗi nặng làm lại Cấp 3:</b> Trừ <b>-400.000đ</b> &amp; khóa thưởng tuần đó.<br />
-          • <b>Kiểm đủ hàng trước khi lên xe:</b> Lỗi xưởng thì xưởng chịu, lỗi lắp thì đội lắp chịu!
+        <div style="font-size:12px;color:#fecaca;line-height:1.5;margin-bottom:9px;">
+          • <b>🟨 Thẻ Vàng (Lỗi nhẹ Cấp 1 / đi muộn / không dọn xưởng):</b> BOT trừ <b>-15đ</b> + đổ <b>50k</b> (lần 2: 100k) vào <b>🍻 Quỹ Ăn Nhậu</b>.<br/>
+          • <b>🟥 Thẻ Đỏ (Lỗi Cấp 2–3 phải sửa/làm lại):</b> BOT trừ <b>-40đ</b> + mất ⭐ tuần đó + đổ <b>200k–400k</b> vào <b>🍻 Quỹ Ăn Nhậu</b>.
         </div>
         <div class="safe-box">
-          🛡️ <b>CAM KẾT CỦA GIÁM ĐỐC:</b> Mọi khoản trừ lỗi <b>CHỈ TRỪ VÀO TIỀN THƯỞNG</b> — tuyệt đối <b>KHÔNG BAO GIỜ TRỪ LƯƠNG NGÀY CƠ BẢN!</b>
+          🛡️ <b>CAM KẾT CỦA GIÁM ĐỐC:</b> Tiền Thẻ Vàng/Đỏ <b>100% ĐỔ VÀO QUỸ ĂN NHẬU CỦA ANH EM</b> (Giám Đốc 0đ thu về) và <b>CHỈ TRỪ VÀO TIỀN THƯỞNG, TUYỆT ĐỐI KHÔNG TRỪ LƯƠNG NGÀY CƠ BẢN!</b>
         </div>
       </section>
     </section>
 
     <div class="ftr">
-      <b>CÔNG TY CP PHÚ GIA VIỆT NAM • PG HOME LUXURY</b><br />
+      <b>CÔNG TY CP PHÚ GIA VIỆT NAM • PG HOME LUXURY</b><br/>
       Xưởng SX: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • Hotline: 0986.722.324
     </div>
   </div>
 
   <script>
-    var gameData = null;
-    var cdInterval = null;
-
     function esc(s) {
-      return String(s == null ? "" : s)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
-
-    function fmtVnd(n) {
+    function fmt(n) {
       return Math.round(Number(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
     }
-
-    function setMode(m) {
-      document.getElementById("pane-week").classList.toggle("active", m === "week");
-      document.getElementById("pane-month").classList.toggle("active", m === "month");
-      document.getElementById("btnWeek").classList.toggle("active", m === "week");
-      document.getElementById("btnMonth").classList.toggle("active", m === "month");
+    function goTab(n) {
+      document.getElementById("pane1").classList.toggle("active", n === 1);
+      document.getElementById("pane2").classList.toggle("active", n === 2);
+      document.getElementById("tabBtn1").classList.toggle("active", n === 1);
+      document.getElementById("tabBtn2").classList.toggle("active", n === 2);
     }
-
     function render(d) {
-      var meta = d.meta || {};
-      var wg = d.weekly_game || {};
-      var mg = d.monthly_game || {};
-      var workers = d.workers || [];
+      var m = d.meta || {}, pf = d.party_fund || {}, pers = d.personal_fund || {}, wm = d.weekly_mission || {};
+      document.getElementById("updTime").textContent = m.updated_at || "LIVE";
+      document.getElementById("partyBal").textContent = fmt(pf.balance_vnd || 0);
+      document.getElementById("partyBalBadge").textContent = fmt(pf.balance_vnd || 0);
+      document.getElementById("persTop").textContent = "Top 1: " + Math.round((pers.weekly_top1_vnd || 200000)/1000) + "k";
+      document.getElementById("wkTitle").textContent = "🎯 " + (m.week_range || "Tuần 1");
 
-      document.getElementById("liveTime").textContent = meta.updated_at || "";
-      document.getElementById("wkTitle").textContent = "🎯 " + (wg.week_range || "Mục Tiêu Tuần");
-      document.getElementById("wkStatus").textContent = wg.mission_status || "ĐANG CHẠY";
-      document.getElementById("wkPayout").textContent = wg.payout_time || "";
-
-      document.getElementById("missionList").innerHTML = (wg.mission_targets || []).map(function (t) {
-        return '<div class="mission-item"><span>✅</span><span>' + esc(t) + '</span></div>';
-      }).join("");
-
-      document.getElementById("weeklyPrizes").innerHTML = (wg.weekly_prizes || []).map(function (p) {
-        return (
-          '<div class="prize-row">' +
-            '<div class="prize-left">' +
-              '<div class="prize-t">' + esc(p.icon + " " + p.title) + '</div>' +
-              '<div class="prize-d">' + esc(p.desc) + '</div>' +
-            '</div>' +
-            '<div class="prize-v">' + fmtVnd(p.amount_vnd) + '</div>' +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("workerRows").innerHTML = workers.map(function (w) {
+      var medals = ["🥇", "🥈", "🥉"];
+      document.getElementById("lbList").innerHTML = (d.workers || []).map(function (w, i) {
+        var r = i + 1, cls = r <= 3 ? ("r" + r) : "";
         var stars = (w.stars || [0,0,0,0]).map(function (v) {
-          if (v === 1) return '<span class="st on">⭐</span>';
-          if (v === -1) return '<span class="st lost">✖</span>';
-          return '<span class="st">·</span>';
+          return v === 1 ? '<span class="st on">⭐</span>' : (v === -1 ? '<span class="st">🟥</span>' : '<span class="st">·</span>');
         }).join("");
+        var cards = (w.yellow_cards ? (' 🟨×' + w.yellow_cards) : '') + (w.red_cards ? (' 🟥×' + w.red_cards) : '');
+        var tagWin = r === 1 ? ' • Đang giữ Top 1 (+200k)' : (r === 2 ? ' • Đang giữ Top 2 (+100k)' : '');
         return (
-          '<tr>' +
-            '<td><div class="w-name">' + esc(w.name) + '</div><div class="w-role">' + esc(w.role) + '</div></td>' +
-            '<td><div class="star-cells">' + stars + '</div></td>' +
-            '<td style="text-align:right;"><span class="ot-pill">' + Number(w.hc_days || 0).toFixed(1) + 'c + ' + Number(w.ot_hours || 0).toFixed(1) + 'h</span></td>' +
-          '</tr>'
+          '<div class="lb-row ' + cls + '">' +
+            '<div class="rk">' + (r <= 3 ? medals[r-1] : ('#' + r)) + '</div>' +
+            '<div class="lb-mid">' +
+              '<div class="lb-nm">' + esc(w.name) + cards + '</div>' +
+              '<div class="lb-sub">' + esc(w.role) + ' • ' + Number(w.hc_days||0).toFixed(1) + 'c + ' + Number(w.ot_hours||0).toFixed(1) + 'h OT' + tagWin + '</div>' +
+              '<div class="stars">' + stars + '</div>' +
+            '</div>' +
+            '<div class="lb-pts">' +
+              '<div class="pts-big">' + (w.total_pts || 0) + 'đ</div>' +
+              '<div class="pts-lbl">Điểm BOT</div>' +
+            '</div>' +
+          '</div>'
         );
       }).join("");
 
-      var pct = Math.min(100, Math.max(5, Number(mg.progress_pct || 0)));
-      document.getElementById("monthPctTag").textContent = pct + "% tiến độ";
-      document.getElementById("monthStatusTxt").textContent = (mg.status_label || "") + " • " + (mg.update_note || "");
+      document.getElementById("missionList").innerHTML = (wm.targets || []).map(function (t) {
+        return '<div class="m-item">✅ ' + esc(t) + '</div>';
+      }).join("");
+
+      document.getElementById("refLogs").innerHTML = (d.referee_log || []).map(function (l) {
+        return '<div class="log-it"><div class="log-t">' + esc(l.time) + '</div><div>' + esc(l.icon + ' ' + l.text) + '</div></div>';
+      }).join("");
+
+      document.getElementById("partyNote").textContent = pf.note || "";
+      document.getElementById("partyLedger").innerHTML = (pf.ledger || []).map(function (it) {
+        var sg = Number(it.amount_vnd || 0) >= 0 ? "+" : "";
+        return '<div class="log-it"><div class="log-t">' + esc(it.time) + '</div><div><b>' + sg + fmt(it.amount_vnd) + '</b> — ' + esc(it.note) + '</div></div>';
+      }).join("");
+
+      var pct = Math.min(100, Math.max(5, Number(pers.progress_pct || 25)));
+      document.getElementById("monthPct").textContent = pct + "% tiến độ";
       document.getElementById("monthBar").style.width = pct + "%";
-
-      document.getElementById("chestGrid").innerHTML = (mg.chests || []).map(function (c) {
-        return (
-          '<div class="chest-box ' + (c.unlocked ? 'open' : '') + '">' +
-            '<div class="chest-nm">' + esc(c.icon + " " + c.name) + '</div>' +
-            '<div class="chest-mn">' + fmtVnd(c.pool_vnd) + '</div>' +
-            '<div class="chest-pk">' + esc(c.perk) + '</div>' +
-          '</div>'
-        );
+      document.getElementById("chestGrid").innerHTML = (pers.chests || []).map(function (c) {
+        return '<div class="ch-box"><div class="ch-n">' + esc(c.icon + " " + c.name) + '</div><div class="ch-v">' + fmt(c.pool_vnd) + '</div><div class="ch-p">' + esc(c.perk) + '</div></div>';
       }).join("");
 
-      document.getElementById("lixiList").innerHTML = (mg.lixi_prizes || []).map(function (p) {
-        return (
-          '<div class="prize-row" style="margin-bottom:6px;padding:8px 10px;">' +
-            '<div class="prize-t" style="font-size:13px;">' + esc(p.name) + ' <span style="color:#fca5a5;">(x' + p.qty + ' bao)</span></div>' +
-            '<div class="prize-v" style="font-size:14px;">' + fmtVnd(p.amount_vnd) + '</div>' +
-          '</div>'
-        );
+      document.getElementById("lixiList").innerHTML = (pers.lixi_prizes || []).map(function (p) {
+        return '<div class="pz-row"><span><b>' + esc(p.name) + '</b> <span style="color:#fca5a5;">(x' + p.qty + ' bao)</span></span><b style="color:#fbbf24;">' + fmt(p.amount_vnd) + '</b></div>';
       }).join("");
-      document.getElementById("lixiRule").textContent = "⭐ " + (mg.lixi_rule || "");
-
-      if (cdInterval) clearInterval(cdInterval);
-      var target = new Date(meta.draw_date_iso || "2027-01-10T17:00:00+07:00").getTime();
-      function tick() {
-        var diff = Math.max(0, target - Date.now());
-        document.getElementById("cdD").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-        document.getElementById("cdH").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-        document.getElementById("cdM").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-        document.getElementById("cdS").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      }
-      tick();
-      cdInterval = setInterval(tick, 1000);
     }
-
     fetch("./dau_truong_tho_data.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (d) { gameData = d; render(d); })
-      .catch(function () { document.getElementById("liveTime").textContent = "Đang thử kết nối lại"; });
+      .then(render)
+      .catch(function () { document.getElementById("updTime").textContent = "Đang tải lại"; });
   </script>
 </body>
 </html>

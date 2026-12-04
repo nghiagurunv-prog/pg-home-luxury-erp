@@ -2,152 +2,135 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>POSTER A4 — GAME THƯỞNG TUẦN &amp; THƯỞNG THÁNG XƯỞNG PHÚ GIA T12/2026</title>
+  <title>POSTER A4 — TRỌNG TÀI BOT PHÚ GIA | GAME 2 QUỸ (ĂN NHẬU &amp; CÁ NHÂN)</title>
   <style>
     @page { size: A4 portrait; margin: 0; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     html, body { margin: 0; padding: 0; background: #1e2430; font-family: "Segoe UI", Arial, sans-serif; color: #111827; }
     .page {
       width: 210mm; height: 297mm; margin: 0 auto; background: #fff;
-      padding: 8.5mm 9.5mm 7mm; border: 1.5mm solid #b45309;
+      padding: 8mm 9mm 7mm; border: 1.5mm solid #b45309;
       display: flex; flex-direction: column; overflow: hidden;
     }
     .hdr {
       background: linear-gradient(135deg, #0f172a 0%, #450a0a 55%, #78350f 100%);
-      color: #fff; border-radius: 10px; padding: 10px 14px;
-      border: 2px solid #f59e0b; display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 8px;
+      color: #fff; border-radius: 10px; padding: 9px 13px; border: 2px solid #f59e0b;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;
     }
-    .h-brand { font-size: 9.5px; font-weight: 800; color: #fde68a; letter-spacing: 0.8px; text-transform: uppercase; }
-    .h-title { font-size: 21px; font-weight: 900; margin: 2px 0 3px; line-height: 1.15; }
-    .h-title span { color: #fbbf24; }
-    .h-sub { font-size: 10.5px; color: #fecaca; font-weight: 700; }
-    .qr {
-      background: #fff; border: 2px solid #fbbf24; border-radius: 8px;
-      padding: 4px; text-align: center; width: 76px; flex-shrink: 0;
-    }
-    .qr img { width: 64px; height: 64px; display: block; margin: 0 auto; }
-    .qr div { font-size: 7.5px; font-weight: 900; color: #111; margin-top: 2px; line-height: 1.15; }
+    .hb { font-size: 9px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.7px; text-transform: uppercase; }
+    .ht { font-size: 20px; font-weight: 900; margin: 2px 0 3px; }
+    .ht span { color: #fbbf24; }
+    .hs { font-size: 10px; color: #fecaca; font-weight: 700; }
+    .qr { background: #fff; border: 2px solid #fbbf24; border-radius: 8px; padding: 4px; text-align: center; width: 74px; flex-shrink: 0; }
+    .qr img { width: 62px; height: 62px; display: block; margin: 0 auto; }
+    .qr div { font-size: 7.2px; font-weight: 900; color: #111; margin-top: 2px; line-height: 1.1; }
 
-    .sec {
-      border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; margin-bottom: 7.5px;
+    .bot-bar {
+      background: #eff6ff; border: 1.5px solid #0284c7; border-radius: 9px;
+      padding: 6.5px 10px; margin-bottom: 7px; font-size: 9.5px; line-height: 1.4;
     }
-    .sec-gold { border-color: #f59e0b; background: #fffbeb; }
-    .sec-red { border-color: #ef4444; background: #fef2f2; }
-    .sec-blue { border-color: #0284c7; background: #f0f9ff; }
-    .sec-title {
-      font-size: 12.5px; font-weight: 900; text-transform: uppercase; color: #0f172a;
+    .bot-bar b.t { color: #0369a1; font-size: 10.5px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
+    .fbox { border-radius: 9px; padding: 7.5px 10px; border: 1.8px solid; }
+    .f-party { border-color: #d97706; background: #fffbeb; }
+    .f-pers { border-color: #059669; background: #ecfdf5; }
+    .fbox h3 { margin: 0 0 4px; font-size: 11.5px; font-weight: 900; text-transform: uppercase; border-bottom: 1.5px solid rgba(0,0,0,0.1); padding-bottom: 3px; }
+    .f-party h3 { color: #92400e; }
+    .f-pers h3 { color: #065f46; }
+    .fbox ul { margin: 0; padding-left: 14px; font-size: 9.3px; line-height: 1.42; }
+    .fbox li { margin-bottom: 2.5px; }
+
+    .sec { border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 7px 10px; margin-bottom: 7px; }
+    .sec-t {
+      font-size: 11.5px; font-weight: 900; text-transform: uppercase; color: #0f172a;
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1.5px solid rgba(15,23,42,0.12); padding-bottom: 3.5px; margin-bottom: 6px;
+      border-bottom: 1.5px solid rgba(15,23,42,0.1); padding-bottom: 3px; margin-bottom: 5px;
     }
-    .pill {
-      font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-      background: #dc2626; color: #fff;
-    }
+    .pill { font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #dc2626; color: #fff; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 6px; }
-    .p-card {
-      background: #fff; border: 1.5px solid #f59e0b; border-radius: 8px;
-      padding: 6px 8px; text-align: center;
-    }
-    .p-name { font-size: 10.5px; font-weight: 900; color: #0f172a; }
-    .p-val { font-size: 15px; font-weight: 900; color: #b91c1c; margin: 2px 0; }
-    .p-desc { font-size: 8.5px; color: #334155; line-height: 1.3; }
+    .wall-tbl { width: 100%; border-collapse: collapse; font-size: 9.6px; background: #fff; }
+    .wall-tbl th, .wall-tbl td { border: 1.2px solid #94a3b8; padding: 3.5px 6px; text-align: center; }
+    .wall-tbl th { background: #0f172a; color: #fde68a; font-size: 8.8px; text-transform: uppercase; }
+    .wall-tbl td.left { text-align: left; font-weight: 800; }
+    .wall-tbl td.sb { width: 12.5%; height: 21px; color: #cbd5e1; }
 
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
-    .c-card {
-      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 7px;
-      padding: 5px 6px; text-align: center;
-    }
-    .c-card.hot { border-color: #d97706; background: #fef3c7; }
-    .c-n { font-size: 9.8px; font-weight: 900; }
-    .c-v { font-size: 13.5px; font-weight: 900; color: #b91c1c; margin: 1px 0; }
-    .c-d { font-size: 8.2px; color: #334155; line-height: 1.25; }
+    .ch { border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px; text-align: center; background: #fff; }
+    .ch.hot { border-color: #d97706; background: #fef3c7; }
+    .ch-n { font-size: 9.5px; font-weight: 900; }
+    .ch-v { font-size: 13px; font-weight: 900; color: #b91c1c; margin: 1px 0; }
+    .ch-d { font-size: 8px; color: #334155; }
 
-    /* STAR TABLE TO WRITE ON WALL */
-    .wall-table { width: 100%; border-collapse: collapse; font-size: 9.8px; background: #fff; }
-    .wall-table th, .wall-table td {
-      border: 1.2px solid #94a3b8; padding: 4px 7px; text-align: center;
-    }
-    .wall-table th { background: #0f172a; color: #fde68a; font-weight: 800; font-size: 9px; text-transform: uppercase; }
-    .wall-table td.left { text-align: left; font-weight: 800; color: #0f172a; }
-    .wall-table td.star-box { width: 13%; height: 22px; color: #cbd5e1; font-size: 11px; }
-
-    .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px; }
-    .lixi-tbl { width: 100%; border-collapse: collapse; font-size: 9.5px; background: #fff; }
-    .lixi-tbl th, .lixi-tbl td { border: 1px solid #fca5a5; padding: 3.5px 6px; }
+    .lixi-tbl { width: 100%; border-collapse: collapse; font-size: 9.3px; background: #fff; }
+    .lixi-tbl th, .lixi-tbl td { border: 1px solid #fca5a5; padding: 3px 6px; }
     .lixi-tbl th { background: #dc2626; color: #fff; text-align: left; }
     .lixi-tbl td.num { text-align: right; font-weight: 900; color: #b91c1c; }
 
-    .rule-box {
-      background: #fff; border: 1.5px solid #ef4444; border-radius: 8px;
-      padding: 6px 9px; font-size: 9.2px; line-height: 1.42;
-    }
+    .rule-box { background: #fef2f2; border: 1.5px solid #ef4444; border-radius: 8px; padding: 6px 9px; font-size: 9.1px; line-height: 1.4; }
     .commit {
       background: #0f172a; color: #fde68a; border: 1.5px solid #f59e0b; border-radius: 8px;
-      padding: 6px 10px; font-size: 9.8px; font-weight: 900; text-align: center;
-      margin-bottom: 5px;
+      padding: 6px 10px; font-size: 9.5px; font-weight: 900; text-align: center; margin-bottom: 5px;
     }
     .ftr {
       margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end;
-      font-size: 8.5px; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 5px;
+      font-size: 8.3px; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 4px;
     }
-    @media print { body { background: #fff; } }
   </style>
 </head>
 <body>
   <div class="page">
     <div class="hdr">
       <div>
-        <div class="h-brand">CÔNG TY CP PHÚ GIA VIỆT NAM • PG HOME LUXURY • THÁNG 12/2026</div>
-        <div class="h-title">🏆 GAME <span>THƯỞNG TUẦN — THƯỞNG THÁNG</span></div>
-        <div class="h-sub">DỄ HIỂU • DỄ CHƠI • PHÁT TIỀN TƯƠI CHIỀU THỨ 7 &amp; BỐC LÌ XÌ ĐỎ NGÀY 10/01</div>
+        <div class="hb">⚖️ BOT PHÚ GIA AI LÀM TRỌNG TÀI CÔNG TÂM 100% • CHIẾN DỊCH T12/2026</div>
+        <div class="ht">🏆 GAME <span>THƯỞNG TUẦN — THƯỞNG THÁNG</span> (2 QUỸ RIÊNG)</div>
+        <div class="hs">🍻 QUỸ ĂN NHẬU CHUNG (CẢ XƯỞNG) • 💰 QUỸ THƯỞNG CÁ NHÂN (TIỀN TƯƠI VỀ NHÀ)</div>
       </div>
       <div class="qr">
         <img src="./dau_truong_tho_qr.png" alt="QR" />
-        <div>QUÉT XEM<br/>TRÊN ZALO</div>
+        <div>QUÉT XEM BXH<br/>TRỌNG TÀI BOT</div>
       </div>
     </div>
 
-    <!-- PHẦN 1: THƯỞNG TUẦN -->
-    <div class="sec sec-gold">
-      <div class="sec-title">
-        <span>⚡ PHẦN 1: GAME THƯỞNG TUẦN (600.000Đ/TUẦN — PHÁT NGAY 17H30 CHIỀU THỨ 7)</span>
-        <span class="pill">4 TUẦN = 2,4 TRIỆU</span>
+    <div class="bot-bar">
+      <b class="t">🤖 LUẬT TRỌNG TÀI BOT PHÚ GIA AI (KHÔNG THIÊN VỊ — CHẤM TỰ ĐỘNG TỪ ZALO THẬT):</b><br/>
+      • Đi làm 1 ngày công có ảnh Zalo: <b>+10 điểm</b> &nbsp;|&nbsp; Tăng ca 1 giờ OT có ảnh Zalo: <b>+5 điểm</b> &nbsp;|&nbsp; Bàn giao sạch 0 lỗi: <b>+15 đến +30 điểm</b>.<br/>
+      • Anh em nhắn thẳng cho <b>Bot PHÚ GIA AI</b> lệnh <b>/bxh</b> (xem xếp hạng live) hoặc <b>/quynhau</b> (xem số dư Quỹ Ăn Nhậu bất cứ lúc nào)!
+    </div>
+
+    <!-- 2 QUỸ ĐỘC LẬP -->
+    <div class="two-col">
+      <div class="fbox f-party">
+        <h3>🍻 QUỸ 1: QUỸ ĂN NHẬU CHUNG (CẢ XƯỞNG)</h3>
+        <ul>
+          <li><b>Mở bát khai mạc:</b> Giám Đốc bơm nóng <b>+300.000đ</b> Tuần 1!</li>
+          <li><b>Nhậu Tuần (17h30 Thứ 7):</b> Cả xưởng đạt mục tiêu tuần 0 Thẻ Đỏ nặng → BOT tự mở <b>+300.000đ/tuần</b> ăn uống tại xưởng!</li>
+          <li><b>Đại Tiệc Tháng:</b> Cán Mốc Vàng tháng 12 → BOT mở khóa <b>+1.500.000đ</b> liên hoan tất niên xưởng!</li>
+          <li><b>🔥 ĐẶC BIỆT — TIỀN PHẠT ĐỔ VỀ QUỸ NHẬU:</b> 100% tiền Thẻ Vàng / Thẻ Đỏ chảy thẳng vào Quỹ Nhậu này — <b>Giám Đốc 0đ thu về!</b></li>
+        </ul>
       </div>
-      <div class="grid-3">
-        <div class="p-card">
-          <div class="p-name">🥇 BÀN TAY VÀNG TUẦN</div>
-          <div class="p-val">200.000đ</div>
-          <div class="p-desc">Thợ làm chuẩn, nhanh, 0 lỗi xuất sắc nhất tuần (GĐ &amp; QLX chấm).</div>
-        </div>
-        <div class="p-card">
-          <div class="p-name">⚡ CHIẾN BINH CHUYÊN CẦN</div>
-          <div class="p-val">150.000đ</div>
-          <div class="p-desc">Đủ công 6/6, không đi muộn, tăng ca nhiệt tình nhất tuần (theo Zalo).</div>
-        </div>
-        <div class="p-card">
-          <div class="p-name">🍻 LIÊN HOAN CẢ XƯỞNG</div>
-          <div class="p-val">250.000đ</div>
-          <div class="p-desc">Nổ ngay khi cả xưởng đạt Mục Tiêu Tuần 0 lỗi nặng — ăn uống chiều Thứ 7!</div>
-        </div>
-      </div>
-      <div style="font-size:9.3px;color:#92400e;font-weight:700;">
-        ⭐ <b>LUẬT TÍCH SAO:</b> Mỗi tuần không dính lỗi Cấp 2–3 được tô <b>+1 ⭐ SAO VÀNG</b> vào bảng bên dưới. Đạt đủ <b>4/4 ⭐ trọn tháng 12</b> → Tặng ngay <b>+200.000đ</b> + ưu tiên bốc Lì Xì Đỏ!
+      <div class="fbox f-pers">
+        <h3>💰 QUỸ 2: QUỸ THƯỞNG CÁ NHÂN (VỀ TÚI RIÊNG)</h3>
+        <ul>
+          <li><b>Thưởng Tuần Cá Nhân (17h30 Thứ 7 — BOT tự xếp Top):</b><br/>🥇 <b>Top 1 Điểm Tuần: +200.000đ</b> &nbsp;|&nbsp; 🥈 <b>Top 2 Điểm Tuần: +100.000đ</b>!</li>
+          <li><b>Thưởng Bất Bại 4/4 ⭐ Sao Vàng:</b> Giữ 0 Thẻ Đỏ trọn 4 tuần → Tặng thẳng <b>+200.000đ/người</b>!</li>
+          <li><b>Rương Doanh Số Tháng (Ngày 10/01):</b> Chia riêng cho Tổ trưởng &amp; bể thợ từ <b>2,05tr → 5,10tr → Không trần</b>!</li>
+          <li><b>🧧 Hũ Lì Xì Đỏ 1,5 Triệu:</b> Top điểm BOT được ưu tiên bốc trước!</li>
+        </ul>
       </div>
     </div>
 
-    <!-- BẢNG TÍCH SAO TÔ BÚT DẠ TẠI XƯỞNG -->
-    <div class="sec sec-blue">
-      <div class="sec-title">
-        <span>🖊️ BẢNG TÍCH SAO 4 TUẦN (TÔ BÚT DẠ TRỰC TIẾP CHIỀU THỨ 7 TẠI XƯỞNG)</span>
-        <span class="pill" style="background:#0284c7;">MINH BẠCH 100%</span>
+    <!-- BẢNG TÍCH SAO 4 TUẦN -->
+    <div class="sec" style="border-color:#0284c7;background:#f0f9ff;">
+      <div class="sec-t">
+        <span>⭐ BẢNG TÍCH SAO 4 TUẦN (TÔ BÚT DẠ TRỰC TIẾP CHIỀU THỨ 7 THEO KẾT QUẢ BOT)</span>
+        <span class="pill" style="background:#0284c7;">4/4 ⭐ = +200K</span>
       </div>
-      <table class="wall-table">
+      <table class="wall-tbl">
         <thead>
           <tr>
             <th style="width:5%;">STT</th>
-            <th style="width:28%;text-align:left;">Họ &amp; Tên Anh Em Thợ</th>
+            <th style="width:29%;text-align:left;">Họ &amp; Tên Chiến Binh Xưởng</th>
             <th>Tuần 1<br/>(01-06/12)</th>
             <th>Tuần 2<br/>(07-13/12)</th>
             <th>Tuần 3<br/>(14-20/12)</th>
@@ -156,72 +139,51 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>1</td><td class="left">Hà Viết Hòa (Tổ Trưởng 1)</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>2</td><td class="left">Lương Thế Hào (Tổ Trưởng 2)</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>3</td><td class="left">Trần Văn Anh (Tổ Trưởng 3)</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>4</td><td class="left">Hoàng Phương</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>5</td><td class="left">Ông Tý</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>6</td><td class="left">Thạch Bùi Bá</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>7</td><td class="left">Lê Tuấn Anh</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
-          <tr><td>8</td><td class="left">Phan Công Hiên</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td class="star-box">☆</td><td>___ / 4</td></tr>
+          <tr><td>1</td><td class="left">Hà Viết Hòa (Tổ Trưởng 1)</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>2</td><td class="left">Lương Thế Hào (Tổ Trưởng 2)</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>3</td><td class="left">Trần Văn Anh (Tổ Trưởng 3)</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>4</td><td class="left">Hoàng Phương</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>5</td><td class="left">Ông Tý</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>6</td><td class="left">Thạch Bùi Bá</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>7</td><td class="left">Lê Tuấn Anh</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
+          <tr><td>8</td><td class="left">Phan Công Hiên</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td class="sb">☆</td><td>___ / 4</td></tr>
         </tbody>
       </table>
     </div>
 
-    <!-- PHẦN 2: THƯỞNG THÁNG + LÌ XÌ -->
-    <div class="sec sec-red">
-      <div class="sec-title">
-        <span>🏆 PHẦN 2: THƯỞNG THÁNG (MỞ RƯƠNG CUỐI THÁNG + BỐC LÌ XÌ ĐỎ NGÀY 10/01)</span>
-        <span class="pill">KHÔNG TRẦN</span>
+    <!-- RƯƠNG THÁNG + LÌ XÌ + THẺ PHẠT -->
+    <div class="sec" style="border-color:#ef4444;background:#fef2f2;">
+      <div class="sec-t">
+        <span>🏆 RƯƠNG CÁ NHÂN THÁNG 12 &amp; HŨ LÌ XÌ ĐỎ NGÀY 10/01/2027</span>
+        <span class="pill">0 PHIẾU TRẮNG</span>
       </div>
       <div class="grid-4">
-        <div class="c-card">
-          <div class="c-n">🥉 MỐC 1</div>
-          <div class="c-v">2.050.000đ</div>
-          <div class="c-d">Mở Quỹ Thợ cuối tháng</div>
-        </div>
-        <div class="c-card">
-          <div class="c-n">🥈 MỐC 2</div>
-          <div class="c-v">4.100.000đ</div>
-          <div class="c-d">Nhân ĐÔI Quỹ Thợ</div>
-        </div>
-        <div class="c-card hot">
-          <div class="c-n">🥇 MỐC VÀNG</div>
-          <div class="c-v">5.100.000đ</div>
-          <div class="c-d">+ TIỆC XƯỞNG!</div>
-        </div>
-        <div class="c-card hot">
-          <div class="c-n">💎 VƯỢT MỐC</div>
-          <div class="c-v">+1,40 Tr / nấc</div>
-          <div class="c-d">Càng làm càng nhân thưởng!</div>
-        </div>
+        <div class="ch"><div class="ch-n">🥉 MỐC 1</div><div class="ch-v">2.050.000đ</div><div class="ch-d">Mở Quỹ Cá Nhân Thợ</div></div>
+        <div class="ch"><div class="ch-n">🥈 MỐC 2</div><div class="ch-v">4.100.000đ</div><div class="ch-d">Nhân ĐÔI Quỹ Thợ</div></div>
+        <div class="ch hot"><div class="ch-n">🥇 MỐC VÀNG</div><div class="ch-v">5.100.000đ</div><div class="ch-d">+ Đại Tiệc 1,5 Triệu!</div></div>
+        <div class="ch hot"><div class="ch-n">💎 VƯỢT MỐC</div><div class="ch-v">+1,40 Tr/nấc</div><div class="ch-d">Không giới hạn trần!</div></div>
       </div>
-
-      <div class="two-col">
+      <div class="two-col" style="margin-bottom:0;">
         <div>
           <table class="lixi-tbl">
-            <thead>
-              <tr><th>🧧 HŨ LÌ XÌ ĐỎ NGÀY 10/01 (1,5 TR — 0 PHIẾU TRẮNG)</th><th style="text-align:center;">SL</th><th style="text-align:right;">Tiền</th></tr>
-            </thead>
+            <thead><tr><th>🧧 Hũ Lì Xì Đỏ Cá Nhân (1,5Tr)</th><th style="text-align:center;">SL</th><th style="text-align:right;">Tiền</th></tr></thead>
             <tbody>
-              <tr><td>🧧 <b>ĐỘC ĐẮC ĐỎ RỰC</b></td><td style="text-align:center;">01</td><td class="num">500.000đ</td></tr>
-              <tr><td>🧧 <b>PHÁT TÀI PHÚ GIA</b></td><td style="text-align:center;">02</td><td class="num">200.000đ</td></tr>
-              <tr><td>🧧 <b>LỘC XUÂN ĐẦU NĂM</b></td><td style="text-align:center;">06</td><td class="num">100.000đ</td></tr>
+              <tr><td>🧧 <b>Độc Đắc Đỏ Rực</b></td><td style="text-align:center;">01</td><td class="num">500.000đ</td></tr>
+              <tr><td>🧧 <b>Phát Tài Phú Gia</b></td><td style="text-align:center;">02</td><td class="num">200.000đ</td></tr>
+              <tr><td>🧧 <b>Lộc Xuân Đầu Năm</b></td><td style="text-align:center;">06</td><td class="num">100.000đ</td></tr>
             </tbody>
           </table>
         </div>
         <div class="rule-box">
-          <b style="color:#991b1b;">⚠️ QUY TẮC TRỪ LỖI (RÕ RÀNG — KHÔNG ĐỔ LỖI):</b><br/>
-          • <b>Cấp 1 (-100k):</b> Lỗi nhỏ (lần đầu nhắc nhở miễn phạt).<br/>
-          • <b>Cấp 2 (-200k):</b> Lỗi sửa lại &lt;=2 ngày (mất ⭐ Sao tuần).<br/>
-          • <b>Cấp 3 (-400k):</b> Lỗi nặng làm lại (khóa thưởng tuần).<br/>
-          • <b>Kiểm đủ hàng trước khi lên xe:</b> Lỗi xưởng xưởng chịu, lỗi lắp đội lắp chịu!
+          <b style="color:#991b1b;">🟨🟥 LUẬT THẺ TRỌNG TÀI BOT (100% ĐỔ QUỸ NHẬU):</b><br/>
+          • <b>🟨 Thẻ Vàng:</b> Lỗi nhẹ / đi muộn / không dọn xưởng → <b>-15đ</b> + đổ <b>50k</b> (lần 2: 100k) vào Quỹ Nhậu.<br/>
+          • <b>🟥 Thẻ Đỏ:</b> Lỗi sửa lại / làm lại Cấp 2–3 → <b>-40đ</b> + mất ⭐ tuần + đổ <b>200k–400k</b> vào Quỹ Nhậu.
         </div>
       </div>
     </div>
 
     <div class="commit">
-      🛡️ CAM KẾT CỦA GIÁM ĐỐC: MỌI KHOẢN TRỪ LỖI CHỈ TRỪ VÀO TIỀN THƯỞNG — TUYỆT ĐỐI KHÔNG BAO GIỜ TRỪ LƯƠNG NGÀY CƠ BẢN!
+      🛡️ CAM KẾT VÀNG CỦA GIÁM ĐỐC: TIỀN THẺ PHẠT 100% VÀO QUỸ ĂN NHẬU CỦA ANH EM — CHỈ TRỪ VÀO THƯỞNG, TUYỆT ĐỐI KHÔNG TRỪ LƯƠNG NGÀY!
     </div>
 
     <div class="ftr">
@@ -229,7 +191,7 @@
         <b>HỘ KINH DOANH PHÚ GIA - NỘI THẤT &amp; XÂY DỰNG • CÔNG TY CP PHÚ GIA VIỆT NAM (PG HOME LUXURY)</b><br/>
         Xưởng SX: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • VP: 35 Đồng Quế, TP. Hà Tĩnh • Hotline: 0986.722.324 • MST: 042203002931
       </div>
-      <div style="text-align:center;font-weight:800;color:#0f172a;font-size:9px;">
+      <div style="text-align:center;font-weight:800;color:#0f172a;font-size:8.8px;">
         GIÁM ĐỐC DUYỆT<br/><i>(Hiệu lực T12/2026)</i><br/>Nguyễn Viết Nghĩa
       </div>
     </div>
