@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ĐẤU TRƯỜNG THỢ PHÚ GIA — MÙA GIẢI T12/2026</title>
+  <meta name="description" content="Bảng điểm Live-Time Đấu Trường Thợ Phú Gia — Săn Boss Công Trình, Mở Rương Kho Báu, Tích Vé Bốc Lì Xì Đỏ T12/2026." />
+  <meta name="theme-color" content="#090c14" />
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-card: #111624;
+      --bg-card-2: #171e31;
+      --border: rgba(245, 183, 49, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #f5b731;
+      --gold-bright: #ffd66b;
+      --gold-dim: rgba(245, 183, 49, 0.14);
+      --red: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.24);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.16);
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --text: #f3f6ff;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top center, #1b1322 0%, #0b101d 45%, #07090f 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 12px 92px;
+      position: relative;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, rgba(245, 183, 49, 0.14), rgba(239, 68, 68, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-shield {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #f5b731, #c27803);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #111;
+      box-shadow: 0 0 18px rgba(245, 183, 49, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .btn-refresh {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-refresh:active { transform: scale(0.95); }
+
+    /* HERO BANNER */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(140deg, #271319 0%, #151b2d 52%, #1d170b 100%);
+      border: 1px solid rgba(245, 183, 49, 0.42);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .hero-card::after {
+      content: "🏆";
+      position: absolute;
+      right: -8px;
+      top: -10px;
+      font-size: 86px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      text-transform: uppercase;
+    }
+
+    .hero-h1 {
+      margin: 10px 0 4px;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #fff, #ffd66b, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: rgba(8, 11, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .kpi-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* SECTION CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 13px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-gold {
+      border-color: rgba(245, 183, 49, 0.34);
+      background: linear-gradient(180deg, #171a26 0%, #111521 100%);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sec-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 183, 49, 0.35);
+    }
+
+    /* TREASURE CHEST BAR */
+    .chest-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .chest-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .chest-next {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      text-align: right;
+    }
+
+    .progress-track {
+      height: 18px;
+      border-radius: 999px;
+      background: #0a0e19;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b 0%, #ef4444 55%, #facc15 100%);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.7);
+      transition: width 0.6s ease;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 2.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ms-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 9px 10px;
+      transition: all 0.2s;
+    }
+
+    .ms-item.unlocked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(245, 183, 49, 0.14));
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .ms-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .ms-money {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-top: 3px;
+    }
+
+    .ms-perk {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* BOSS CARDS */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .boss-card {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .boss-card.installing {
+      border-left: 4px solid var(--green);
+    }
+
+    .boss-card.forging {
+      border-left: 4px solid var(--gold);
+    }
+
+    .boss-card.cleared {
+      border-left: 4px solid var(--purple);
+    }
+
+    .boss-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .boss-name {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .boss-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stage-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .stage-tag.installing { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .stage-tag.forging { background: rgba(245, 183, 49, 0.18); color: #fde68a; border: 1px solid rgba(245, 183, 49, 0.45); }
+    .stage-tag.cleared { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); }
+
+    .hp-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .hp-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: #090d17;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 8px;
+    }
+
+    .hp-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .hp-green { background: linear-gradient(90deg, #059669, #34d399); }
+    .hp-gold  { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .hp-red   { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+    .boss-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+    }
+
+    .chip-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .chip-gold  { background: rgba(245, 183, 49, 0.16); color: #fde68a; }
+    .chip-red   { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+    .boss-note {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 9px;
+      padding: 7px 9px;
+      line-height: 1.4;
+    }
+
+    /* FORGE BAR */
+    .forge-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(239, 68, 68, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .forge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 9px 0;
+    }
+
+    /* LEADERBOARD */
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 8px;
+    }
+
+    .lb-row.top-1 {
+      background: linear-gradient(135deg, rgba(245, 183, 49, 0.2), rgba(245, 183, 49, 0.05));
+      border-color: rgba(245, 183, 49, 0.55);
+    }
+
+    .lb-row.top-2 {
+      background: linear-gradient(135deg, rgba(203, 213, 225, 0.14), rgba(148, 163, 184, 0.04));
+      border-color: rgba(203, 213, 225, 0.35);
+    }
+
+    .lb-row.top-3 {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.16), rgba(180, 83, 9, 0.04));
+      border-color: rgba(217, 119, 6, 0.4);
+    }
+
+    .lb-rank {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .lb-main { flex: 1; min-width: 0; }
+    .lb-name { font-size: 14px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 5px; }
+    .lb-role { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    .lb-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .lb-mini {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+    }
+
+    .lb-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .lb-money {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .lb-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* CALCULATOR */
+    .calc-box {
+      background: linear-gradient(155deg, #161f33, #121725);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 15px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+
+    .slider-row {
+      margin: 10px 0;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      height: 6px;
+    }
+
+    .calc-result {
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(245, 183, 49, 0.18));
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      text-align: center;
+    }
+
+    .calc-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fef08a;
+    }
+
+    /* FEED */
+    .feed-item {
+      display: flex;
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .feed-item:last-child { border-bottom: none; }
+    .feed-time {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* COUNTDOWN & LIXI */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .cd-cell {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 11px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .cd-num { font-size: 19px; font-weight: 900; color: #fecaca; }
+    .cd-lbl { font-size: 9.5px; color: #fca5a5; text-transform: uppercase; }
+
+    .rule-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .rule-card h4 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      color: var(--gold-bright);
+    }
+
+    .safe-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12px;
+      color: #d1fae5;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    /* TABS & BOTTOM NAV */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(11, 15, 25, 0.96);
+      border-top: 1px solid rgba(245, 183, 49, 0.28);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      z-index: 99;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .nav-btn .ico { font-size: 18px; }
+    .nav-btn.active {
+      color: var(--gold-bright);
+      background: rgba(245, 183, 49, 0.12);
+    }
+
+    .footer-brand {
+      text-align: center;
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    body.poster-mode .bottom-nav,
+    body.poster-mode .btn-refresh {
+      display: none !important;
+    }
+    body.poster-mode .app-shell {
+      padding-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="brand-shield">PG</div>
+        <div>
+          <div class="brand-title">Đấu Trường Thợ Phú Gia</div>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span id="liveUpdated">LIVE • Đang tải...</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-refresh" onclick="loadArenaData(true)">🔄 Cập nhật</button>
+    </header>
+
+    <!-- TAB 1: HOME ARENA -->
+    <main id="tab-home" class="tab-pane active">
+      <section class="hero-card">
+        <div class="season-pill">🔥 <span id="seasonBadge">MÙA GIẢI CHẠY TẾT — T12/2026</span></div>
+        <h1 class="hero-h1">LÀM NHANH • LÀM CHUẨN • ĂN THƯỞNG NÓNG</h1>
+        <p class="hero-desc" id="heroDesc">Theo dõi trực tiếp tiến độ Rương Kho Báu, công định mức từng công trình và Vé Bốc Lì Xì Đỏ ngày 10/01.</p>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiBossCount">0</div>
+            <div class="kpi-lbl">Công trình mở</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiLixiPool">1,5 Tr</div>
+            <div class="kpi-lbl">Lì Xì Đỏ 10/01</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiShieldCount">8/8</div>
+            <div class="kpi-lbl">Khiên 0 Lỗi</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RƯƠNG KHO BÁU -->
+      <section class="card card-gold">
+        <div class="sec-head">
+          <div class="sec-title">💰 Rương Kho Báu Xưởng T12</div>
+          <div class="sec-badge" id="chestStatusBadge">Đang nạp năng lượng</div>
+        </div>
+        <div class="chest-score-row">
+          <div>
+            <span class="chest-big" id="chestScore">0</span>
+            <span style="font-size:12px;color:#94a3b8;"> / 700 điểm</span>
+          </div>
+          <div class="chest-next" id="chestNextHint">Còn ... điểm mở Rương Đồng</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="chestBarFill" style="width: 15%;"></div>
+        </div>
+        <div class="milestones-grid" id="milestonesGrid"></div>
+      </section>
+
+      <!-- CÔNG TRÌNH ĐANG LẮP HOT NHẤT -->
+      <section class="card">
+        <div class="sec-head">
+          <div class="sec-title">⚔️ Boss Đang Săn Hôm Nay</div>
+          <button class="pill active" onclick="switchTab('bosses')" style="padding:4px 9px;font-size:10.5px;">Xem tất cả →</button>
+        </div>
+        <div id="homeBossPreview"></div>
+      </section>
+
+      <!-- LÒ RÈN 0 LỖI -->
+      <section class="card">
+        <div class="sec-head">
+          <div class="sec-title">🔥 Lò Rèn 0 Lỗi (Tổ SX Xưởng)</div>
+          <div class="sec-badge" id="forgeStatusTag">Xanh Mát</div>
+        </div>
+        <div class="forge-box">
+          <div style="font-size:12px;color:#fde68a;font-weight:700;" id="forgeDesc"></div>
+          <div class="forge-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" id="forgeHeat">5.8%</div>
+              <div class="kpi-lbl">Nhiệt / Ngưỡng 7%</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="forgeBigZero">0/3</div>
+              <div class="kpi-lbl">Nhà Lớn 0 Lỗi</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="forgeOtHours">56h</div>
+              <div class="kpi-lbl">Giờ Tăng Ca T12</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#e2e8f0;">🎁 Mỗi nhà lớn xuất xưởng 0 lỗi: <b>+200.000đ</b> nước uống nóng + <b>1 Vé Lì Xì Đỏ</b> cho tổ sản xuất!</div>
+        </div>
+      </section>
+
+      <!-- ĐẾM NGƯỢC LÌ XÌ & NHẬT KÝ -->
+      <section class="card">
+        <div class="sec-head">
+          <div class="sec-title">🧧 Đếm Ngược Bốc Lì Xì Đỏ</div>
+          <div class="sec-badge">10/01/2027</div>
+        </div>
+        <div class="countdown-grid">
+          <div class="cd-cell"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Ngày</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Giờ</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Phút</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">Giây</div></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="sec-title" style="font-size:12.5px;margin-bottom:6px;">📣 Nhật Ký Chiến Trường</div>
+          <div id="feedList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: SĂN BOSS CÔNG TRÌNH -->
+    <section id="tab-bosses" class="tab-pane">
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">⚔️ Săn Boss Công Trình T12</div>
+          <div class="sec-badge">100% Tính Theo Công</div>
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" onclick="filterBoss('ALL', this)">Tất cả</button>
+          <button class="pill" onclick="filterBoss('INSTALLING', this)">⚔️ Đang Lắp Đặt</button>
+          <button class="pill" onclick="filterBoss('FORGING', this)">🔥 Đang Rèn Xưởng</button>
+          <button class="pill" onclick="filterBoss('CLEARED', this)">🏆 Đã Hạ Boss</button>
+        </div>
+        <div id="bossListFull"></div>
+      </div>
+
+      <!-- MINI CALCULATOR THƯỞNG NÓNG -->
+      <div class="calc-box">
+        <div class="sec-head" style="margin-bottom:6px;">
+          <div class="sec-title" style="font-size:13px;">🧮 Thử Tính Thưởng Nóng Cho Đội</div>
+          <div class="sec-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.4);">Kéo Thử Ngay</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Định mức công lắp công trình:</span><span id="cNormVal" style="color:var(--gold-bright);">18 công</span></div>
+          <input type="range" id="cNorm" min="6" max="40" step="1" value="18" oninput="updateCalc()" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Đội mình lắp thực tế hết:</span><span id="cUsedVal" style="color:#6ee7b7;">12 công</span></div>
+          <input type="range" id="cUsed" min="3" max="40" step="0.5" value="12" oninput="updateCalc()" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="pill active" id="btnRankS" onclick="setCalcRank(60)" style="flex:1;text-align:center;">⚡ Rank S (60% — Nhanh & 5/5 QC)</button>
+          <button class="pill" id="btnRankA" onclick="setCalcRank(50)" style="flex:1;text-align:center;">✅ Rank A (50% — Chuẩn 5/5 QC)</button>
+        </div>
+        <div class="calc-result">
+          <div style="font-size:11px;color:#d1fae5;font-weight:700;" id="cSummary">Tiết kiệm 6.0 công × Rank S (60%)</div>
+          <div class="calc-big" id="cMoney">1.548.000đ</div>
+          <div style="font-size:11px;color:#fde68a;margin-top:3px;" id="cSplit">Ứng nóng 50% (774.000đ) trong 24h sau bàn giao sạch + 1 Vé Lì Xì Đỏ/người!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BẢNG XẾP HẠNG & MVP -->
+    <section id="tab-rank" class="tab-pane">
+      <div class="card card-gold">
+        <div class="sec-head">
+          <div class="sec-title">👑 Bảng Xếp Hạng Đấu Trường</div>
+          <div class="sec-badge">Tháng 12/2026</div>
+        </div>
+        <div id="leaderboardList"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">🏅 2 Cúp Vinh Danh MVP (Ngày 10/01)</div>
+          <div class="sec-badge">+300k / Cúp</div>
+        </div>
+        <div id="mvpList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LUẬT CHƠI & LÌ XÌ -->
+    <section id="tab-rules" class="tab-pane">
+      <div class="card card-gold">
+        <div class="sec-head">
+          <div class="sec-title">🧧 Rương Lì Xì Đỏ (1.500.000đ)</div>
+          <div class="sec-badge">100% Có Quà</div>
+        </div>
+        <p style="font-size:12px;color:#cbd5e1;margin:0 0 10px;">Bốc thăm trực tiếp tại Xưởng lúc <b>17h00 ngày 10/01/2027</b>. Không phiếu trắng! Anh em có càng nhiều Vé Lì Xì càng được bốc nhiều lượt:</p>
+        <div id="lixiPrizes"></div>
+        <div class="rule-card" style="margin-top:9px;margin-bottom:0;">
+          <h4>🎟️ Cách Kiếm Thêm Vé Lì Xì Đỏ</h4>
+          • Lắp đặt công trình đạt <b>Rank S (60% — Nhanh + 5/5 QC)</b>: <b>+1 Vé / thợ</b><br />
+          • Tổ Xưởng làm nhà lớn ra xe <b>0 lỗi tại Cổng Xuất Xưởng</b>: <b>+1 Vé / thợ SX</b><br />
+          • Giữ vững <b>Khiên 0 Lỗi trọn tháng 12</b>: <b>+200.000đ + 1 Vé VIP</b>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">📜 Luật Chơi Gọn Trong 30 Giây</div>
+          <div class="sec-badge">Rõ Ràng • Công Bằng</div>
+        </div>
+        <div class="rule-card">
+          <h4>1️⃣ Săn Boss Lắp Đặt (Nhận 50% → 60% Công Tiết Kiệm)</h4>
+          • Dưới định mức công + Bàn giao sạch 5/5 QC → Đội nhận <b>50% (Rank A)</b>.<br />
+          • Lắp gọn liên tục (nhà vừa &lt;=2 ngày, nhà lớn &lt;=3–4 ngày, trừ thời gian chờ mặt bằng/đá/kính) + 5/5 QC → Nâng thưởng lên <b>60% (Rank S)</b>!<br />
+          • <b>Chi trả nóng:</b> Phát ngay <b>50% trong 24h</b> sau nghiệm thu sạch, 50% còn lại chốt sau 30 ngày bảo hành êm.
+        </div>
+        <div class="rule-card">
+          <h4>2️⃣ Chuỗi Thắng Combo X3 (+300.000đ Tiền Tươi)</h4>
+          • Đội hoàn thành <b>3 công trình liên tiếp đạt Rank A/S và 0 lỗi bảo hành</b> → Giám Đốc nổ thưởng nóng <b>+300.000đ</b> ngay lập tức!
+        </div>
+        <div class="rule-card">
+          <h4>3️⃣ Khiên Cổng Xuất Xưởng (Bảo Vệ Anh Em Lắp Đặt)</h4>
+          • Trước khi bốc hàng lên xe, đội lắp đặt kiểm tra đủ đồ + chụp ảnh xác nhận tại <b>Cổng Xuất Xưởng</b>.<br />
+          • Nếu có thiếu/sai từ khâu xưởng/CNC → <b>Đội lắp đặt được MIỄN 100% trách nhiệm</b> và không bị tính công chờ!
+        </div>
+        <div class="rule-card" style="border-color:rgba(239,68,68,0.35);">
+          <h4 style="color:#fca5a5;">4️⃣ Quy Tắc Mất Máu Khi Có Lỗi (Tất Cả Các Khâu)</h4>
+          • <b>Cấp 1 (-100.000đ):</b> Lỗi nhỏ/sót phụ kiện (lần đầu trong tháng nhắc nhở miễn phạt nếu sửa ngay trong ngày).<br />
+          • <b>Cấp 2 (-200.000đ):</b> Lỗi phải đi sửa lại &lt;=2 ngày (reset chuỗi Combo về 0).<br />
+          • <b>Cấp 3 (-400.000đ):</b> Lỗi nặng làm lại hạng mục / khách phàn nàn (mất thưởng công trình đó).
+        </div>
+        <div class="safe-banner">
+          🛡️ <b>CAM KẾT VÀNG CỦA GIÁM ĐỐC:</b> Mọi khoản trừ lỗi <b>CHỈ TRỪ VÀO QUỸ THƯỞNG</b>, tuyệt đối <b>KHÔNG BAO GIỜ TRỪ VÀO LƯƠNG NGÀY CƠ BẢN</b> của anh em!
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-brand">
+      <b>CÔNG TY CP PHÚ GIA VIỆT NAM • PG HOME LUXURY</b><br />
+      Xưởng SX: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • Hotline: 0986.722.324
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="ico">🏆</span><span>Đấu Trường</span>
+    </button>
+    <button class="nav-btn" data-tab="bosses" onclick="switchTab('bosses')">
+      <span class="ico">⚔️</span><span>Săn Boss</span>
+    </button>
+    <button class="nav-btn" data-tab="rank" onclick="switchTab('rank')">
+      <span class="ico">👑</span><span>Bảng Hạng</span>
+    </button>
+    <button class="nav-btn" data-tab="rules" onclick="switchTab('rules')">
+      <span class="ico">🧧</span><span>Luật &amp; Lì Xì</span>
+    </button>
+  </nav>
+
+  <script>
+    var arenaData = null;
+    var currentBossFilter = "ALL";
+    var calcRankPct = 60;
+    var countdownTimer = null;
+
+    if (new URLSearchParams(window.location.search).get("poster") === "1") {
+      document.body.classList.add("poster-mode");
+    }
+
+    function fmtVnd(n) {
+      var num = Math.round(Number(n || 0));
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-pane").forEach(function (el) {
+        el.classList.toggle("active", el.id === "tab-" + tabId);
+      });
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterBoss(stage, btn) {
+      currentBossFilter = stage;
+      document.querySelectorAll(".filter-pills .pill").forEach(function (p) {
+        p.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+      renderBossList();
+    }
+
+    function renderBossCard(b) {
+      var norm = Number(b.norm_days || 1);
+      var used = Number(b.used_days || 0);
+      var remain = Math.max(0, norm - used);
+      var pct = Math.min(100, Math.round((used / norm) * 100));
+      var barClass = pct <= 70 ? "hp-green" : (pct <= 95 ? "hp-gold" : "hp-red");
+      var stLower = String(b.stage || "INSTALLING").toLowerCase();
+      var estSaveBonus = used > 0 && remain > 0
+        ? Math.round(remain * Number(b.est_avg_day_vnd || 430000) * (Number(b.bonus_share_pct || 60) / 100))
+        : 0;
+
+      return (
+        '<div class="boss-card ' + stLower + '">' +
+          '<div class="boss-head">' +
+            '<div>' +
+              '<div class="boss-name">' + esc(b.name) + '</div>' +
+              '<div class="boss-meta">' + esc(b.tier_badge) + ' • Đội trưởng: <b style="color:#fff;">' + esc(b.team_lead) + '</b></div>' +
+            '</div>' +
+            '<span class="stage-tag ' + stLower + '">' + esc(b.stage_label) + '</span>' +
+          '</div>' +
+          '<div class="hp-row">' +
+            '<span style="color:#e2e8f0;">Công lắp: <b style="color:#fff;">' + used.toFixed(1) + '</b> / ' + norm.toFixed(1) + ' công</span>' +
+            '<span style="color:' + (remain > 0 ? '#6ee7b7' : '#fca5a5') + ';">' +
+              (b.stage === 'FORGING' ? ('Định mức ' + norm.toFixed(1) + ' công') : ('Còn dư ' + remain.toFixed(1) + ' công')) +
+            '</span>' +
+          '</div>' +
+          '<div class="hp-bar"><div class="hp-fill ' + barClass + '" style="width:' + (b.stage === 'FORGING' ? 12 : Math.max(6, pct)) + '%;"></div></div>' +
+          '<div class="boss-stats">' +
+            '<span class="chip ' + (b.gate_shield ? 'chip-green' : 'chip-red') + '">' + (b.gate_shield ? '🛡️ Khiên Xuất Xưởng: SÁNG' : '⚠️ Cần kiểm Cổng') + '</span>' +
+            (b.stage === 'INSTALLING'
+              ? '<span class="chip chip-gold">⚡ Ngày lắp: ' + b.install_days_elapsed + '/' + b.rank_s_max_days + ' ngày (Rank ' + esc(b.rank_target) + ' ' + b.bonus_share_pct + '%)</span>'
+              : '<span class="chip chip-gold">🔥 Thưởng Lò Rèn: +200k + 1 Vé</span>') +
+            (estSaveBonus > 0 ? '<span class="chip chip-green">💵 Dư hiện tại ~' + fmtVnd(estSaveBonus) + '</span>' : '') +
+          '</div>' +
+          '<div class="boss-note">' + esc(b.hot_note) + '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderBossList() {
+      if (!arenaData) return;
+      var list = arenaData.active_bosses || [];
+      var filtered = currentBossFilter === "ALL"
+        ? list
+        : list.filter(function (x) { return x.stage === currentBossFilter; });
+      var el = document.getElementById("bossListFull");
+      if (!filtered.length) {
+        el.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:18px;font-size:12.5px;">Chưa có công trình ở mục này. Anh em tiếp tục giữ nhịp nhé!</div>';
+        return;
+      }
+      el.innerHTML = filtered.map(renderBossCard).join("");
+    }
+
+    function renderAll() {
+      if (!arenaData) return;
+      var m = arenaData.meta || {};
+      var tc = arenaData.treasure_chest || {};
+      var bosses = arenaData.active_bosses || [];
+      var lb = arenaData.leaderboard || [];
+      var fg = arenaData.forge_shop || {};
+      var ld = arenaData.lucky_draw || {};
+
+      document.getElementById("liveUpdated").textContent = "LIVE • " + (m.updated_at || "");
+      document.getElementById("seasonBadge").textContent = m.season || "MÙA GIẢI T12/2026";
+      document.getElementById("kpiBossCount").textContent = bosses.length;
+      document.getElementById("kpiLixiPool").textContent = ((ld.total_pool_vnd || 1500000) / 1000000).toFixed(1).replace(".", ",") + " Tr";
+
+      var shieldsOn = lb.filter(function (w) { return w.zero_defect_shield; }).length;
+      document.getElementById("kpiShieldCount").textContent = shieldsOn + "/" + lb.length;
+
+      // Treasure chest
+      var score = Number(tc.current_score || 0);
+      var maxScore = Number(tc.target_max || 700);
+      var pct = Math.min(100, Math.max(4, Math.round((score / maxScore) * 100)));
+      document.getElementById("chestScore").textContent = score;
+      document.getElementById("chestBarFill").style.width = pct + "%";
+
+      var nextMs = (tc.milestones || []).find(function (x) { return score < x.threshold; });
+      if (nextMs) {
+        document.getElementById("chestNextHint").innerHTML =
+          'Còn <b style="color:#fde68a;">' + (nextMs.threshold - score) + ' điểm</b><br/>mở ' + esc(nextMs.icon + " " + nextMs.name);
+        document.getElementById("chestStatusBadge").textContent = "Đang tiến tới " + nextMs.name;
+      } else {
+        document.getElementById("chestNextHint").innerHTML = '<b style="color:#6ee7b7;">🔥 ĐÃ MỞ KIM CƯƠNG!</b><br/>Càng làm càng nhân thưởng!';
+        document.getElementById("chestStatusBadge").textContent = "ĐÃ PHÁ ĐẢO 600+";
+      }
+
+      document.getElementById("milestonesGrid").innerHTML = (tc.milestones || []).map(function (ms) {
+        var open = score >= ms.threshold;
+        return (
+          '<div class="ms-item ' + (open ? 'unlocked' : '') + '">' +
+            '<div class="ms-top"><span>' + esc(ms.icon + " " + ms.name) + '</span><span>' + (open ? '✅ ĐÃ MỞ' : ('Mốc ' + ms.threshold)) + '</span></div>' +
+            '<div class="ms-money">' + fmtVnd(ms.pool_vnd) + '</div>' +
+            '<div class="ms-perk">' + esc(ms.perk) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      // Home Boss preview (top 2 installing)
+      var hotBosses = bosses.filter(function (b) { return b.stage === "INSTALLING"; }).slice(0, 2);
+      if (!hotBosses.length) hotBosses = bosses.slice(0, 2);
+      document.getElementById("homeBossPreview").innerHTML = hotBosses.map(renderBossCard).join("");
+      renderBossList();
+
+      // Forge Shop
+      document.getElementById("forgeStatusTag").textContent = fg.status_label || "Xanh Mát";
+      document.getElementById("forgeDesc").textContent = fg.note || "";
+      document.getElementById("forgeHeat").textContent = (fg.current_heat_pct || 0).toFixed(1) + "%";
+      document.getElementById("forgeBigZero").textContent = (fg.big_houses_zero_defect || 0) + "/" + (fg.big_houses_target || 3);
+      document.getElementById("forgeOtHours").textContent = Math.round(fg.total_ot_t12 || 0) + "h";
+
+      // Feed
+      document.getElementById("feedList").innerHTML = (arenaData.recent_feed || []).map(function (f) {
+        return '<div class="feed-item"><div class="feed-time">' + esc(f.time) + '</div><div>' + esc(f.text) + '</div></div>';
+      }).join("");
+
+      // Leaderboard
+      var medals = ["🥇", "🥈", "🥉"];
+      document.getElementById("leaderboardList").innerHTML = lb.map(function (w, idx) {
+        var r = idx + 1;
+        var cls = r <= 3 ? ("top-" + r) : "";
+        var rankTxt = r <= 3 ? medals[r - 1] : ("#" + r);
+        return (
+          '<div class="lb-row ' + cls + '">' +
+            '<div class="lb-rank">' + rankTxt + '</div>' +
+            '<div class="lb-main">' +
+              '<div class="lb-name">' + esc(w.avatar || "⚡") + ' ' + esc(w.name) + '</div>' +
+              '<div class="lb-role">' + esc(w.role) + ' • ' + esc(w.badge || '') + '</div>' +
+              '<div class="lb-badges">' +
+                '<span class="lb-mini">⏱️ ' + Number(w.hc_days || 0).toFixed(1) + 'c + ' + Number(w.ot_hours || 0).toFixed(1) + 'h OT</span>' +
+                '<span class="lb-mini" style="color:#fde68a;">🔥 Combo ' + (w.combo_streak || 0) + '/' + (w.combo_target || 3) + '</span>' +
+                '<span class="lb-mini" style="color:#fca5a5;">🧧 ' + (w.tickets || 0) + ' Vé</span>' +
+                '<span class="lb-mini" style="color:' + (w.zero_defect_shield ? '#6ee7b7' : '#fca5a5') + ';">' + (w.zero_defect_shield ? '🛡️ 0 Lỗi' : '⚠️ Mất Khiên') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lb-right">' +
+              '<div class="lb-money">' + fmtVnd(w.est_bonus_vnd) + '</div>' +
+              '<div class="lb-sub">Dự kiến mốc Vàng</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      // MVP
+      document.getElementById("mvpList").innerHTML = (ld.mvp_awards || []).map(function (mvp) {
+        return (
+          '<div class="rule-card" style="border-color:rgba(245,183,49,0.35);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<h4 style="margin:0;">' + esc(mvp.title) + '</h4>' +
+              '<span class="sec-badge">' + fmtVnd(mvp.prize_vnd) + '</span>' +
+            '</div>' +
+            '<div style="margin-top:5px;color:#cbd5e1;">' + esc(mvp.desc) + '</div>' +
+            '<div style="margin-top:4px;font-size:11px;color:#6ee7b7;font-weight:700;">📡 ' + esc(mvp.leader_now) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      // Lixi prizes
+      document.getElementById("lixiPrizes").innerHTML = (ld.prizes || []).map(function (p) {
+        return (
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.32);border-radius:10px;margin-bottom:6px;">' +
+            '<span style="font-weight:800;font-size:12.5px;">' + esc(p.name) + ' <span style="color:#fca5a5;">(x' + p.qty + ' bao)</span></span>' +
+            '<span style="font-weight:900;color:#fde68a;font-size:14px;">' + fmtVnd(p.amount_vnd) + '</span>' +
+          '</div>'
+        );
+      }).join("");
+
+      startCountdown(m.draw_date_iso || "2027-01-10T17:00:00+07:00");
+    }
+
+    function startCountdown(isoStr) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      var target = new Date(isoStr).getTime();
+      function tick() {
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var mi = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(mi).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function setCalcRank(pct) {
+      calcRankPct = pct;
+      document.getElementById("btnRankS").classList.toggle("active", pct === 60);
+      document.getElementById("btnRankA").classList.toggle("active", pct === 50);
+      updateCalc();
+    }
+
+    function updateCalc() {
+      var norm = Number(document.getElementById("cNorm").value);
+      var used = Number(document.getElementById("cUsed").value);
+      document.getElementById("cNormVal").textContent = norm + " công";
+      document.getElementById("cUsedVal").textContent = used + " công";
+      var saved = Math.max(0, norm - used);
+      var avgDay = 430000;
+      var totalBonus = Math.round(saved * avgDay * (calcRankPct / 100));
+      var hotHalf = Math.round(totalBonus * 0.5);
+      if (saved <= 0) {
+        document.getElementById("cSummary").textContent = "Đã dùng bằng/vượt định mức — chưa phát sinh thưởng tiết kiệm công";
+        document.getElementById("cMoney").textContent = "0đ";
+        document.getElementById("cSplit").textContent = "Cố gắng tối ưu thao tác & kiểm đủ phụ kiện trước khi xuất xưởng nhé!";
+      } else {
+        document.getElementById("cSummary").textContent =
+          "Tiết kiệm " + saved.toFixed(1) + " công × Rank " + (calcRankPct === 60 ? "S (60%)" : "A (50%)");
+        document.getElementById("cMoney").textContent = fmtVnd(totalBonus);
+        document.getElementById("cSplit").textContent =
+          "Phát nóng 50% (" + fmtVnd(hotHalf) + ") trong 24h sau bàn giao sạch" +
+          (calcRankPct === 60 ? " + 1 Vé Lì Xì Đỏ/người!" : "!");
+      }
+    }
+
+    async function loadArenaData(manual) {
+      try {
+        var res = await fetch("./dau_truong_tho_data.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        arenaData = await res.json();
+        renderAll();
+        if (manual) {
+          var btn = document.querySelector(".btn-refresh");
+          if (btn) {
+            btn.textContent = "✅ Đã cập nhật";
+            setTimeout(function () { btn.textContent = "🔄 Cập nhật"; }, 1400);
+          }
+        }
+      } catch (err) {
+        document.getElementById("liveUpdated").textContent = "Chế độ ngoại tuyến — vui lòng tải lại";
+      }
+    }
+
+    updateCalc();
+    loadArenaData(false);
+    setInterval(function () { loadArenaData(false); }, 60000);
+  </script>
+</body>
+</html>

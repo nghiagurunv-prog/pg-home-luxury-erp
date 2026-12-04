@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>POSTER A4 — ĐẤU TRƯỜNG THỢ PHÚ GIA T12/2026</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #1f2430;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #111827;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 8mm 9mm 7mm;
+      border: 1.5mm solid #b45309;
+    }
+
+    /* HEADER */
+    .hdr {
+      background: linear-gradient(135deg, #0f172a 0%, #3b0d14 55%, #7c2d12 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid #f59e0b;
+      margin-bottom: 7px;
+    }
+    .hdr-left { flex: 1; padding-right: 10px; }
+    .hdr-brand {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+    .hdr-title {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.12;
+      margin: 2px 0 3px;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+    .hdr-title span { color: #fbbf24; }
+    .hdr-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fecaca;
+      text-transform: uppercase;
+    }
+    .qr-box {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px;
+      text-align: center;
+      border: 2px solid #fbbf24;
+      width: 78px;
+      flex-shrink: 0;
+    }
+    .qr-box img {
+      width: 66px;
+      height: 66px;
+      display: block;
+      margin: 0 auto;
+    }
+    .qr-lbl {
+      font-size: 7.5px;
+      font-weight: 900;
+      color: #111827;
+      text-transform: uppercase;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    /* SECTION 1: TREASURE CHEST TRACKER */
+    .sec {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 6.5px;
+      background: #fff;
+    }
+    .sec-gold {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+    .sec-red {
+      border-color: #ef4444;
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+    }
+    .sec-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #0f172a;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      border-bottom: 1.5px solid rgba(15, 23, 42, 0.1);
+      padding-bottom: 3px;
+    }
+    .sec-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .chest-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .chest-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 5px 6px;
+      text-align: center;
+      background: #ffffff;
+    }
+    .chest-card.hot {
+      border-color: #d97706;
+      background: #fef3c7;
+    }
+    .chest-name { font-size: 10px; font-weight: 900; color: #0f172a; }
+    .chest-th { font-size: 8.5px; font-weight: 700; color: #64748b; }
+    .chest-val { font-size: 13px; font-weight: 900; color: #b91c1c; margin: 1px 0; }
+    .chest-note { font-size: 8px; color: #334155; font-weight: 600; line-height: 1.2; }
+
+    /* MANUAL MARKER BAR FOR WORKSHOP WALL */
+    .marker-box {
+      border: 1.5px dashed #b45309;
+      border-radius: 7px;
+      padding: 5px 8px;
+      background: #ffffff;
+    }
+    .marker-head {
+      font-size: 8.8px;
+      font-weight: 800;
+      color: #92400e;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .marker-cells {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .mcell {
+      border: 1.5px solid #94a3b8;
+      border-radius: 4px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .mcell.milestone { border-color: #d97706; color: #b45309; background: #fffbeb; }
+
+    /* TWO COLUMN GAME MECHANICS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 6.5px;
+    }
+    .box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 7px 9px;
+      background: #f8fafc;
+    }
+    .box h3 {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f172a;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .box ul {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 9.4px;
+      line-height: 1.42;
+      color: #1e293b;
+    }
+    .box li { margin-bottom: 2.5px; }
+
+    /* LIXI + MVP */
+    .lixi-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+    }
+    .prize-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+    }
+    .prize-table th, .prize-table td {
+      border: 1px solid #fca5a5;
+      padding: 3.5px 6px;
+      text-align: left;
+    }
+    .prize-table th {
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+    }
+    .prize-table td.num { text-align: right; font-weight: 900; color: #b91c1c; }
+
+    .mvp-item {
+      border: 1.5px solid #f59e0b;
+      border-radius: 7px;
+      padding: 5px 8px;
+      background: #fffbeb;
+      margin-bottom: 5px;
+      font-size: 9.3px;
+    }
+    .mvp-item:last-child { margin-bottom: 0; }
+    .mvp-top { display: flex; justify-content: space-between; font-weight: 900; color: #92400e; }
+
+    /* SHIELD & PENALTY */
+    .shield-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .shield-box {
+      border: 1.5px solid #10b981;
+      background: #ecfdf5;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 9.3px;
+      line-height: 1.4;
+    }
+    .penalty-box {
+      border: 1.5px solid #ef4444;
+      background: #fef2f2;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 9.2px;
+      line-height: 1.38;
+    }
+    .commit-bar {
+      background: #0f172a;
+      color: #fde68a;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 9.8px;
+      font-weight: 800;
+      text-align: center;
+      border: 1.5px solid #f59e0b;
+      margin-bottom: 5px;
+    }
+    .ftr {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 8.5px;
+      color: #475569;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 5px;
+    }
+    .sig {
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { border: 1.5mm solid #b45309; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <div class="hdr">
+      <div class="hdr-left">
+        <div class="hdr-brand">CÔNG TY CP PHÚ GIA VIỆT NAM • PG HOME LUXURY • CHIẾN DỊCH T12/2026</div>
+        <div class="hdr-title">🏆 ĐẤU TRƯỜNG THỢ PHÚ GIA — <span>CHẠY TẾT 2026</span></div>
+        <div class="hdr-sub">LÀM NHANH • LÀM CHUẨN 5/5 QC • ĂN THƯỞNG NÓNG 24H • BỐC LÌ XÌ ĐỎ NGÀY 10/01</div>
+      </div>
+      <div class="qr-box">
+        <img src="./dau_truong_tho_qr.png" alt="QR Đấu Trường Live" />
+        <div class="qr-lbl">QUÉT XEM LIVE<br/>CÔNG &amp; THƯỞNG</div>
+      </div>
+    </div>
+
+    <!-- 1. RƯƠNG KHO BÁU -->
+    <div class="sec sec-gold">
+      <div class="sec-title">
+        <span>💰 1. MỞ RƯƠNG KHO BÁU THÁNG 12 (QUỸ THƯỞNG RIÊNG CHO ANH EM THỢ XƯỞNG)</span>
+        <span class="sec-tag">VƯỢT MỐC NHÂN THƯỞNG KHÔNG TRẦN</span>
+      </div>
+      <div class="chest-row">
+        <div class="chest-card">
+          <div class="chest-name">🥉 RƯƠNG ĐỒNG</div>
+          <div class="chest-th">Mốc 400 điểm</div>
+          <div class="chest-val">2.050.000đ</div>
+          <div class="chest-note">Mở khóa Quỹ Thợ cuối tháng</div>
+        </div>
+        <div class="chest-card">
+          <div class="chest-name">🥈 RƯƠNG BẠC</div>
+          <div class="chest-th">Mốc 500 điểm</div>
+          <div class="chest-val">4.100.000đ</div>
+          <div class="chest-note">Nhân ĐÔI quỹ thưởng toàn xưởng</div>
+        </div>
+        <div class="chest-card hot">
+          <div class="chest-name">🥇 RƯƠNG VÀNG</div>
+          <div class="chest-th">Mốc 600 điểm</div>
+          <div class="chest-val">5.100.000đ</div>
+          <div class="chest-note">+ TIỆC LIÊN HOAN XƯỞNG!</div>
+        </div>
+        <div class="chest-card hot">
+          <div class="chest-name">💎 KIM CƯƠNG</div>
+          <div class="chest-th">Vượt 600 điểm</div>
+          <div class="chest-val">+1,40 Tr / 100đ</div>
+          <div class="chest-note">700đ = 6,5tr • 1000đ = 10,7tr!</div>
+        </div>
+      </div>
+      <div class="marker-box">
+        <div class="marker-head">
+          <span>🖊️ THANH TIẾN ĐỘ TÔ BÚT DẠ HÀNG TUẦN TẠI XƯỞNG (Cập nhật mỗi Thứ 2 &amp; Thứ 6):</span>
+          <span>Mục tiêu T12: MỞ RƯƠNG VÀNG 600+</span>
+        </div>
+        <div class="marker-cells">
+          <div class="mcell">100</div>
+          <div class="mcell">200</div>
+          <div class="mcell">300</div>
+          <div class="mcell milestone">400 🥉</div>
+          <div class="mcell milestone">500 🥈</div>
+          <div class="mcell milestone">600 🥇</div>
+          <div class="mcell milestone">700+ 💎</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 & 3: SĂN BOSS LẮP ĐẶT & LÒ RÈN 0 LỖI -->
+    <div class="grid-2">
+      <div class="box" style="border-color:#059669;background:#f0fdf4;">
+        <h3 style="color:#065f46;">⚔️ 2. SĂN BOSS LẮP ĐẶT (ĂN NÓNG 24H)</h3>
+        <ul>
+          <li>Mỗi công trình có <b>Định mức công lắp</b> công khai trên điện thoại (quét QR ở góc trên để xem Live).</li>
+          <li><b>Rank A (50%):</b> Lắp dưới định mức công + Bàn giao sạch <b>5/5 QC</b> → Đội ăn <b>50%</b> tiền công tiết kiệm.</li>
+          <li><b>Rank S (60% ⚡):</b> Lắp gọn liên tục (nhà vừa &lt;=2 ngày; nhà lớn &lt;=3–4 ngày, trừ chờ mặt bằng/đá/kính) + 5/5 QC → Nâng lên <b>60% + 1 Vé Lì Xì Đỏ/thợ</b>!</li>
+          <li><b>Phát tiền nóng:</b> Chi ngay <b>50% trong 24h</b> sau nghiệm thu sạch; 50% còn lại chốt sau 30 ngày bảo hành êm.</li>
+          <li><b>🔥 COMBO X3 (+300.000đ tiền tươi):</b> 3 nhà liên tiếp Rank A/S 0 lỗi → Giám Đốc nổ thưởng nóng ngay!</li>
+        </ul>
+      </div>
+
+      <div class="box" style="border-color:#d97706;background:#fffbeb;">
+        <h3 style="color:#92400e;">🔥 3. LÒ RÈN 0 LỖI (TỔ SX TẠI XƯỞNG)</h3>
+        <ul>
+          <li>Xưởng sản xuất làm chung nhiều nhà mỗi ngày nên <b>KHÔNG chia lẻ công từng nhà</b> gây thiệt thòi anh em.</li>
+          <li><b>Thưởng Nóng Theo Nhà Lớn:</b> Mỗi công trình lớn xuất qua <b>Cổng Xuất Xưởng 0 lỗi thiếu/sai</b> → Thưởng nóng <b>+200.000đ nước uống/liên hoan nhẹ + 1 Vé Lì Xì/thợ SX</b>!</li>
+          <li><b>Rương Lò Rèn Cuối Tháng:</b> Tổng công SX cả tháng giữ thấp hơn định mức <b>7,0%</b> (từ mốc Rương Đồng trở lên) → Toàn tổ SX nhận <b>50% phần tiết kiệm</b> chia công bằng theo công thực tại xưởng!</li>
+          <li><b>Giữ Khiên 0 Lỗi trọn tháng 12:</b> Tặng thêm <b>+200.000đ + 1 Vé VIP</b>!</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. LÌ XÌ ĐỎ & MVP -->
+    <div class="sec sec-red">
+      <div class="sec-title">
+        <span>🧧 4. ĐẠI HỘI BỐC LÌ XÌ ĐỎ (1.500.000đ — KHÔNG PHIẾU TRẮNG) &amp; 2 CÚP MVP</span>
+        <span class="sec-tag">17H00 NGÀY 10/01/2027</span>
+      </div>
+      <div class="lixi-grid">
+        <div>
+          <table class="prize-table">
+            <thead>
+              <tr><th>Hạng Lì Xì Đỏ (10 Bao — 100% Trúng)</th><th style="text-align:center;">SL</th><th style="text-align:right;">Giá Trị</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>🧧 <b>ĐỘC ĐẮC ĐỎ RỰC</b></td><td style="text-align:center;">01</td><td class="num">500.000đ</td></tr>
+              <tr><td>🧧 <b>PHÁT TÀI PHÚ GIA</b></td><td style="text-align:center;">02</td><td class="num">200.000đ</td></tr>
+              <tr><td>🧧 <b>LỘC XUÂN ĐẦU NĂM</b></td><td style="text-align:center;">06</td><td class="num">100.000đ</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:8.6px;color:#7f1d1d;margin-top:4px;font-weight:700;">
+            🎟️ Khai mạc tặng sẵn mỗi thợ <b>1 Vé Khởi Động</b>. Cày thêm Vé qua nhà Rank S, Lò Rèn 0 lỗi &amp; Khiên 0 Lỗi trọn tháng!
+          </div>
+        </div>
+        <div>
+          <div class="mvp-item">
+            <div class="mvp-top"><span>⚔️ CÚP CHIẾN THẦN LẮP ĐẶT</span><span>+300.000đ</span></div>
+            <div>Trao phong bì đỏ riêng cho thợ/đội trưởng có nhiều nhà Rank S &amp; tiết kiệm công xuất sắc nhất T12.</div>
+          </div>
+          <div class="mvp-item">
+            <div class="mvp-top"><span>🔥 CÚP BÀN TAY VÀNG XƯỞNG SX</span><span>+300.000đ</span></div>
+            <div>Trao phong bì đỏ riêng cho thợ SX chuẩn xác, ít phế phẩm nhất &amp; giữ Khiên 0 Lỗi cả tháng 12.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. KHIÊN CỔNG XUẤT XƯỞNG & LUẬT MẤT MÁU -->
+    <div class="shield-grid">
+      <div class="shield-box">
+        <div style="font-weight:900;color:#065f46;font-size:10.5px;margin-bottom:3px;">🛡️ KHIÊN CỔNG XUẤT XƯỞNG (CHỐNG ĐỔ LỖI)</div>
+        • Trước khi bốc hàng lên xe, đội lắp đặt kiểm tra đủ tấm/phụ kiện &amp; <b>chụp ảnh xác nhận tại Cổng Xuất Xưởng</b>.<br/>
+        • Nếu phát sinh thiếu/sai do khâu xưởng hoặc CNC → <b>Đội lắp đặt được MIỄN 100% trách nhiệm</b> và không bị tính công chờ.<br/>
+        • Ai làm lỗi khâu nào, khâu đó chịu — rõ ràng, công bằng cho cả xưởng lẫn anh em đi lắp!
+      </div>
+      <div class="penalty-box">
+        <div style="font-weight:900;color:#991b1b;font-size:10.5px;margin-bottom:3px;">⚠️ QUY TẮC MẤT MÁU KHI PHÁT SINH LỖI (ÁP DỤNG MỌI BỘ PHẬN)</div>
+        • <b>Cấp 1 (-100.000đ):</b> Lỗi nhỏ/sót phụ kiện (Lần đầu trong tháng nhắc nhở miễn trừ nếu xử lý xong ngay trong ngày).<br/>
+        • <b>Cấp 2 (-200.000đ):</b> Lỗi phải đi sửa lại &lt;=2 ngày (Reset chuỗi Combo X3 về 0; Quản lý kiểm duyệt lọt cổng chịu đồng trách nhiệm).<br/>
+        • <b>Cấp 3 (-400.000đ):</b> Lỗi nặng phải làm lại hạng mục / khách phản ánh gay gắt (Mất thưởng công trình đó).
+      </div>
+    </div>
+
+    <div class="commit-bar">
+      🛡️ CAM KẾT VÀNG CỦA GIÁM ĐỐC: MỌI KHOẢN TRỪ LỖI CHỈ TRỪ VÀO QUỸ THƯỞNG — TUYỆT ĐỐI KHÔNG BAO GIỜ TRỪ VÀO LƯƠNG NGÀY CƠ BẢN!
+    </div>
+
+    <!-- FOOTER -->
+    <div class="ftr">
+      <div>
+        <b>HỘ KINH DOANH PHÚ GIA - NỘI THẤT &amp; XÂY DỰNG • CÔNG TY CP PHÚ GIA VIỆT NAM (PG HOME LUXURY)</b><br/>
+        Xưởng SX: Ngõ 49 Trương Quốc Dụng, P. Thành Sen, TP. Hà Tĩnh • VP: 35 Đồng Quế, TP. Hà Tĩnh • Hotline: 0986.722.324 • MST: 042203002931
+      </div>
+      <div class="sig">
+        BAN GIÁM ĐỐC PHÊ DUYỆT<br/>
+        <i>(Đã ký — Hiệu lực T12/2026)</i><br/>
+        <b>Nguyễn Viết Nghĩa</b>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
